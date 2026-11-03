@@ -263,7 +263,7 @@ function coevalVerificarForms() {
  * secciones ni respuestas. Editar COEVAL_ABIERTOS y volver a ejecutar al abrir
  * la coevaluación siguiente.
  */
-const COEVAL_ABIERTOS = ['RP1'];
+const COEVAL_ABIERTOS = ['RP1', 'RP2'];
 
 function coevalAplicarPortadaYEstado() {
   const folder = DriveApp.getFolderById(COEVAL_FOLDER_ID);
@@ -301,6 +301,207 @@ function coevalAplicarGuia() {
     const secciones = FormApp.openById(file.getId()).getItems(FormApp.ItemType.PAGE_BREAK);
     secciones.forEach(function (it) { it.asPageBreakItem().setHelpText(COEVAL_GUIA_SECCION); });
     out.push(tag + ': guía actualizada en ' + secciones.length + ' secciones');
+  });
+  Logger.log(out.join('\n'));
+}
+
+
+/**
+ * Quita a UN alumno de UN Form de coevaluación (p. ej. alguien que sale del
+ * grupo y que el docente evalúa aparte). Hace tres cosas:
+ *   1. lo saca de las opciones de Q1 (ya no puede elegirse como evaluador);
+ *   2. borra su sección de evaluador completa;
+ *   3. borra la casilla con su nombre en la sección de cada compañero.
+ * No toca respuestas ya enviadas ni el resto del Form.
+ *
+ * @param {string}  tag     'RP1' | 'RP2' | 'RP3' | 'TF'
+ * @param {string}  nombre  "Apellidos, Nombres" (tildes/mayúsculas da igual)
+ * @param {boolean} aplicar false = SIMULACRO (solo informa); true = borra
+ *
+ * Los nombres NO se escriben en este archivo (el repo es público): se llama
+ * desde un envoltorio pegado solo en el editor de Apps Script, p. ej.
+ *   function quitarAlumnoRP2_simular() { coevalQuitarAlumno('RP2', 'Apellidos, Nombres', false); }
+ *   function quitarAlumnoRP2()         { coevalQuitarAlumno('RP2', 'Apellidos, Nombres', true);  }
+ * Correr SIEMPRE primero el simulacro y revisar el log.
+ */
+function coevalQuitarAlumno(tag, nombre, aplicar) {
+  const instr = COEVAL_INSTRUMENTOS.filter(function (x) { return x.tag === tag; })[0];
+  if (!instr) throw new Error('Instrumento desconocido: ' + tag);
+  const file = coevalBuscarForm_(DriveApp.getFolderById(COEVAL_FOLDER_ID), instr);
+  if (!file) throw new Error('Form no encontrado: ' + tag);
+  const form = FormApp.openById(file.getId());
+  const clave = coevalClave_(nombre);
+  const items = form.getItems();
+  const out = [(aplicar ? 'APLICANDO' : 'SIMULACRO') + ' · ' + tag + ' · "' + nombre + '"'];
+
+  // --- Q1: localizar la opción del alumno y su sección ---
+  let q1 = null;
+  items.forEach(function (it) {
+    if (String(it.getTitle()).trim() === COEVAL_Q1_TITULO) q1 = it.asListItem();
+  });
+  if (!q1) throw new Error('No encontré la pregunta Q1 "' + COEVAL_Q1_TITULO + '".');
+  const choices = q1.getChoices();
+  const nombreDeOpcion = function (c) { const v = c.getValue(); return coevalClave_(v.slice(v.indexOf(': ') + 2)); };
+  const opcion = choices.filter(function (c) { return nombreDeOpcion(c) === clave; })[0];
+  if (!opcion) {
+    throw new Error('No hay opción en Q1 para "' + nombre + '". Opciones: ' +
+      choices.map(function (c) { return c.getValue(); }).join(' | '));
+  }
+  out.push('Q1: opción a quitar → "' + opcion.getValue() + '"  (' + choices.length + ' → ' + (choices.length - 1) + ' opciones)');
+
+  // --- Índices a borrar ---
+  const borrar = {};   // índice → descripción
+  const pb = opcion.getPageNavigationType() === FormApp.PageNavigationType.GO_TO_PAGE ? opcion.getGotoPage() : null;
+  if (pb) {
+    const ini = items.map(function (it) { return it.getId(); }).indexOf(pb.getId());
+    let fin = items.length;
+    for (let i = ini + 1; i < items.length; i++) {
+      if (items[i].getType() === FormApp.ItemType.PAGE_BREAK) { fin = i; break; }
+    }
+    for (let i = ini; i < fin; i++) borrar[i] = 'sección propia: ' + items[i].getType() + ' "' + items[i].getTitle() + '"';
+  } else {
+    out.push('⚠ La opción de Q1 no apunta a una sección; no se borra sección propia.');
+  }
+  items.forEach(function (it, i) {
+    if (it.getType() === FormApp.ItemType.TEXT && coevalClave_(it.getTitle()) === clave && !(i in borrar)) {
+      borrar[i] = 'casilla en la sección de un compañero';
+    }
+  });
+  const idxs = Object.keys(borrar).map(Number).sort(function (a, b) { return b - a; });
+  out.push('Elementos a borrar (' + idxs.length + '):');
+  idxs.slice().reverse().forEach(function (i) { out.push('   · [' + i + '] ' + borrar[i]); });
+
+  if (aplicar) {
+    // 1) Q1 sin la opción (conservando la navegación de las demás).
+    q1.setChoices(choices
+      .filter(function (c) { return nombreDeOpcion(c) !== clave; })
+      .map(function (c) {
+        return c.getPageNavigationType() === FormApp.PageNavigationType.GO_TO_PAGE
+          ? q1.createChoice(c.getValue(), c.getGotoPage())
+          : q1.createChoice(c.getValue());
+      }));
+    // 2) Borrar de atrás hacia adelante (los índices bajos no se mueven).
+    idxs.forEach(function (i) { form.deleteItem(i); });
+    // 3) Reafirmar la navegación de las secciones (todas menos la primera → Enviar).
+    form.getItems(FormApp.ItemType.PAGE_BREAK).forEach(function (it, k) {
+      if (k > 0) it.asPageBreakItem().setGoToPage(FormApp.PageNavigationType.SUBMIT);
+    });
+    out.push('✔ Hecho. Corre coevalVerificarForms() para confirmar.');
+  } else {
+    out.push('(Simulacro: no se cambió nada. Si todo se ve bien, vuelve a correr con aplicar = true.)');
+  }
+  Logger.log(out.join('\n'));
+}
+
+
+/**
+ * DIAGNÓSTICO de solo lectura de la cadena Form → Sheet, útil después de quitar
+ * a un alumno de un grupo (ver coevalQuitarAlumno). No escribe nada.
+ *   1. Hojas y datos ya recibidos en "Coevaluacion" (por instrumento).
+ *   2. Cuánto aparece el alumno retirado en esos datos (como evaluador/evaluado).
+ *   3. Su fila en Ajustes_Coeval y Consolidacion, y errores (#DIV/0!, #VALUE!…)
+ *      en Ajustes_Coeval / Consolidacion / Vista_PAIDEIA.
+ *   4. Para cada Form: que cada evaluador (opción de Q1) tenga una sección con
+ *      exactamente los compañeros que Ajustes_Coeval dice que tiene su grupo
+ *      (sin el retirado, si ese Form ya no lo incluye), y que cada casilla
+ *      encuentre su fila (lo que necesita onFormSubmit para escribir).
+ * @param {string} nombreRetirado "Apellidos, Nombres" (se pasa desde un
+ *   envoltorio del editor: los nombres no se escriben en este archivo público).
+ */
+function coevalDiagnosticoSheet(nombreRetirado) {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const clave = coevalClave_(nombreRetirado || '');
+  const out = ['DIAGNÓSTICO Form → Sheet (solo lectura)'];
+
+  // 1-2. Hoja Coevaluacion
+  const co = ss.getSheetByName('Coevaluacion');
+  if (!co) { out.push('✗ No existe la hoja Coevaluacion'); Logger.log(out.join('\n')); return; }
+  const cv = co.getDataRange().getValues();
+  out.push('Hojas: ' + ss.getSheets().map(function (s) { return s.getName(); }).join(', '));
+  out.push('Coevaluacion: ' + Math.max(cv.length - 1, 0) + ' filas · encabezado: ' + cv[0].join(' | '));
+  const porInstr = {};
+  for (let i = 1; i < cv.length; i++) {
+    const ins = String(cv[i][1]).trim(); if (!ins) continue;
+    const o = porInstr[ins] || (porInstr[ins] = { filas: 0, evaluadores: {}, comoEvaluador: 0, comoEvaluado: 0 });
+    o.filas++;
+    o.evaluadores[coevalClave_(cv[i][2])] = true;
+    if (clave && coevalClave_(cv[i][2]) === clave) o.comoEvaluador++;
+    if (clave && coevalClave_(cv[i][4]) === clave) o.comoEvaluado++;
+  }
+  Object.keys(porInstr).forEach(function (k) {
+    const o = porInstr[k];
+    out.push('  ' + k + ': ' + o.filas + ' filas · ' + Object.keys(o.evaluadores).length + ' evaluadores' +
+      (clave ? ' · retirado: evaluó en ' + o.comoEvaluador + ' filas, evaluado en ' + o.comoEvaluado : ''));
+  });
+  if (!Object.keys(porInstr).length) out.push('  (sin respuestas todavía)');
+
+  // 3. Fila del retirado y errores en hojas de fórmulas
+  ['Ajustes_Coeval', 'Consolidacion', 'Vista_PAIDEIA'].forEach(function (nombreHoja) {
+    const sh = ss.getSheetByName(nombreHoja);
+    if (!sh) { out.push('✗ No existe la hoja ' + nombreHoja); return; }
+    const vals = sh.getDataRange().getDisplayValues();
+    const errores = [];
+    let filaRetirado = null;
+    for (let r = 0; r < vals.length; r++) {
+      for (let c = 0; c < vals[r].length; c++) {
+        if (/^#(N\/A|VALUE|REF|DIV\/0|NAME|NUM|NULL|ERROR)/i.test(vals[r][c])) {
+          errores.push(sh.getRange(r + 1, c + 1).getA1Notation() + '=' + vals[r][c]);
+        }
+        if (clave && c < 3 && filaRetirado === null && coevalClave_(vals[r][c]) === clave) filaRetirado = r;
+      }
+    }
+    out.push(nombreHoja + ': ' + (vals.length) + ' filas · errores: ' +
+      (errores.length ? errores.length + ' → ' + errores.slice(0, 15).join(', ') : 'ninguno'));
+    if (filaRetirado !== null) {
+      out.push('  fila del retirado (' + (filaRetirado + 1) + '): ' + vals[filaRetirado].join(' | '));
+    }
+  });
+
+  // 4. Cada Form: secciones vs. grupos de Ajustes_Coeval
+  const rosterAC = coevalRoster_(ss);
+  const miembros = {};
+  Object.keys(rosterAC).forEach(function (k) {
+    const g = rosterAC[k].grupo; (miembros[g] = miembros[g] || []).push(k);
+  });
+  const folder = DriveApp.getFolderById(COEVAL_FOLDER_ID);
+  COEVAL_INSTRUMENTOS.forEach(function (instr) {
+    const file = coevalBuscarForm_(folder, instr);
+    if (!file) { out.push(instr.tag + ': FORM NO ENCONTRADO'); return; }
+    const form = FormApp.openById(file.getId());
+    const items = form.getItems();
+    const peersPorSeccion = {};
+    let actual = null, casillasSinFila = 0;
+    items.forEach(function (it) {
+      if (it.getType() === FormApp.ItemType.PAGE_BREAK) { actual = it.getId(); peersPorSeccion[actual] = []; }
+      else if (it.getType() === FormApp.ItemType.TEXT && actual !== null) {
+        const k = coevalClave_(it.getTitle());
+        if (!rosterAC[k]) casillasSinFila++;
+        peersPorSeccion[actual].push(k);
+      }
+    });
+    let q1 = null;
+    items.forEach(function (it) { if (String(it.getTitle()).trim() === COEVAL_Q1_TITULO) q1 = it.asListItem(); });
+    const choices = q1.getChoices();
+    const incluyeRetirado = !!clave && choices.some(function (c) {
+      return coevalClave_(c.getValue().slice(c.getValue().indexOf(': ') + 2)) === clave;
+    });
+    const problemas = [];
+    choices.forEach(function (c) {
+      const v = c.getValue(), sep = v.indexOf(': ');
+      const ev = coevalClave_(v.slice(sep + 2)), grupo = v.slice(0, sep);
+      const pg = c.getPageNavigationType() === FormApp.PageNavigationType.GO_TO_PAGE ? c.getGotoPage() : null;
+      if (!pg || !peersPorSeccion[pg.getId()]) { problemas.push('sin sección: "' + v + '"'); return; }
+      const esperado = (miembros[grupo] || []).filter(function (k) {
+        return k !== ev && (incluyeRetirado || k !== clave);
+      }).sort();
+      const real = peersPorSeccion[pg.getId()].slice().sort();
+      if (esperado.join('|') !== real.join('|')) {
+        problemas.push('compañeros distintos para "' + v + '": esperados ' + esperado.length + ', en el Form ' + real.length);
+      }
+    });
+    out.push(instr.tag + ': ' + choices.length + ' evaluadores · retirado ' + (incluyeRetirado ? 'SIGUE en el Form' : 'ya no está') +
+      ' · casillas sin fila: ' + casillasSinFila +
+      (problemas.length ? '\n   ✗ ' + problemas.join('\n   ✗ ') : ' · secciones = grupos del Sheet ✔'));
   });
   Logger.log(out.join('\n'));
 }
