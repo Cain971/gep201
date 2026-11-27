@@ -74,7 +74,7 @@
     return (data.alumnos || []).map(a => ({
       code: String(a.codigo), name: a.nombre, nombres: a.nombres || '', apellidos: a.apellidos || '',
       group: String(a.grupo).trim(),
-    }));
+    })).filter(a => /^GRUPO/i.test(a.group));   // en Nomina, otro valor (p. ej. RETIRADO) deja fuera del sorteo
   }
   async function cargarConteos() { return (await get('sorteo_conteos')).conteos || {}; }
   async function sorteosRecientes() { return (await get('sorteo_estado')).sorteos || []; }

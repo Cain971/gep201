@@ -570,9 +570,11 @@ const QUESTIONS={
 const TF_SECTIONS=[
   'Sección 1 · Diagnóstico',
   'Sección 2 · Modelo Conceptual y Explicativo',
-  'Sección 3 · Teoría de Cambio',
-  'Sección 4 · Indicadores e Implementación',
+  'Sección 3 · Intervención e Indicadores',
+  'Sección 4 · Implementación y Pedido',
 ];
+const N_PRES=TF_SECTIONS.length;   // presentadores por grupo; el resto solo responde
+const rolTF=i=>i<N_PRES?'P'+(i+1):'R'+(i-N_PRES+1);
 
 const RUBRIC_CRITERIA=[
   {id:'c1',label:'C1 · Dominio y precisión',peso:0.50,levels:['Muy débil','En desarrollo','Competente','Excelente']},
@@ -884,7 +886,7 @@ function submitAllM3(){
     const ev=S.m3evals[code]||{}; const r=ev.rubric||{};
     if(!r.c1||!r.c2||!r.c3){
       const st=STUDENTS.find(s=>s.code===code);
-      const label=i<3?'P'+(i+1):'R'+(i-2);
+      const label=rolTF(i);
       incompletos.push(label+' '+shortName(st));
     }
   });
@@ -893,12 +895,12 @@ function submitAllM3(){
   const sesion=document.getElementById('inp-sesion').value;
   S.m3order.forEach((code,i)=>{
     const st=STUDENTS.find(s=>s.code===code);
-    const isP=i<3;
+    const isP=i<N_PRES;
     const ev=S.m3evals[code]||{}; const r=ev.rubric||{};
     const raw=(r.c1*0.5+r.c2*0.3+r.c3*0.2)*5;
     const ajuste=String(raw%1>=0.5?Math.ceil(raw):Math.floor(raw));
     const nivelStr='C1:'+r.c1+' C2:'+r.c2+' C3:'+r.c3;
-    const label=isP?'P'+(i+1):'R'+(i-2);
+    const label=rolTF(i);
     const payload={action:'registrar_sesion',fecha,sesion,modo:'Modo 3',instrumento:'TF',codigo:code,alumno:st.name,grupo:st.group,rol:label,ajuste,nivel:nivelStr,observacion:ev.obs||''};
     S.sessionHistory.push({...payload,displayAj:ajuste});
     GEP.encolar(payload);
@@ -1170,16 +1172,16 @@ function renderM3Group(w){
 function renderM3Assign(w){
   crumb(w, ()=>{S.m3group=null;render();}, 'Grupos', S.m3group+' · orden');
   const members=STUDENTS.filter(s=>s.group===S.m3group);
-  const needed=members.length, nR=needed-3;
+  const needed=members.length, nP=Math.min(N_PRES,needed), nR=needed-nP;
   const t=mkEl('div','screen-title'); t.textContent='Asignar orden'; w.appendChild(t);
   const s=mkEl('div','screen-sub');
-  s.textContent='Toca en orden: primero los 3 presentadores (P1–P3), luego los '+nR+' respondedores (R1–R'+nR+').';
+  s.textContent='Toca en orden: primero los '+nP+' presentadores (P1–P'+nP+')'+(nR?', luego '+(nR>1?'los '+nR+' respondedores (R1–R'+nR+')':'el respondedor (R1)'):'')+'.';
   w.appendChild(s);
   members.forEach(st=>{
     const idx=S.m3order.indexOf(st.code);
     const row=mkEl('button','m3-row'+(idx!==-1?' assigned':''));
     let badge='<span class="m3-badge">—</span>';
-    if(idx!==-1){ const lbl=idx<3?'P'+(idx+1):'R'+(idx-2); badge='<span class="m3-badge '+(idx<3?'p':'r')+'">'+lbl+'</span>'; }
+    if(idx!==-1){ const lbl=rolTF(idx); badge='<span class="m3-badge '+(idx<N_PRES?'p':'r')+'">'+lbl+'</span>'; }
     row.innerHTML=badge+'<span class="m3-nm">'+shortName(st)+'</span>';
     row.onclick=()=>{
       const i=S.m3order.indexOf(st.code);
@@ -1196,7 +1198,7 @@ function renderM3Confirm(w){
   const s=mkEl('div','screen-sub'); s.textContent='Cada presentador va con su sección del trabajo.'; w.appendChild(s);
   S.m3order.forEach((code,i)=>{
     const st=STUDENTS.find(x=>x.code===code);
-    const isP=i<3; const lbl=isP?'P'+(i+1):'R'+(i-2);
+    const isP=i<N_PRES; const lbl=rolTF(i);
     const row=mkEl('div','m3-row');
     row.innerHTML='<span class="m3-badge '+(isP?'p':'r')+'">'+lbl+'</span><span class="m3-nm">'+shortName(st)+'</span>'+
       '<span class="m3-sec">'+(isP?TF_SECTIONS[i]:'Preguntas del profesor')+'</span>';
@@ -1207,7 +1209,7 @@ function renderM3Eval(w){
   const allCodes=S.m3order;
   const code=allCodes[S.m3current];
   const st=STUDENTS.find(x=>x.code===code);
-  const idx=S.m3current, isP=idx<3, lbl=isP?'P'+(idx+1):'R'+(idx-2);
+  const idx=S.m3current, isP=idx<N_PRES, lbl=rolTF(idx);
 
   crumb(w, ()=>{ if(S.m3current>0){saveCurrentM3Eval();S.m3current--;render();} else {S.m3step=1;render();} },
         S.m3current>0?'Anterior':'Orden', S.m3group+' · '+(idx+1)+'/'+allCodes.length);
@@ -1253,7 +1255,7 @@ function renderM3Review(w){
   const s=mkEl('div','screen-sub'); s.textContent='Toca a un alumno para corregir su nota.'; w.appendChild(s);
   S.m3order.forEach((code,i)=>{
     const st=STUDENTS.find(x=>x.code===code);
-    const isP=i<3; const lbl=isP?'P'+(i+1):'R'+(i-2);
+    const isP=i<N_PRES; const lbl=rolTF(i);
     const ev=S.m3evals[code]||{}; const r=ev.rubric||{};
     let nota='—';
     if(r.c1&&r.c2&&r.c3){ const raw=(r.c1*0.5+r.c2*0.3+r.c3*0.2)*5; nota=String(raw%1>=0.5?Math.ceil(raw):Math.floor(raw)); }

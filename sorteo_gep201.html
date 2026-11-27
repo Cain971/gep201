@@ -149,7 +149,7 @@ body.ensayo .ens-aviso{display:inline-block}
 // los miércoles hasta ULTIMA_CLASE. Solo afecta la urgencia de la ponderación
 // en Participación. Semestre 2026-2: última clase confirmada por el docente
 // (2026-09-23). Agregar a SIN_CLASE cualquier miércoles sin clase (feriado, parciales).
-const ULTIMA_CLASE = '2026-11-25';   // confirmada
+const ULTIMA_CLASE = '2026-12-02';   // confirmada
 const SIN_CLASE = [];          // ej. ['2026-10-14']
 function clasesRestantes(){
   const fin = new Date(ULTIMA_CLASE + 'T12:00:00');
@@ -180,7 +180,8 @@ const SALIDOS_KEY = 'gep201_sorteo_salidos';
 const salidoHoy = (()=>{ const g = GEP.store.get(SALIDOS_KEY, null); return new Set(g && g.fecha === GEP.hoyLocal() ? g.codes : []); })();
 const guardarSalidos = () => GEP.store.set(SALIDOS_KEY, { fecha: GEP.hoyLocal(), codes: [...salidoHoy] });
 
-const SECCIONES_TF = ["Sección 1 · Diagnóstico","Sección 2 · Modelos MC/ME","Sección 3 · Teoría de Cambio"];
+const SECCIONES_TF = ["Sección 1 · Diagnóstico","Sección 2 · Modelos MC/ME","Sección 3 · Intervención e indicadores","Sección 4 · Implementación y pedido"];
+const N_PRES = SECCIONES_TF.length;   // presentadores sorteados por grupo; el resto solo responde
 
 /* ---------- helpers ---------- */
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
@@ -635,11 +636,11 @@ function renderTFRoles(){
 window.tfPick = (g)=>{ if (S.busy) return; S.tfGroup = g; renderTFRoles(); };
 
 function rolesShell(g){
-  const nResp = Math.max(0, GRUPOS[g].length - 3);
+  const nPres = Math.min(N_PRES, GRUPOS[g].length), nResp = GRUPOS[g].length - nPres;
   const fila = (id, rol, cls, sec) => `<div class="line" id="${id}"><span class="role ${cls}">${rol}</span>
     <div class="flaps" data-n="${W}" data-fw="46">${flapsHTML(W, '')}</div><div class="sec">${sec}</div></div>`;
   return `<div class="board"><div class="hdr"><span>ROL</span><span>ALUMNO</span><span>SECCIÓN</span></div>
-    ${[0,1,2].map(i=>fila('pr-'+i, 'P'+(i+1), 'p', SECCIONES_TF[i]||'')).join('')}
+    ${Array.from({length:nPres},(_,i)=>fila('pr-'+i, 'P'+(i+1), 'p', SECCIONES_TF[i])).join('')}
     ${nResp ? '<div class="split"></div>' : ''}
     ${Array.from({length:nResp},(_,i)=>fila('rr-'+i, 'R'+(i+1), 'r', 'Preguntas del profesor')).join('')}
   </div>
@@ -648,10 +649,10 @@ function rolesShell(g){
 async function sortearRoles(g){
   if (S.busy) return; lock(true); Sonido.init();
   try{
-    const ns = GRUPOS[g], nResp = Math.max(0, ns.length - 3);
-    const ord = shuffle(ns), pres = ord.slice(0,3), resp = ord.slice(3);
+    const ns = GRUPOS[g], nPres = Math.min(N_PRES, ns.length), nResp = ns.length - nPres;
+    const ord = shuffle(ns), pres = ord.slice(0,nPres), resp = ord.slice(nPres);
     const rows = [
-      ...[0,1,2].map(i=>({ el:document.getElementById('pr-'+i), st:pres[i] })),
+      ...Array.from({length:nPres},(_,i)=>({ el:document.getElementById('pr-'+i), st:pres[i] })),
       ...Array.from({length:nResp},(_,i)=>({ el:document.getElementById('rr-'+i), st:resp[i] })),
     ].filter(r=>r.el && r.st);
     rows.forEach(r => { r.el.classList.remove('locked'); r.el.querySelector('.flaps').innerHTML = flapsHTML(W, ''); });
