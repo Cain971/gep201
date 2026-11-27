@@ -153,24 +153,27 @@ function construirHoja2026_2() {
   sh.getRange(2, 12).setValue('RP3 · 10%');
   sh.getRange(2, 16).setValue('CL · 20%');
   sh.getRange(2, 20).setValue('TF memo · 20%');
-  sh.getRange(2, 23).setValue('TF present. · 20%');
+  sh.getRange(2, 25).setValue('TF present. · 20%');   // en Y: W y X van ocultas
   sh.getRange(2, 26).setValue('TF grupal · 10%');
   sh.getRange(2, 30).setValue('NOTA FINAL');
   sh.getRange(3, 1, 1, 30).setValues([[
     'Código','Alumno','Grupo',
-    'Grupal','Coeval','Oral','Individual',
-    'Grupal','Coeval','Oral','Individual',
-    'Grupal','Coeval','Oral','Individual',
+    'Grupal','Coeval','Dinámica','Individual',
+    'Grupal','Coeval','Dinámica','Individual',
+    'Grupal','Coeval','Dinámica','Individual',
     'CL1','CL2','CL3','Promedio 2',
-    'Nota','Oral','Individual',
-    'Nota','Oral','Individual',
-    'Grupal','Coeval','Oral','Individual',
+    'Nota','(sin uso)','Individual',
+    '(sin uso)','(sin uso)','Individual',
+    'Grupal','Coeval + particip.','(sin uso)','Individual',
     'Nota Final'
   ]]).setFontWeight('bold');
 
+  // SUMIFS y no SUMPRODUCT con "=": en Registro_Sesiones el código llega como número
+  // (appendRow) y en $A es texto; la igualdad directa nunca coincidía y los ajustes de
+  // la dinámica no se aplicaban (corregido en el Sheet 2026-2 el 2026-11-27). Columnas
+  // enteras: un rango fijo ($3:$499) se achica cada vez que se borran filas.
   function sump(r, instr) {
-    var rr = 'Registro_Sesiones!$E$3:$E$499', dd = 'Registro_Sesiones!$D$3:$D$499', ii = 'Registro_Sesiones!$I$3:$I$499';
-    return 'IFERROR(SUMPRODUCT((' + rr + '=$A' + r + ')*(' + dd + '="' + instr + '")*ISNUMBER(' + ii + ')*IF(ISNUMBER(' + ii + '),' + ii + ',0)),0)';
+    return 'SUMIFS(Registro_Sesiones!$I:$I,Registro_Sesiones!$D:$D,"' + instr + '",Registro_Sesiones!$E:$E,$A' + r + ')';
   }
   function consFormulas(r, acR) {
     var f = {};
@@ -192,15 +195,17 @@ function construirHoja2026_2() {
     f.S = '=IFERROR(IF(COUNTA(P' + r + ':R' + r + ')<2,"",MIN(20,MAX(0,(SUM(P' + r + ':R' + r + ')-MINIFS(P' + r + ':R' + r + ',P' + r + ':R' + r + ',"<>"))/2+(' +
           sump(r, 'CL1') + '+' + sump(r, 'CL2') + '+' + sump(r, 'CL3') + ')/3))),"")';
     f.T = '=IFERROR(Notas_Manuales!J' + r + ',"")';
-    f.U = '=' + sump(r, 'TF_memo');
-    f.V = '=IFERROR(IF(T' + r + '="","",MIN(20,MAX(0,T' + r + '+U' + r + '))),"")';
-    f.W = '=IFERROR(Notas_Manuales!K' + r + ',"")';
-    f.X = '=' + sump(r, 'TF_presentacion');
-    f.Y = '=IFERROR(IF(W' + r + '="","",MIN(20,MAX(0,W' + r + '+X' + r + '))),"")';
+    // U, W, X y AB quedan vacías y ocultas: la app no envía ajustes al memo ni al TF grupal,
+    // y la sustentación (Y) sale directo de las filas de Modo 3 (ver arreglar_presentacion_tf.gs).
+    f.U = '';
+    f.V = '=IFERROR(IF(T' + r + '="","",MIN(20,MAX(0,T' + r + '))),"")';
+    f.W = '';
+    f.X = '';
+    f.Y = '=IF(COUNTIFS(Registro_Sesiones!$C:$C,"Modo 3",Registro_Sesiones!$E:$E,$A' + r + ')=0,"",SUMIFS(Registro_Sesiones!$I:$I,Registro_Sesiones!$C:$C,"Modo 3",Registro_Sesiones!$E:$E,$A' + r + '))';
     f.Z = '=IFERROR(Notas_Manuales!L' + r + ',"")';
     f.AA = '=IFERROR(Ajustes_Coeval!S' + acR + ',0)';
-    f.AB = '=' + sump(r, 'TF_grupal');
-    f.AC = '=IFERROR(IF(Z' + r + '="","",MIN(20,MAX(0,IF(ISNUMBER(AA' + r + '),Z' + r + '+AA' + r + ',Z' + r + ')+AB' + r + '))),"")';
+    f.AB = '';
+    f.AC = '=IFERROR(IF(Z' + r + '="","",MIN(20,MAX(0,IF(ISNUMBER(AA' + r + '),Z' + r + '+AA' + r + ',Z' + r + ')))),"")';
     f.AD = '=IFERROR(IF(OR(G' + r + '="",K' + r + '="",O' + r + '="",S' + r + '="",V' + r + '="",Y' + r + '="",AC' + r + '=""),"Incompleta",' +
            'IF(MOD(G' + r + '*0.1+K' + r + '*0.1+O' + r + '*0.1+S' + r + '*0.2+V' + r + '*0.2+Y' + r + '*0.2+AC' + r + '*0.1,1)>=0.5,' +
            'INT(G' + r + '*0.1+K' + r + '*0.1+O' + r + '*0.1+S' + r + '*0.2+V' + r + '*0.2+Y' + r + '*0.2+AC' + r + '*0.1)+1,' +
@@ -215,6 +220,9 @@ function construirHoja2026_2() {
   }
   sh.getRange(4, 1, N, 30).setValues(consData);
   sh.getRange(4, 1, N, 1).setNumberFormat('@');
+  // Sin uso: U (memo), W-X (presentación manual) y AB (TF grupal). AA la reescribe
+  // actualizarFormulasParticipacion() con coevaluación + participación (tope −4/+3).
+  sh.hideColumns(21); sh.hideColumns(23, 2); sh.hideColumns(28);
 
   // ---------- Vista_PAIDEIA ----------
   sh = newSheet('Vista_PAIDEIA');
@@ -229,11 +237,9 @@ function construirHoja2026_2() {
     sh.getRange(4, a[0]).setValue('CSV: cols A+C de esta sección');
   });
 
+  // El CL no lleva ajuste oral: la nota es la manual, redondeada (sin Registro_Sesiones).
   function clFormula(consR, notasCol, instr) {
-    var ee = 'Registro_Sesiones!$E$3:$E$499', dd = 'Registro_Sesiones!$D$3:$D$499', ii = 'Registro_Sesiones!$I$3:$I$499';
-    var base = 'IFERROR(IF(Notas_Manuales!' + notasCol + consR + '="","",MIN(20,MAX(0,Notas_Manuales!' + notasCol + consR +
-      '+IFERROR(SUMPRODUCT((' + ee + '=Consolidacion!$A' + consR + ')*(' + dd + '="' + instr + '")*IF(ISNUMBER(' + ii + '),' + ii + ',0)),0)))),"")';
-    return '=IFERROR(IF(' + base + '="","",IF(MOD(' + base + ',1)>=0.5,INT(' + base + ')+1,INT(' + base + '))),"—")';
+    return '=IFERROR(IF(Notas_Manuales!' + notasCol + consR + '="","",ROUND(MIN(20,MAX(0,Notas_Manuales!' + notasCol + consR + ')),0)),"—")';
   }
   function rpFormula(consR, consCol) {
     return '=IFERROR(IF(Consolidacion!' + consCol + consR + '="","",IF(MOD(Consolidacion!' + consCol + consR + ',1)>=0.5,' +
