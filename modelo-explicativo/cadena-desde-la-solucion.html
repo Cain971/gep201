@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es" data-identidad="grilla-modular" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cadena parte del problema, no de la solución · GEP201</title>
+<!-- Construido con base-visual (herramientas/ensamblar.py) desde cadena-desde-la-solucion.plantilla.html: no se edita aquí; se edita la plantilla y se vuelve a construir. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style data-bv="nucleo/tokens.css" data-version="1.3.0">
+/* base-visual · núcleo · tokens — v1.3.0 (sin cambio de valores: el ritmo de la escala de sala, en un comentario)
+   El contrato: los componentes y el motor SOLO leen estas variables (PLAN §2.3).
+   Cada identidad (identidades/*.css) redefine los colores, las fuentes, el radio
+   y la sombra; la escala de texto, espacio y movimiento es común.
+   Los valores de color de aquí son un respaldo neutro por si falta la identidad.
+   Papeles del acento (revisión del 2026-09-30, C1):
+   - --accent: lo que no es texto (marcas, rellenos, filetes, foco); basta 3:1.
+   - --accent-ink: el acento como texto. En las identidades que se proyectan
+     llega a 7:1 sobre --surface.
+   Extensiones opcionales (una identidad las define solo si las necesita):
+   - --font-figure: letra de la cifra protagonista (si falta, --font-display).
+   - --action, --on-action, --action-hover: el botón principal (si faltan, tinta
+     sobre papel y el acento al pasar el mouse).
+   - --phase y --slide-edge: borde de color en las diapositivas con la clase .fase.
+   v0.2.0 (exploraciones/2026-10-01-tipografia-escala/): una sola escala de página
+   ×1,25, cuyos pasos son también los pisos del celular en la diapositiva, y
+   --measure de 52ch (65 caracteres medidos a 16 px; los 68ch de antes daban 85).
+   v0.3.0 (exploraciones/2026-10-05-color-contraste/): los estados de la casa son
+   «solo lo que falla lleva color». --good puede ser la tinta sobre un gris neutro
+   (Grilla y Cuentas Claras); --warn avisa y --critical falla, siempre fuera de la
+   familia del acento. --ink-faint puede valer lo mismo que --ink-soft (un solo
+   gris). Muévete conserva su semáforo hasta la Etapa 4. Los respaldos de abajo no
+   cambian: solo rigen si falta la identidad.
+   v0.4.0 (exploraciones/2026-10-09-semaforo-y-acento/): colores de señal, cada
+   color dice una sola cosa. El acento es «mira esto» y «lo que sigue»; el semáforo,
+   verde «cumple», amarillo «en riesgo» y rojo «no cumple». Cada estado tiene el
+   mismo vocabulario que el acento:
+   - --good: la señal plena, lo que no es texto (barras, marcas); basta 3:1;
+   - --good-ink: el estado como texto; en las identidades que se proyectan, 7:1
+     sobre --surface, --paper y su fondo;
+   - --good-soft: el fondo de la etiqueta.
+   Igual para --warn y --critical. Ningún texto va sobre la señal plena.
+   v0.5.0 (exploraciones/2026-10-09-espaciado-ritmo/): el marco de la diapositiva,
+   «un eje y dos ritmos». Los tokens --slide-* NO se definen aquí: los define y los
+   redefine deck.css en .slide .pad (en cqw, así escalan con la diapositiva) y
+   las composiciones los leen. Son parte del contrato:
+   - --slide-line: la unidad del ritmo, una línea del cuerpo (desde la v1.3.0, 20 px × 1,4 = 28 px;
+     en la escala grande, 25 × 1,4 = 35 px);
+   - --slide-gap: entre bloques de evidencia (una línea; media en la .densa);
+   - --slide-gap-head: kicker → título (el título va pegado a su kicker);
+   - --slide-gap-title: título → evidencia (una línea; dos tercios en la .densa);
+   - --slide-gutter: el canal entre columnas (una línea);
+   - --slide-source-gap: relleno sobre la fuente (0: la fuente es solo la fuente);
+     desde la v0.6.0 solo rige donde la fuente sigue en el flujo (el celular);
+   - --slide-pad-top, --slide-pad-x, --slide-pad-bottom: el margen al borde, que fija
+     el eje donde empieza el kicker (7, 8 y 8 cqw; abajo, 5,5 en la .densa).
+   v0.6.0 (exploraciones/2026-10-11-componentes/): sin tokens nuevos. La ficha usa los
+   que ya hay (--surface, --mark, --radius, --shadow y los -soft de los estados).
+   v0.7.0 (exploraciones/2026-10-11-extraccion/): --qr-ink y --qr-paper, el QR del cierre. Son fijos,
+   negro sobre blanco en todas las identidades y en los dos temas (varios lectores no leen un QR
+   invertido): ninguna identidad los redefine.
+   v1.0.0 (formalizar): el contrato queda congelado en nucleo/contrato.json, que lista cada token en su grupo
+   (identidad, común, opcionales, marco, parámetros del autor e internas). Desde aquí, en 1.x esas listas solo
+   crecen: quitar o renombrar un token es de la 2.0. Sus valores sí se pueden afinar. Este archivo no cambia
+   de valores respecto de la v0.7.0. `python herramientas/ensamblar.py contrato` lo comprueba. */
+:root {
+  /* color */
+  --paper: #FAFAF8;        /* fondo de la página */
+  --surface: #FFFFFF;      /* tarjetas, bloques elevados y la diapositiva */
+  --ink: #16181A;          /* texto principal */
+  --ink-soft: #4A4F54;     /* texto secundario */
+  --ink-faint: #5E636A;    /* metadatos, fuentes, pies */
+  --line: #D9DCDF;         /* filetes y bordes finos (decorativos) */
+  --mark: #878C94;         /* marcas secundarias de los gráficos: 3:1 sobre --surface */
+  --accent: #1F4E79;       /* acento racionado: una decisión por bloque */
+  --accent-soft: #E3ECF5;  /* fondo de resaltado */
+  --accent-ink: #163A5C;   /* el acento como texto */
+  --on-accent: #FFFFFF;    /* texto sobre --accent */
+  --good: #1D6B4F;  --good-ink: #1D6B4F;  --good-soft: #E1F0E9;              /* «cumple» */
+  --warn: #8A5A00;  --warn-ink: #8A5A00;  --warn-soft: #F7ECD6;              /* «en riesgo» */
+  --critical: #A8322A;  --critical-ink: #A8322A;  --critical-soft: #F6E1DE;  /* «no cumple» */
+  --backdrop: #000000;     /* alrededor de la diapositiva al proyectar */
+  --qr-ink: #000000;  --qr-paper: #FFFFFF;  /* el QR: fijos, no los redefine ninguna identidad (v0.7.0) */
+
+  /* tipografía */
+  --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-text);
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: .8125rem;     /* 13 px: etiquetas y pies; nada baja de 12 px. La escala no
+                              cambia en v0.2.0: sus pasos son los pisos del celular */
+  --step-0: 1rem;          /* cuerpo */
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: 3.052rem;      /* escala 1,25 */
+  --leading: 1.55;
+  --leading-tight: 1.15;
+  --measure: 52ch;         /* largo de línea: 65 caracteres medidos (45–75) */
+
+  /* tamaños por contexto: los componentes los leen y .slide los redefine en cqw
+     (así cada componente se define una sola vez; revisión, D1) */
+  --size-meta: var(--step--1);      /* kicker, fuente, etiquetas, botones, pie */
+  --size-body: var(--step-0);
+  --size-title: var(--step-3);
+  --size-title-xl: var(--step-4);
+  --size-figure: var(--step-5);
+  --measure-title: 30ch;
+
+  /* espacio y forma */
+  --space-1: .25rem;  --space-2: .5rem;  --space-3: .75rem;  --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2rem;   --space-7: 3rem;    --space-8: 4.5rem;
+  --radius: 4px;
+  --shadow: none;
+  --tap: 44px;             /* objetivo táctil (meta AAA de la casa) */
+
+  /* movimiento */
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; }
+}
+</style>
+<style data-bv="identidades/grilla-modular.css" data-version="1.0.0">
+/* base-visual · identidad · Grilla modular — v1.0.0 (la 1.0; sin cambios desde la v0.4.0)
+   Fuente: decks de la Unidad III de GEP201 (tokens de diapositiva --s*) y app de
+   evaluación (mismos valores). Exploración: exploraciones/2026-09-22-direcciones-suizas/.
+   Un solo rojo, racionado: significa "mira esto", no "malo" (ficha del 2026-09-22;
+   decisión de JP del 2026-09-30). Por eso --critical ya no repite el acento.
+   Modo oscuro [derivado]: los decks de GEP201 no tienen modo oscuro (sus colores
+   son fijos); se parte del marco oscuro de las páginas de exploración (#16140F…).
+   Los decks se ven claros por defecto (deck.js); el oscuro es para quien lo elige.
+   Ajustados al extraer (2026-09-30): --good #12805F → #027A59 y --warn #B45309 →
+   #AD4D00 (los de la app no llegaban a 4,5:1 sobre sus fondos suaves).
+   v0.1.1, valores provisionales hasta la exploración de color (revisión, C1–C4):
+   --ink-faint a 7:1 (#5A574E → #56534A); --accent-ink, el rojo del texto, ya da
+   7,2:1 (#A32218, el registro del #B01008 de Quarto); --critical, un vino
+   (#8B2241) distinto del bermellón; --mark para las barras secundarias (3:1).
+   --surface es la diapositiva (#FAFAF8) y --paper el marco (#F7F5F0), como en los
+   decks: la superficie es la más clara, igual que en Cuentas Claras.
+   v0.3.0 (exploraciones/2026-10-05-color-contraste/, decisión de JP del 2026-10-05):
+   - Los dos rojos se quedan: el vivo (--accent) para barras y foco, que solo pide
+     3:1, y el oscuro para el texto, afinado a #A12016 para llegar a 7:1 también
+     sobre el papel (antes #A32218, 6,89:1; ΔE 0,006, no se ve).
+   - Estados, «solo lo que falla lleva color»: «cumple» en tinta sobre un gris
+     neutro, «en riesgo» en ámbar y «no cumple» en morado, fuera de la familia del
+     rojo (el rojo significa "mira esto"). Los tres a 7:1 sobre su fondo.
+   - Un solo gris secundario: --ink-faint = --ink-soft. La letra (mono, mayúsculas)
+     ya separa el kicker de la fuente; el token se conserva por contrato.
+   v0.4.0 (exploraciones/2026-10-09-semaforo-y-acento/, decisión de JP del 2026-10-09):
+   colores de señal, cada color dice una sola cosa, como en la señalética de seguridad.
+   - Azul ultramar, «mira esto» y «lo que sigue»: la cifra, la barra destacada, los
+     enlaces y el foco. Reemplaza al rojo como acento.
+   - El semáforo: rojo, «no cumple» (el vivo de antes es su señal, y el de texto se
+     oscurece a #9C150C para llegar a 7:1 sobre su fondo); amarillo dorado, «en
+     riesgo»; verde azulado (h 164), «cumple» y «hecho», que con deuteranopía se
+     separa del rojo (ΔE 0,094; uno amarillento quedaba a 0,036).
+   - Cada estado en tres tokens: la señal plena (--good, para gráficos), su texto
+     (--good-ink, a 7:1 sobre la diapositiva, el papel y su fondo) y su fondo
+     (--good-soft). El amarillo pleno no llega a 3:1 sobre el papel: en un gráfico
+     va con borde o etiqueta.
+   - Papel, tinta, el gris único, filetes y marcas: sin cambios. */
+[data-identidad="grilla-modular"] {
+  --paper: #F7F5F0;  --surface: #FAFAF8;
+  --ink: #0A0A08;  --ink-soft: #3F3D37;  --ink-faint: #3F3D37;
+  --line: #D8D5C9;  --mark: #8C897F;
+  --accent: #2B4CAD;  --accent-soft: #E6EDFC;  --accent-ink: #2B4CAD;  --on-accent: #FFFFFF;
+  --good: #007754;  --good-ink: #005B3F;  --good-soft: #D9F5E7;
+  --warn: #FCC100;  --warn-ink: #654C00;  --warn-soft: #FFEDC5;
+  --critical: #C0281C;  --critical-ink: #9C150C;  --critical-soft: #FDE7E3;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 0px;
+  --shadow: none;
+}
+[data-identidad="grilla-modular"][data-theme="dark"] {
+  --paper: #16140F;  --surface: #1E1B15;
+  --ink: #EFEAE0;  --ink-soft: #CFC7B7;  --ink-faint: #CFC7B7;
+  --line: #332E24;  --mark: #726A59;
+  --accent: #5B85F2;  --accent-soft: #232D45;  --accent-ink: #80A4F8;  --on-accent: #16140F;
+  --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
+  --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
+  --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+}
+@media (prefers-color-scheme: dark) {
+  [data-identidad="grilla-modular"]:not([data-theme="light"]) {
+    --paper: #16140F;  --surface: #1E1B15;
+    --ink: #EFEAE0;  --ink-soft: #CFC7B7;  --ink-faint: #CFC7B7;
+    --line: #332E24;  --mark: #726A59;
+    --accent: #5B85F2;  --accent-soft: #232D45;  --accent-ink: #80A4F8;  --on-accent: #16140F;
+    --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
+    --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
+    --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+  }
+}
+</style>
+<style data-bv="nucleo/base.css" data-version="1.0.0">
+/* base-visual · núcleo · base — v1.0.0 (la 1.0; sin cambios desde la v0.2.0)
+   Lo mínimo común a todo producto: documento, texto, enlaces, foco y movimiento.
+   Solo lee tokens. Recoge lo aprendido al corregir docencia (2026-09-30): enlaces
+   subrayados, foco visible, movimiento reducido y contenido visible sin JS.
+   v0.1.1: los enlaces usan el acento de texto, y la numeración y las viñetas van
+   en mono y en tinta (el rojo racionado: la estructura la marca la mono).
+   v0.1.2: body declara su color, su letra y su interlineado, no solo el fondo.
+   Si los hereda de html, cualquier estilo previo sobre body los pisa: el
+   esqueleto de un Artifact pone un color casi negro y 14 px de sistema, y el
+   texto quedaba oscuro sobre fondo oscuro, en otra letra y apretado.
+   v0.2.0 (dimensión 1): la numeración de las listas va en mono, al tamaño de los
+   metadatos (--size-meta) y sin punto: marca la estructura sin competir con el
+   texto (F3; decisión de JP, 2026-10-01). Sin ceros a la izquierda: esos quedan
+   para secuencias reales, como la agenda y el pie («06 / 23»). */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  font-family: var(--font-text); color: var(--ink); background: var(--paper);
+  line-height: var(--leading);
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); font-size: 1rem; line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; margin: 0 0 var(--space-3); }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+img, svg, video { max-width: 100%; height: auto; }
+code, kbd, samp { font-family: var(--font-mono); font-size: max(12px, .92em); }
+li::marker { font-family: var(--font-mono); color: var(--ink-soft); }
+@counter-style bv-numero { system: extends decimal; suffix: "\2002"; }  /* «1 », sin punto */
+ol { list-style-type: bv-numero; }
+ol > li::marker { font-size: var(--size-meta); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* enlaces: se distinguen por algo más que el color (WCAG 1.4.1) */
+a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* movimiento reducido: sin animaciones ni desplazamiento suave */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* para lectores de pantalla: presente en el documento, invisible en pantalla */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+<style data-bv="nucleo/componentes.css" data-version="1.6.0">
+/* base-visual · núcleo · componentes — v1.6.0 (Etapa 4: lo que pidió el uso)
+   Componentes de páginas Y de diapositivas, con una sola definición: los tamaños
+   salen de los tokens de contexto (--size-*), que .slide redefine en deck.css
+   (revisión del 2026-09-30, D1). Solo leen tokens. Nada baja de 12 px y todo lo
+   táctil mide --tap.
+   Acento racionado (decisión de JP, 2026-09-30): en texto solo lo llevan la cifra,
+   los enlaces, desde la v0.4.0 la etiqueta «en curso» y desde la v0.7.0 el .destacado; la estructura (kicker, etiquetas, numeración, botones) va en
+   tinta y mono, la voz utilitaria (F3).
+   v0.2.0 (exploraciones/2026-10-01-tipografia-escala/): kicker en mono 500 y
+   .05em; títulos en 700 y la cifra en 800; el texto corrido (cuerpo, nota de la
+   cifra y fuente) usa --leading y --measure, que la diapositiva redefine; la cifra,
+   con caja de .85 (los dígitos no tienen descendentes) y unidad en 400.
+   v0.6.0 (exploraciones/2026-10-11-componentes/): la tarjeta pasa a ser una ficha de
+   borde --mark; los grupos de fichas (.tarjetas) miden lo mismo y alinean sus filas;
+   el veredicto y la cita son fichas; las barras llevan el valor en la punta, con
+   --v (0 a 1) en lugar de un ancho en %. La fuente en el pie está en deck.css.
+   v0.7.0 (exploraciones/2026-10-11-extraccion/, revisiones/2026-10-11-extraccion-grupo-d.md):
+   la pregunta (el quiz y el clasificador de los recursos, con nucleo/pregunta.js), las
+   alternativas de una predicción, la cita sola y lo que los decks de GEP201 escribían a mano
+   (el texto de las tablas y de las fichas en la diapositiva, la nota de una lista, el
+   .destacado, las .etiquetas, la fila destacada y el cierre con QR).
+   v0.7.1 (ronda 3 de la misma exploración, decisión de JP): para destacar, se atenúa el resto.
+   El paso actual de las columnas y la fila destacada de una tabla dejan el azul y el fondo
+   celeste: lo importante queda en tinta y lo demás pasa a --ink-soft.
+   v1.1.0 (exploraciones/2026-10-15-cierre-etapa-2/, decisión 1 de JP): el botón secundario y el
+   desplegable llevan el borde de la ficha, --mark (3:1 o más en las tres identidades y los dos
+   temas; --line daba de 1,20 a 1,57:1). --mark para lo que es un objeto; --line, para el filete.
+   v1.2.0 (exploraciones/2026-10-15-composicion/, decisiones 2 y 3 de JP): la secuencia y la red de
+   causas, las dos formas que más se repetían fuera del núcleo (11 de 200 diapositivas en seis decks),
+   con nucleo/red.js para las flechas de la red.
+   v1.3.0 (exploraciones/2026-10-18-lista-con-nota/): la agenda como el índice de un libro (decisión de
+   JP del 2026-10-18) y la lista de la diapositiva en el eje (el número cuelga en el margen).
+   v1.4.0 (revisiones/2026-10-24-recursos-y-apps/): la lista de control de los recursos, compuesta con lo
+   que ya había (el marco de la página está en pagina.css).
+   v1.5.0 (exploraciones/2026-10-29-recursos/, decisiones de JP del 2026-10-29 y 2026-10-31): la lista de
+   control en una hoja (E); el clasificador, una categoría debajo de otra en el celular (C); el contador de
+   cada paso en una fila con su botón (C, .puntaje); cada pregunta en su ficha, con el veredicto de la
+   explicación en negrita (E, y C para el alcance: también la pregunta suelta).
+   v1.6.0 (revisiones/2026-12-06-diagnostico-claude-ai/contraste.md, R1; lo técnico, sin decisión visual): lo que
+   los productos resolvían cada uno en su <style>. El cuerpo parte una URL larga (la página del CEPLAN); la
+   etiqueta se parte cuando no cabe en su fila (la guía del Triángulo de GEP201) y, dentro del texto corrido, va
+   en línea (el CEPLAN); Copiar, de tres recursos (la revisión con IA de GEP201, las entregas con IA del Taller
+   PpR y la guía «Un asistente de evidencia»). */
+
+/* F1: la cornisa y la tesis (principios/firma.md) */
+.kicker { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 var(--space-2); }
+.kicker .sub { color: var(--ink); }
+.titulo { font-family: var(--font-display); font-size: var(--size-title); font-weight: 700; line-height: var(--leading-tight); text-wrap: balance; max-width: var(--measure-title); margin: 0 0 var(--space-3); }
+.titulo.xl { font-size: var(--size-title-xl); }
+/* v1.6.0: una URL larga (una lista de fuentes) se parte donde haga falta, en vez de ensanchar la página */
+.cuerpo { font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
+/* la lista del cuerpo (v0.7.0; la .lista de la sesión 8 y la .causes de la sesión 7 de GEP201):
+   un poco de aire entre ítems y, si hace falta, una nota por ítem, debajo, en gris y al
+   tamaño de los metadatos. La numeración es la de base.css (mono, sin punto).
+   <ol class="cuerpo"><li><b>Qué es un programa presupuestal</b> <span class="nota">…</span></li></ol> */
+.cuerpo li + li { margin-top: .35em; }
+.cuerpo li > .nota { display: block; font-size: var(--size-meta); line-height: var(--leading); color: var(--ink-soft); }
+/* v1.3.0: la lista de la diapositiva, en el eje. El texto empezaba 40 px a la derecha de la cornisa
+   (el relleno que el navegador le pone a toda lista); ahora el número o la viñeta cuelga en el margen
+   y el texto empieza donde empiezan la cornisa y el título (medido el 2026-10-18,
+   exploraciones/2026-10-18-lista-con-nota/). Solo la lista suelta en el eje: dentro de una columna o
+   de una ficha, el número no tiene margen donde colgar */
+.slide .pad > :is(ol, ul).cuerpo { padding-left: 0; }
+
+/* la agenda: el índice de un libro (v1.3.0; decisión de JP del 2026-10-18, E1;
+   exploraciones/2026-10-18-lista-con-nota/). Solo el título de cada parte, una guía de puntos y, al
+   final, el folio de la diapositiva donde empieza la parte, con la letra del folio del pie (mono,
+   gris): el «19» del índice es el «19 / 34» del pie. El número de la parte cuelga en el margen y es el
+   de la pestaña de su divisor. Los títulos, un paso más grandes que el cuerpo (1,25), para que la
+   agenda no se vea chica. Los folios los pone `ensamblar.py numerar` desde los divisores (--parte).
+   En el celular, sin guía.
+   <ol class="indice"><li><span class="fila"><span class="que">Del dato a la causa</span>
+     <span class="guia" aria-hidden="true"></span><span class="folio">19</span></span></li>…</ol> */
+ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--size-body) * 1.25); line-height: 1.25; font-weight: 700; }
+.indice > li + li { margin-top: calc(var(--slide-line, var(--space-5)) * .5); }
+.indice > li::marker { font-weight: 500; }
+.indice .fila { display: flex; align-items: baseline; gap: .5em; }
+.indice .que { min-width: 0; }
+.indice .guia { flex: 1 1 2em; min-width: 2em; border-bottom: 2px dotted var(--mark); }
+.indice .folio { flex: none; font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 400; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .indice .guia { display: none; }
+  .indice .folio { margin-left: auto; }
+}
+
+/* «mira esto» dentro del texto (v0.7.0; el .hl de la sesión 7 y la .pregunta de la sesión 8):
+   el acento de texto en negrita. Es el azul de «mira esto» (v0.4.0), así que va una vez por
+   diapositiva, como el resto del acento. Una frase: <b class="destacado">…</b>; una línea
+   entera: <p class="cuerpo destacado">…</p> */
+.destacado { color: var(--accent-ink); font-weight: 700; }
+
+/* un grupo de etiquetas (v0.7.0; los .chips de la sesión 7): una fila que se parte
+   <p class="etiquetas"><span class="etiqueta">Grupo 1 · PP 0068</span>…</p> */
+.etiquetas { display: flex; flex-wrap: wrap; gap: .6em; font-size: var(--size-meta); max-width: none; margin: 0; padding: 0; list-style: none; }
+
+/* F2: fuente visible donde está el dato. Sin filete (provisional: el filete
+   dentro de una tarjeta hacía doble línea con su borde, gusto 2) */
+.fuente { font-family: var(--font-mono); font-size: var(--size-meta); line-height: var(--leading); color: var(--ink-faint); max-width: 90ch; margin: var(--space-4) 0 0; }
+
+/* tarjeta = la ficha (dimensión 4, 2026-10-11): fondo --surface y borde de 1 px. En la
+   Grilla, que no lleva sombra ni esquinas redondeadas, es una ficha rectangular. El
+   borde es --mark y no --line: --line da 1,41:1 sobre la diapositiva (el mismo color
+   del filete fino que «no se veía clara»); --mark da 3,35:1, y la casa pide 3:1 a los
+   objetos gráficos. Si en el aula no separa las fichas desde la última fila: --ink-soft
+   (6,75:1 con luz de sala) o la variante .fondo (ficha, «Cuándo reconsiderar») */
+.tarjeta { background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-5); }
+.tarjeta > :last-child { margin-bottom: 0; }
+.slide .tarjeta { padding: max(var(--space-4), calc(var(--size-body) * .9)); }
+
+/* cifra protagonista: un número grande, su unidad y una nota. Es la pieza de
+   texto que lleva el acento del bloque */
+.cifra { font-family: var(--font-figure, var(--font-display)); font-size: var(--size-figure); font-weight: 800; line-height: .85; letter-spacing: -.02em; color: var(--accent-ink); font-variant-numeric: proportional-nums; margin: 0; }
+.cifra .unidad { font-family: var(--font-text); font-size: .4em; font-weight: 400; color: var(--ink-soft); }
+.cifra-nota { color: var(--ink-soft); font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); margin: var(--space-2) 0 0; }
+
+/* etiqueta: neutra por defecto; el estado lleva color y palabra (el color nunca
+   va solo), sin signo: la Grilla habla con letra (F3) y un ícono es el registro
+   de las aplicaciones. v0.4.0: la palabra en el -ink del estado, sobre su -soft.
+   Caja homogénea (pedido de JP, 2026-10-09): suelta, mide lo que la palabra más
+   larga de los estados («no cumple», «en riesgo», «pendiente»: 9 letras de mono
+   con su espaciado, más el relleno y el borde), con la palabra centrada; en una
+   tabla llena su columna, así la columna queda pareja.
+   «En curso» (.sigue) es lo que sigue: el azul, en la palabra y en el borde.
+   v1.6.0: si no cabe en su fila, se parte (antes, white-space: nowrap: «Mark H. Moore · Harvard Kennedy School» en
+   la cabeza de una página desbordaba 362 px en un celular de 320). Una de hasta 9 letras sigue en una línea: la
+   caja mide eso como mínimo */
+.etiqueta {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+  min-width: calc(9 * (1ch + .06em) + 1.4em + 2px); max-width: 100%; white-space: normal;
+  font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-soft); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); padding: .2em .7em;
+}
+.etiqueta.buena { color: var(--good-ink); background: var(--good-soft); border-color: transparent; }
+.etiqueta.alerta { color: var(--warn-ink); background: var(--warn-soft); border-color: transparent; }
+.etiqueta.critica { color: var(--critical-ink); background: var(--critical-soft); border-color: transparent; }
+.etiqueta.sigue { color: var(--accent-ink); border-color: var(--accent); }
+.tabla td > .etiqueta { display: flex; }
+/* v1.6.0: dentro del texto corrido, en línea: una etiqueta larga («Dato leído en prensa: …») parte línea como el
+   texto, y cada pedazo lleva su caja (box-decoration-break). Sin la caja homogénea: es una palabra de la oración.
+   Con el interlineado de 1,9 de su letra, la caja de un pedazo no toca la del renglón de al lado, y la línea que
+   lleva una etiqueta crece poco: en la página, menos de 1 px (25,7 frente a 24,8; con la caja de antes, 27,3); en la
+   diapositiva, unos 2 (29,2 frente a 26,9 en la escala de sala). Medido el 2026-12-06 (auditoria/pruebas/recurso.py);
+   se probó antes en la página del CEPLAN.
+   <p class="cuerpo">… <span class="etiqueta alerta">Cuidado</span> al decirlo …</p> */
+:is(.cuerpo, .entrada, .retro, .lectura, .razones, .cifra-nota) .etiqueta {
+  display: inline; line-height: 1.9; margin-inline: .15em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* fichas en paralelo (dimensión 4): un veredicto, una cita frente a otra. El grupo pone
+   --n columnas del mismo ancho (por defecto 2) y cada ficha ocupa --filas filas con
+   subgrid: las fichas miden lo mismo y cada fila (el estado, el nombre, el dato…)
+   queda a la misma altura en todas, aunque el texto de una sea más largo. --filas
+   tiene que ser el número de hijos de la ficha (4 en el veredicto, 2 en la cita); sin
+   declararlo vale 1, para una ficha de un solo bloque. En el celular se apilan.
+   <div class="tarjetas" style="--filas: 4">
+     <div class="tarjeta veredicto buena">
+       <span class="etiqueta buena">Cumple</span>
+       <p class="nombre">Déficit fiscal</p><p class="dato">2,2 %</p><p class="detalle">…</p>
+     </div>…
+   </div> */
+.tarjetas { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); grid-auto-rows: auto; column-gap: var(--slide-gutter, var(--space-5)); row-gap: 0; align-items: stretch; }
+.tarjetas > .tarjeta { display: grid; grid-row: span var(--filas, 1); grid-template-rows: subgrid; row-gap: .5em; align-content: start; min-width: 0; margin: 0; }
+.tarjetas > .tarjeta > * { margin: 0; max-width: none; }
+
+/* el texto de una ficha (v0.7.0; los casos y los instrumentos de la sesión 7): el rótulo es un
+   .kicker, la cabeza un .nombre, el texto un <p> a .82 del cuerpo en la diapositiva (20,5 px al
+   proyectar, como la cita) y, si lleva, su .fuente al final. Antes, un <p> suelto dentro de
+   una ficha salía a 16 px al proyectar. --filas es el número de hijos.
+   <div class="tarjetas" style="--n: 3; --filas: 3">
+     <div class="tarjeta"><p class="kicker">Caso 1</p><p class="nombre">Reino Unido, 1998–2008</p><p>…</p></div>…
+   </div> */
+.tarjeta .nombre { font-size: var(--size-body); font-weight: 700; line-height: 1.2; }
+:where(.slide .tarjeta) > p { font-size: calc(var(--size-body) * .82); line-height: 1.3; }
+
+/* el veredicto: el estado (etiqueta, sola: el color de la ficha no dice nada), lo que se
+   mide (.nombre), el dato y su descripción */
+.veredicto .etiqueta { justify-self: start; align-self: start; }
+.veredicto .dato { font-size: calc(var(--size-body) * 1.6); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.veredicto .detalle { font-size: calc(var(--size-body) * .82); line-height: 1.3; color: var(--ink-soft); }
+
+/* la cita: la misma ficha, sin estado. El rótulo de quién habla es un .kicker (mono) y el
+   texto citado va a .82 del cuerpo (20,5 px al proyectar, los que se vieron en clase;
+   antes `.dos p` le ganaba a `.cita` y el .9 declarado no se aplicaba nunca). Dos filas.
+   <div class="tarjetas" style="--filas: 2">
+     <figure class="tarjeta cita"><figcaption class="kicker">Autor</figcaption><blockquote>…</blockquote></figure>…
+   </div> */
+.cita { margin: 0; }
+.cita > blockquote { margin: 0; font-size: calc(var(--size-body) * .82); line-height: 1.3; }
+
+/* la cita sola (v0.7.0, decisión de JP del 2026-10-11; exploraciones/2026-10-11-extraccion/,
+   E de la ronda 2): sin caja. La ficha es para dos citas frente a frente; sola, sería un marco
+   alrededor del texto. Va en el mismo orden que la ficha: quién lo dice, corto y en mono, y
+   después la cita, al tamaño y en la medida del cuerpo, con la comilla de apertura colgada
+   para que el texto quede en el eje. La referencia completa va en la .fuente del pie, como
+   cualquier dato. Una frase en <b> solo si es la que prueba el título, y entonces la fuente
+   dice «Énfasis añadido».
+   <figure class="cita-sola"><figcaption class="kicker">Quién lo dice</figcaption><blockquote>«…»</blockquote></figure> */
+.cita-sola { display: grid; gap: .6em; margin: 0; }
+.cita-sola > .kicker { margin: 0; }
+.cita-sola > blockquote { margin: 0; font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); text-indent: -.5em; }
+
+/* las alternativas de una predicción en la diapositiva (v0.7.0; C de la exploración del
+   2026-10-11): una ficha por alternativa, la letra en mono y el valor que se vota al tamaño
+   del título grande. La respuesta se revela con la flecha: una etiqueta en su ficha con .step
+   (en lectura y al imprimir se ve). --filas: 3 con la etiqueta, 2 sin ella.
+   <div class="tarjetas alternativas" style="--n: 3; --filas: 3">
+     <div class="tarjeta"><p class="kicker">A</p><p class="valor">≈ 10 %</p></div>
+     <div class="tarjeta"><p class="kicker">B</p><p class="valor">≈ 33 %</p><span class="etiqueta buena step">Correcta</span></div>…
+   </div> */
+.tarjetas.alternativas .valor { font-size: var(--size-title-xl); font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tarjetas.alternativas .etiqueta { justify-self: start; }
+
+/* variante .fondo (la alternativa viva de JP, 2026-10-11): el estado como fondo en lugar
+   de solo la etiqueta. La ficha toma el -soft de su estado (.buena, .alerta, .critica en
+   la ficha), pierde el borde (sin borde, el panel es la caja) y la etiqueta queda como
+   palabra sobre el fondo. Los fondos dan 1,11:1 sobre la diapositiva: se ven en pantalla
+   y se lavan con luz de sala; se activa si la etiqueta no se distingue desde la última
+   fila. La cita se queda como ficha neutra.
+   <div class="tarjetas fondo" style="--filas: 4">…</div> */
+.tarjetas.fondo > .tarjeta { border-color: transparent; }
+.tarjetas.fondo > .tarjeta.buena { background: var(--good-soft); }
+.tarjetas.fondo > .tarjeta.alerta { background: var(--warn-soft); }
+.tarjetas.fondo > .tarjeta.critica { background: var(--critical-soft); }
+.tarjetas.fondo .etiqueta { background: transparent; padding-inline: 0; justify-content: flex-start; min-width: 0; }
+.tarjetas.fondo .detalle { color: var(--ink); }
+
+/* botón: en tinta y en mono, como en los decks de GEP201 y la app de evaluación
+   (revisión, P3). Una identidad con manual de marca puede cambiarlo con --action */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap); padding: 0 var(--space-5);
+  font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--on-action, var(--paper)); background: var(--action, var(--ink));
+  border: 1px solid var(--action, var(--ink)); border-radius: var(--radius); cursor: pointer; text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.boton:hover { color: var(--on-accent); background: var(--action-hover, var(--accent)); border-color: var(--action-hover, var(--accent)); }
+.boton.secundario { color: var(--ink); background: transparent; border-color: var(--mark); }  /* v1.1.0: antes --line */
+.boton.secundario:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+.boton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* la pregunta (v0.7.0, decisión de JP del 2026-10-11; exploraciones/2026-10-11-extraccion/, B):
+   el quiz y el clasificador de los recursos son la misma pieza. Un enunciado, sus
+   alternativas (botones de verdad, con el borde de la ficha: --mark da 3,35:1 y la casa pide
+   3:1 al borde de un control) y la explicación. Al responder, nucleo/pregunta.js marca
+   .respondida, .correcta y .elegida y pone dos etiquetas: «Correcta» en la correcta e
+   «Incorrecta» en la elegida, si no lo era. El resto no cambia de color (cada color dice una
+   sola cosa, y lo dice la etiqueta, sin ✓ ni ✗). La respuesta y las explicaciones van en el
+   HTML: data-correcta en la pregunta, data-valor en cada alternativa y, en cada explicación,
+   data-para con las alternativas a las que responde (sin data-para, se muestra siempre). Sin
+   JS se ven todas las explicaciones, como una hoja de respuestas.
+   <div class="pregunta" data-correcta="b">
+     <p class="kicker">Pregunta 2 de 5</p>
+     <p class="enunciado">…</p>
+     <div class="alternativas">
+       <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">…</span></button>…
+     </div>
+     <p class="retro" data-para="b"><b>Correcto:</b> …</p><p class="retro" data-para="a c d"><b>No es eso:</b> …</p>
+   </div>
+   El clasificador: la misma pieza con .clasificar y alternativas cortas, sin .letra; van en
+   fila y en mono.
+   v1.5.0 (exploraciones/2026-10-29-recursos/, pasos 4 a 6): cada pregunta, en su ficha (el fondo y el
+   borde de la hoja de la lista de control): agrupa el enunciado, las alternativas y la explicación,
+   que antes iban todos a la misma distancia. Cada explicación empieza con su veredicto en <b> y dos
+   puntos. En el celular, un clasificador de tres categorías o más las pone una debajo de otra, a todo
+   el ancho; con dos, en dos mitades (antes se partían en renglones de distinto largo; usa :has(), y sin
+   él se queda en fila). El contador de cada paso, al final del paso, en una fila con su botón; cuenta y
+   reinicia solo las preguntas de su .seccion:
+   <div class="puntaje"><p data-puntaje></p><button class="boton secundario" type="button" data-reiniciar>Responder de nuevo</button></div> */
+.pregunta {
+  display: grid; gap: var(--space-4); max-width: 46rem;
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius);
+  padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-5)) var(--space-5);
+}
+.pregunta > * { margin: 0; }
+.pregunta .enunciado { font-family: var(--font-display); font-size: calc(var(--size-body) * 1.25); font-weight: 700; line-height: 1.3; max-width: var(--measure); }
+.pregunta .alternativas { display: grid; gap: var(--space-2); }
+.pregunta .alternativa {
+  display: flex; align-items: flex-start; gap: var(--space-3); width: 100%; min-height: var(--tap);
+  padding: var(--space-3) var(--space-4); margin: 0;
+  font: inherit; font-size: var(--size-body); line-height: var(--leading); text-align: left; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-out);
+}
+.pregunta .alternativa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pregunta:not(.respondida) .alternativa:hover { border-color: var(--ink); }
+.pregunta .alternativa .letra { flex: none; min-width: 1.2em; padding-top: .2em; font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--ink-soft); }
+/* v1.5.0: con la ficha, a 320 y 360 px la palabra más larga y la etiqueta ya no cabían en una fila y empujaban la
+   página; ahora, si no caben, la etiqueta baja a su renglón, a la derecha */
+.pregunta .alternativa { flex-wrap: wrap; row-gap: var(--space-2); }
+.pregunta .alternativa .texto { flex: 1 1 8rem; }
+.pregunta .alternativa .etiqueta { flex: none; align-self: center; }
+.pregunta:not(.clasificar) .alternativa .etiqueta { margin-left: auto; }
+.pregunta.respondida .alternativa { cursor: default; }
+.pregunta.respondida .alternativa:is(.correcta, .elegida) { border-color: var(--ink); }
+.pregunta.respondida .alternativa:not(.correcta):not(.elegida) { color: var(--ink-soft); }
+.pregunta .retro { font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); }
+.pregunta .retro > b:first-child { font-weight: 700; }
+.js .pregunta:not(.respondida) .retro, .js .pregunta .retro.otra { display: none; }
+.pregunta.clasificar .enunciado { font-family: var(--font-text); font-size: var(--size-body); font-weight: 400; line-height: var(--leading); }
+.pregunta.clasificar .alternativas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pregunta.clasificar .alternativa { width: auto; max-width: 100%; flex-wrap: wrap; row-gap: var(--space-1); align-items: center; font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 44rem) {
+  .pregunta.clasificar .alternativas:has(> .alternativa:nth-child(3)) { display: grid; }
+  .pregunta.clasificar .alternativas:has(> .alternativa:nth-child(3)) > .alternativa { width: 100%; flex-wrap: nowrap; }
+  .pregunta.clasificar .alternativas:has(> .alternativa:nth-child(3)) .etiqueta { margin-left: auto; }
+  .pregunta.clasificar .alternativas:not(:has(> .alternativa:nth-child(3))) { display: grid; grid-template-columns: 1fr 1fr; }
+  .pregunta.clasificar .alternativas:not(:has(> .alternativa:nth-child(3))) > .alternativa { width: 100%; align-content: flex-start; }
+}
+/* el contador de un paso: el avance a la izquierda y el botón a la derecha; si no caben (en el celular), el
+   botón baja a la izquierda, debajo del avance. La misma cabecera que la de la lista de control */
+.puntaje {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+  max-width: 46rem; margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--mark);
+  font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft);
+}
+.puntaje > * { margin: 0; }
+
+/* desplegable: <details> nativo (teclado y lectores de pantalla sin JS) */
+.desplegable { background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); }  /* v1.1.0: antes --line */
+.desplegable + .desplegable { margin-top: var(--space-2); }
+.desplegable > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  min-height: var(--tap); padding: var(--space-3) var(--space-4); cursor: pointer; list-style: none; font-weight: 600;
+}
+.desplegable > summary::-webkit-details-marker { display: none; }
+.desplegable > summary::after { content: "▾"; color: var(--ink-soft); transition: transform var(--dur-2) var(--ease-out); }
+.desplegable[open] > summary::after { transform: rotate(180deg); }
+.desplegable > :not(summary) { padding: 0 var(--space-4) var(--space-4); margin: 0; }
+.desplegable[open] { border-color: var(--ink-faint); }
+
+/* la lista de control (v1.4.0): quien la usa revisa su propio trabajo contra criterios y marca lo que
+   cumple (tres recursos de GEP201 la tienen: revisiones/2026-10-24-recursos-y-apps/). Compuesta con lo
+   que ya había, sin decisión visual nueva: cada criterio es una fila con el borde de la ficha (--mark,
+   como la alternativa de la pregunta) y una casilla nativa en tinta; lo marcado pasa el borde a tinta,
+   sin color (cada color dice una sola cosa). El avance va en mono («4 de 10») con una pista como la del
+   progreso de la página del plan. nucleo/pagina.js guarda lo marcado en el navegador y lo cuenta; sin
+   JS se marca igual y no guarda.
+   v1.5.0 (exploraciones/2026-10-29-recursos/, paso 2, E: la distribución del autochequeo original de
+   GEP201 con la identidad de hoy): la lista en una hoja (--surface, borde --mark, relleno), que la separa
+   del texto que se lee; una cabecera con el avance y el botón para empezar de nuevo, cerrada por un
+   filete; los criterios en renglones con filete de --mark (3:1, el de un control), sin caja; lo marcado se
+   atenúa a --ink-soft y lo que falta queda en tinta (F4: para destacar, se atenúa el resto); en la
+   computadora, los criterios a 0,9 del cuerpo; la nota, al pie.
+   <div class="lista-control" data-lista="cadena">
+     <p class="avance"><span data-avance>0 de 6</span> <span class="pista" aria-hidden="true"><span class="barra"></span></span>
+       <button class="boton secundario" type="button" data-desmarcar>Empezar de nuevo</button></p>
+     <fieldset><legend class="kicker">El problema</legend>
+       <label class="criterio"><input type="checkbox"> <span>…</span></label>…</fieldset>
+     <p class="nota">Tu avance se guarda en este navegador.</p>
+   </div> */
+.lista-control {
+  --hecho: 0; display: grid; gap: var(--space-5); max-width: 46rem;  /* --hecho (0 a 1) lo pone pagina.js */
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius);
+  padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-6)) var(--space-5);
+}
+.lista-control > * { margin: 0; }
+.lista-control fieldset { display: grid; gap: 0; min-width: 0; margin: 0; padding: 0; border: 0; }
+.lista-control legend { padding: 0; margin-bottom: var(--space-2); }
+.lista-control .criterio {
+  display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--tap); padding: var(--space-3) 0;
+  font-size: var(--size-body); line-height: var(--leading); border-top: 1px solid var(--mark); cursor: pointer;
+}
+.lista-control fieldset > .criterio:last-child { border-bottom: 1px solid var(--mark); }
+.lista-control .criterio input { flex: none; width: 1.25em; height: 1.25em; margin: .15em 0 0; accent-color: var(--ink); cursor: pointer; }
+.lista-control .criterio:hover > span { text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: .2em; }
+.lista-control .criterio:has(input:checked) { color: var(--ink-soft); }
+.lista-control .criterio:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lista-control .criterio input:focus-visible { outline: none; }
+/* la cabecera: el avance a la izquierda y el botón a la derecha; si no caben, el botón baja a la izquierda */
+.lista-control .avance {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+  max-width: none; padding-bottom: var(--space-4); border-bottom: 1px solid var(--mark);
+  font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft);
+}
+.lista-control .avance .pista { flex: 1; max-width: 12rem; height: .6em; margin-right: auto; background: var(--line); border-radius: var(--radius); overflow: hidden; }
+.lista-control .avance .barra { display: block; width: calc(var(--hecho) * 100%); height: 100%; background: var(--ink); }
+.lista-control .nota { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--size-meta); color: var(--ink-soft); }
+@media (min-width: 75rem) {
+  .lista-control .criterio { font-size: .9em; }
+}
+
+/* copiar (v1.6.0; tres recursos la tenían, cada uno con su copia local: la revisión con IA de GEP201, las entregas
+   con IA del Taller PpR y la guía «Un asistente de evidencia»): quien la usa copia un texto para pegarlo en otra
+   herramienta (un prompt, una plantilla de bitácora). Un rótulo opcional (.kicker), el texto en un <pre> en mono con
+   el fondo y el borde de la ficha, el botón secundario y lo que pasó («Copiado»), que también lo oye un lector de
+   pantalla. Un párrafo por renglón: pre-wrap lo parte al ancho de la pantalla (un texto partido a mano a unos 76
+   caracteres se corta a la mitad de cada línea en el celular). nucleo/pagina.js copia el <pre> cuyo id dice
+   data-copiar; si el navegador no deja, lo selecciona y lo dice. Sin JS, el texto se ve y se selecciona a mano.
+   <div class="copiar">
+     <p class="kicker">El prompt</p>
+     <pre id="pedido">…</pre>
+     <button class="boton secundario" type="button" data-copiar="pedido">Copiar el pedido</button>
+     <span class="hecho" aria-live="polite"></span>
+   </div> */
+.copiar { display: grid; gap: var(--space-3); justify-items: start; max-width: 46rem; }
+.copiar > .kicker { margin: 0; }
+.copiar pre {
+  width: 100%; margin: 0; padding: var(--space-3) var(--space-4); white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-mono); font-size: var(--size-meta); line-height: var(--leading);
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius);
+}
+.copiar .hecho { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+
+/* tabla: filetes finos, cabeceras en mono, cifras alineadas */
+.tabla-contenedor { overflow-x: auto; }
+.tabla { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.tabla th { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; }
+.tabla th, .tabla td { padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tabla .num { text-align: right; font-family: var(--font-mono); }
+.tabla caption { caption-side: bottom; text-align: left; font-size: var(--size-meta); color: var(--ink-faint); padding-top: var(--space-2); }
+/* la fila que hay que mirar (v0.7.1, decisión de JP del 2026-10-11, D de la ronda 3 de
+   exploraciones/2026-10-11-extraccion/): no se marca la fila, se atenúan las demás. La
+   destacada queda en tinta y las otras pasan a --ink-soft (10,4:1, sobre el 7:1 de la casa),
+   con la negrita en 500; las etiquetas de estado no cambian. Reemplaza al fondo celeste de la
+   v0.7.0 (la tr.clave de la sesión 8), que no combinaba y se lavaba con luz de sala (1,12:1) */
+.tabla:has(tr.destacada) tbody tr:not(.destacada) td { color: var(--ink-soft); }
+.tabla:has(tr.destacada) tbody tr:not(.destacada) td b { font-weight: 500; }
+/* en la diapositiva (v0.7.0; la regla local de la sesión 8): las celdas a .82 del cuerpo
+   (20,5 px al proyectar; antes heredaban los 16 px de body) y, al proyectar, la tabla no se
+   encoge ni se vuelve una región con barra: si no cabe, se acorta el texto o va la .densa.
+   El estado de una fila va como etiqueta (.etiqueta.critica), no en rojo suelto */
+.slide .tabla td { font-size: calc(var(--size-body) * .82); line-height: 1.3; }
+@media (min-width: 721px) { .slide .tabla-contenedor { flex-shrink: 0; overflow: visible; } }
+
+/* marco de gráfico (PLAN §4.5): kicker, título que afirma, gráfico, fuente.
+   Patrón: las marcas se dibujan; las etiquetas son texto HTML, así respetan el
+   piso de 12 px en celular (el texto dentro de un SVG escalado no lo respeta).
+   Las medidas van en em: crecen con --size-meta en la diapositiva. Una barra
+   destacada en acento; el resto en --mark, más liviano que el texto (revisión, C4).
+   Barras con el valor en la punta (dimensión 4, 2026-10-11; «bars → value at the tip»,
+   guía de gráficos): cada fila lleva su --v (0 a 1) y el valor se pega al final de su
+   barra, no en una columna aparte. La barra se mide sobre una pista cuyo 100 % deja
+   4.5em libres a la derecha para el valor del extremo (--valor-ancho, si el valor es
+   más largo que «100 %»).
+   <dl class="barras">
+     <dt>Programa A</dt><dd style="--v: .82"><span class="barra destacada"></span><span class="valor">82 %</span></dd>…
+   </dl> */
+.marco { margin: 0; }
+.barras { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .6em .9em; align-items: center; margin: var(--space-3) 0 0; font-family: var(--font-mono); font-size: var(--size-meta); }
+.barras dt { color: var(--ink-soft); }
+.barras dd { position: relative; height: 1.2em; margin: 0 var(--valor-ancho, 4.5em) 0 0; }
+.barras .barra { display: block; width: calc(var(--v) * 100%); height: 100%; background: var(--mark); border-radius: var(--radius); }
+.barras .barra.destacada { background: var(--accent); }
+.barras .valor { position: absolute; left: calc(var(--v) * 100% + .7em); top: 0; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Composiciones sobre la retícula de 12 columnas (v0.5.0, dimensión 3; fichas en
+   exploraciones/2026-10-09-espaciado-ritmo/). El canal entre columnas es
+   --slide-gutter (una línea del cuerpo), que define el marco de la diapositiva;
+   en una página sin él, vale --space-5. En el celular todas se apilan. */
+
+/* cifra al lado de sus razones: la cifra es la evidencia de un título que afirma.
+   El número y lo que mide, en las columnas 1 a 5; las razones, en las 6 a 12,
+   alineados arriba.
+   <div class="cifra-campo">
+     <div class="cifra-dato"><p class="cifra">7 650 <span class="unidad">%</span></p><p class="cifra-nota">…</p></div>
+     <ol class="razones"><li><b>…</b> …</li></ol>
+   </div> */
+.cifra-campo, .grafico-campo, .columnas { font-size: var(--size-body); }
+.cifra-campo, .grafico-campo { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--slide-gutter, var(--space-5)); align-items: start; }
+.cifra-campo > .cifra-dato { grid-column: 1 / 6; }
+.cifra-campo > .razones { grid-column: 6 / 13; margin: 0; padding-left: 1.5em; padding-top: .2em; font-size: var(--size-body); line-height: var(--leading); }
+.razones li + li { margin-top: .4em; }
+.razones b { display: block; }
+.cifra-dato .cifra-nota { margin-top: .5em; }
+
+/* gráfico con su lectura: el gráfico en las columnas 1 a 8 y lo que hay que ver en
+   él en las 9 a 12, al mismo nivel (no como pie de página). La fuente vuelve a ser
+   solo la fuente (F2). El gráfico es del tipo que pidan los datos: barras
+   horizontales (.barras) o columnas verticales (.grafico-columnas).
+   <div class="grafico-campo"><dl class="barras">…</dl><p class="lectura">…</p></div> */
+.grafico-campo > :not(.lectura) { grid-column: 1 / 9; margin: 0; }
+.grafico-campo > .lectura { grid-column: 9 / 13; margin: 0; max-width: none; font-size: var(--size-body); line-height: var(--leading); }
+.grafico-campo > .lectura b { color: var(--accent-ink); }
+
+/* columnas verticales con el valor encima y el periodo debajo, la destacada en el
+   acento y el resto en gris, sobre una línea de base (el .barchart del GEP201,
+   ahora en HTML y con tokens, para respetar el piso de 12 px en el celular).
+   <div class="grafico-columnas" role="img" aria-label="…">
+     <div class="col destacada" style="--v: .384"><span class="tope"><span class="valor">88</span><span class="barra"></span></span><span class="etq">2006-2011</span></div>…
+   </div> */
+.grafico-columnas { --alto: 12rem; font-size: var(--size-body); display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); align-items: end; }
+.slide .grafico-columnas { --alto: 15cqw; }
+.grafico-columnas .col { display: flex; flex-direction: column; align-items: stretch; gap: .4em; }
+.grafico-columnas .tope { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .3em; border-bottom: 1px solid var(--line); }
+.grafico-columnas .barra { width: 62%; height: calc(var(--alto) * var(--v)); background: var(--mark); }
+.grafico-columnas .col.destacada .barra { background: var(--accent); }
+.grafico-columnas .valor, .grafico-columnas .etq { font-family: var(--font-mono); font-size: var(--size-meta); font-variant-numeric: tabular-nums; text-align: center; }
+.grafico-columnas .etq { color: var(--ink-soft); }
+.grafico-columnas .col.destacada .valor { color: var(--accent-ink); font-weight: 500; }
+
+/* columnas con número en tinta (B′, el original de GEP201): filete fino arriba,
+   número grande como ancla de cada columna, cabeza en negrita y texto en gris. El
+   número va en tinta: el azul es «mira esto» y «lo que sigue», y con tres números
+   azules por diapositiva dejaría de señalar algo. El número es opcional. --n fija
+   cuántas columnas.
+   El paso actual (.actual; v0.7.1, decisión de JP del 2026-10-11, D de la ronda 3): no
+   lleva color. Queda en tinta, con el filete de arriba en tinta y de 2 px, y los otros
+   pasos se atenúan (número y cabeza en --ink-soft y en 500). Antes, su número iba en azul,
+   y repetía lo que ya decía el título («hoy estamos en el segundo»). Sin .actual, todas las
+   columnas van iguales.
+   <div class="columnas" style="--n: 3">
+     <div class="actual"><span class="n">1</span><div><h3>…</h3><p>…</p></div></div>…
+   </div> */
+.columnas { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--slide-gutter, var(--space-5)); }
+.columnas > div { display: flex; gap: .8em; border-top: 1px solid var(--line); padding-top: .9em; }
+.columnas > div > div { min-width: 0; }
+.columnas .n { flex: none; font-weight: 800; font-size: calc(var(--size-body) * 1.3); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.columnas :is(h3, h4) { font-size: var(--size-body); font-weight: 700; line-height: 1.2; margin: 0 0 .25em; }
+.columnas p { max-width: none; margin: 0; font-size: calc(var(--size-body) * .8); line-height: 1.3; color: var(--ink-soft); }
+.columnas > .actual { border-top: 2px solid var(--ink); padding-top: calc(.9em - 1px); }
+.columnas:has(> .actual) > div:not(.actual) :is(.n, h3, h4) { color: var(--ink-soft); font-weight: 500; }
+
+/* la secuencia (v1.2.0, decisión 2 de JP del 2026-10-15, C; exploraciones/2026-10-15-composicion/):
+   pasos en orden, cada uno en una ficha (fondo --surface y borde --mark, 3:1 o más), unidos por flechas
+   dibujadas. Es la .ruta del deck de la DAES, generalizada; reemplaza la .cadena de la sesión 8 (borde
+   --line, 1,41:1, y la flecha como carácter) y la .hierarchy de las reglas fiscales. Las fichas miden lo
+   mismo y sus filas se alinean (subgrid, como .tarjetas). La flecha va en el canal, centrada en la
+   ficha y en --ink-soft: es dibujo, no un «→». El supuesto de una flecha cuelga debajo, con una llave
+   del centro de un paso al del siguiente, y va dentro del paso del que sale la flecha: así, en el
+   celular y para un lector de pantalla, se lee entre los dos pasos que une. El frágil (.fragil) es el
+   «mira esto» de la diapositiva (F4: una vez); la llave sigue en 1 px (con 2 px en un solo lado sería
+   una franja) y lo marca el color. .actual marca el paso en curso, como en .columnas: borde de 2 px en
+   tinta y los otros, atenuados. --n fija cuántos pasos.
+   En el celular los pasos se apilan, la flecha apunta hacia abajo y el supuesto queda como nota.
+   <ol class="secuencia" style="--n: 3">
+     <li><p class="kicker">Producto</p><p class="nombre">…</p><p class="detalle">…</p>
+         <p class="supuesto fragil"><span class="kicker">Supuesto frágil</span> …</p></li>
+     <li>…</li>
+   </ol> */
+.secuencia {
+  --canal: calc(var(--slide-gutter, var(--space-5)) * 1.6);
+  display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); grid-auto-rows: auto;
+  column-gap: var(--canal); row-gap: 0; margin: 0; padding: 0; list-style: none; font-size: var(--size-body);
+}
+.secuencia > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; margin: 0; }
+/* la ficha, detrás de las tres primeras filas del paso; el supuesto queda fuera */
+.secuencia > li::before {
+  content: ""; grid-area: 1 / 1 / 4 / 2;
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.secuencia > li > * { grid-column: 1; position: relative; margin: 0; max-width: none; padding-inline: calc(var(--size-body) * .8); }
+.secuencia > li > .kicker { grid-row: 1; padding-top: .8em; }
+.secuencia > li > .nombre { grid-row: 2; padding-top: .3em; font-size: var(--size-body); font-weight: 700; line-height: 1.2; }
+.secuencia > li > .nombre:first-child { padding-top: .8em; }
+.secuencia > li > .detalle { grid-row: 3; padding-top: .35em; padding-bottom: .85em; font-size: calc(var(--size-body) * .82); line-height: 1.3; color: var(--ink-soft); }
+.secuencia > li:not(:has(> .detalle)) > .nombre { padding-bottom: .85em; }
+/* la flecha, en el canal: el trazo y su punta en un solo seudoelemento */
+.secuencia > li:not(:last-child)::after {
+  content: ""; grid-area: 1 / 1 / 4 / 2; align-self: center; justify-self: end; position: relative; z-index: 1;
+  width: calc(var(--canal) * .62); height: .72em; margin-right: calc(var(--canal) * -.81);
+  background: var(--ink-soft);
+  clip-path: polygon(0 calc(50% - 1px), calc(100% - .42em) calc(50% - 1px), calc(100% - .42em) 0, 100% 50%,
+                     calc(100% - .42em) 100%, calc(100% - .42em) calc(50% + 1px), 0 calc(50% + 1px));
+}
+/* el supuesto de la flecha que sale de este paso: una llave del centro de este paso al del siguiente */
+.secuencia .supuesto {
+  grid-row: 4; align-self: start; margin: .95em 0 0 50%; width: calc(100% + var(--canal)); padding: .5em .4em 0;
+  border-top: 1px solid var(--ink-soft); font-size: var(--size-meta); line-height: 1.3; text-align: center;
+}
+.secuencia .supuesto::before, .secuencia .supuesto::after { content: ""; position: absolute; top: -.5em; height: .5em; border-left: 1px solid var(--ink-soft); }
+.secuencia .supuesto::before { left: 0; }
+.secuencia .supuesto::after { right: 0; }
+.secuencia .supuesto > .kicker { display: block; margin: 0 0 .2em; }
+.secuencia .supuesto.fragil { border-top-color: var(--accent); }
+.secuencia .supuesto.fragil::before, .secuencia .supuesto.fragil::after { border-left-color: var(--accent); }
+.secuencia .supuesto.fragil > .kicker { color: var(--accent-ink); }
+.secuencia:has(> .actual) > li:not(.actual) > :is(.kicker, .nombre, .detalle) { color: var(--ink-soft); }
+.secuencia:has(> .actual) > li:not(.actual) > .nombre { font-weight: 500; }
+.secuencia > .actual::before { border: 2px solid var(--ink); }
+
+/* la red de causas (v1.2.0, decisión 3 de JP del 2026-10-15: C, con sus tres pedidos y el sombreado
+   de la ronda 3; exploraciones/2026-10-15-composicion/): las cajas en una retícula (cada .nodo dice su
+   columna, --col, y su fila, --fila; --filas si ocupa más de una) y las flechas que nucleo/red.js
+   dibuja desde la lista de relaciones (ul.relaciones > li, con data-de y data-a: los id de dos nodos).
+   Cada relación se escribe una vez: es la fuente de las flechas y lo que lee un lector de pantalla
+   (los nodos y las cabeceras van con aria-hidden); sin JS, la lista se ve debajo. La caja mide lo que
+   su texto y las flechas la siguen, también con la letra de otra identidad. Reemplaza el diagrama
+   generado de la sesión 8 (un script por deck, el texto abreviado y el detalle a 17 px) y el SVG del
+   Taller (en el celular, el texto bajaba a 6 px).
+   - El nodo es la ficha; la condición de interés (.final), con 2 px de tinta, mide lo que su texto.
+   - Las flechas, en --ink-soft: el grosor dice cuánto pesa la causa (.fuerte, .debil) y la discontinua,
+     que no hay evidencia (.sin-evidencia; en el nodo, su borde).
+   - La leyenda (.leyenda), no una explicación en texto: una muestra de cada trazo con su palabra, en
+     mono. Por defecto va debajo, a todo el ancho; en una celda libre, con --col y --fila.
+   - El camino (.camino en sus nodos y en sus relaciones) es lo que afirma el título: las flechas en el
+     acento, la caja con borde de 2 px del acento y fondo --accent-soft, y el nombre en tinta (en el
+     acento sobre el celeste daba 6,53:1). Lo demás se atenúa. Cuenta como un solo «mira esto».
+   - Las columnas miden lo que su texto más largo (auto); --n fija cuántas y --plantilla las fija a
+     mano (auto auto minmax(0, 1fr): la última toma lo que sobra).
+   - En el celular, el mismo diagrama, compacto: columnas iguales, el texto a 13 px y el canal angosto.
+   <figure class="red" style="--n: 3">
+     <p class="cabecera" style="--col: 1" aria-hidden="true">Prácticas de cuidado</p>…
+     <div class="nodo" id="r-lav" style="--col: 1; --fila: 2" aria-hidden="true"><p class="nombre">…</p><p class="detalle">…</p></div>…
+     <p class="leyenda" style="--col: 3; --fila: 5"><span><span class="muestra" aria-hidden="true"></span>Con evidencia</span>…</p>
+     <ul class="relaciones"><li data-de="r-lav" data-a="r-ira">Menos lavado de manos → más infección respiratoria</li>…</ul>
+   </figure> */
+.red {
+  --canal: calc(var(--slide-line, var(--space-5)) * 2);
+  position: relative; display: grid; grid-template-columns: var(--plantilla, repeat(var(--n, 3), auto));
+  grid-auto-rows: auto; column-gap: var(--canal); row-gap: calc(var(--slide-line, var(--space-5)) * .32);
+  align-items: center; margin: 0; font-size: var(--size-body);
+}
+.red > .cabecera {
+  grid-row: 1; grid-column: var(--col); align-self: end; margin: 0; max-width: none; white-space: nowrap;
+  font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft);
+}
+.red > .nodo {
+  grid-column: var(--col); grid-row: var(--fila) / span var(--filas, 1); align-self: center; position: relative; z-index: 1;
+  display: grid; gap: .05em; margin: 0; padding: .3em .6em .35em;
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.red > .nodo > * { margin: 0; max-width: none; }
+.red .nodo .nombre { font-size: calc(var(--size-body) * .82); font-weight: 700; line-height: 1.2; }
+.red .nodo .detalle { font-size: var(--size-meta); line-height: 1.25; color: var(--ink-soft); }
+.red > .nodo.final { justify-self: start; max-width: 100%; border: 2px solid var(--ink); }
+.red > .nodo.sin-evidencia { border-style: dashed; }
+.red > svg.flechas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.red .flecha { color: var(--ink-soft); }
+.red .flecha line { stroke: currentColor; stroke-width: 2.5; fill: none; }
+.red .flecha.fuerte line { stroke-width: 6; }
+.red .flecha.debil line { stroke-width: 1.5; }
+.red .flecha.sin-evidencia line { stroke-width: 1.5; stroke-dasharray: 7 6; }
+.red .flecha .punta { fill: currentColor; }
+/* el camino: lo demás se atenúa (gris y peso 500; las flechas, en --mark) */
+.red:has(.camino) > .nodo:not(.camino) { color: var(--ink-soft); }
+.red:has(.camino) > .nodo:not(.camino) .nombre { font-weight: 500; }
+.red:has(.camino) > .nodo.final:not(.camino) { border: 1px solid var(--mark); }
+.red:has(.camino) .flecha:not(.camino) { color: var(--mark); }
+.red > .nodo.camino { border: 2px solid var(--accent); background: var(--accent-soft); }
+.red .flecha.camino { color: var(--accent); }
+.red .flecha.camino:not(.fuerte) line { stroke-width: 3; }
+/* la leyenda: una muestra de cada trazo y su palabra, con el color que el trazo tiene en el dibujo */
+.red > .leyenda {
+  grid-column: var(--col, 1 / -1); grid-row: var(--fila, auto); align-self: end; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: .35em 1.2em; margin: 0; max-width: none;
+  font-family: var(--font-mono); font-size: var(--size-meta); line-height: 1.3; color: var(--ink-soft);
+}
+.red > .leyenda > span { display: inline-flex; align-items: center; gap: .55em; white-space: nowrap; }
+.red .leyenda .muestra { display: inline-block; flex: none; width: 2em; height: 0; border-top: 2.5px solid var(--ink-soft); }
+.red .leyenda .muestra.fuerte { border-top-width: 6px; }
+.red .leyenda .muestra.debil { border-top-width: 1.5px; }
+.red .leyenda .muestra.sin-evidencia { border-top: 2px dashed var(--ink-soft); }
+.red:has(.camino) .leyenda .muestra:not(.camino) { border-top-color: var(--mark); }
+.red .leyenda .muestra.camino { border-top: 3px solid var(--accent); }
+/* la lista de relaciones: sin JS, debajo del dibujo; con las flechas dibujadas, solo para los lectores
+   de pantalla (red.js pone .con-flechas) */
+.red > .relaciones { grid-column: 1 / -1; margin: .5em 0 0; padding-left: 1.2em; font-size: var(--size-meta); line-height: 1.3; }
+.red.con-flechas > .relaciones { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; }
+
+/* cierre con el QR (v0.7.0; la última diapositiva de la sesión 7): el texto y el enlace en las
+   columnas 1 a 8, el código en las 9 a 12. El código va siempre negro sobre blanco, también en
+   el tema oscuro (varios lectores no leen un QR invertido), con su margen de silencio de 4
+   módulos: con --qr como ancho total, el relleno es 4/37 de --qr en un QR de 29 módulos (si el
+   QR tiene otro tamaño, --qr-modulos). Sus colores son --qr-ink y --qr-paper, fijos a propósito.
+   <div class="qr-campo">
+     <div><h2 class="titulo xl">Recursos del curso</h2><p class="cuerpo">…</p><a href="…">…</a></div>
+     <svg class="qr" viewBox="0 0 29 29" role="img" aria-label="Código QR hacia …" shape-rendering="crispEdges">…</svg>
+   </div> */
+.qr-campo { --qr: 12rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--slide-gutter, var(--space-5)); align-items: center; font-size: var(--size-body); }
+.slide .qr-campo { --qr: 22cqw; }
+.qr-campo > :not(.qr) { grid-column: 1 / 9; min-width: 0; }
+.qr-campo > :not(.qr) > * { margin: 0 0 var(--slide-gap, var(--space-4)); }
+.qr-campo > :not(.qr) > :last-child { margin-bottom: 0; }
+.qr-campo a { font-family: var(--font-mono); font-size: var(--size-meta); }
+.qr-campo > .qr { grid-column: 9 / 13; justify-self: end; box-sizing: border-box; width: var(--qr); max-width: 100%; height: auto;
+  padding: calc(var(--qr) * 4 / (var(--qr-modulos, 29) + 8)); color: var(--qr-ink); background: var(--qr-paper); }
+
+/* celular: todo en una columna */
+@media (max-width: 720px) {
+  .qr-campo { grid-template-columns: minmax(0, 1fr); row-gap: var(--slide-gap, var(--space-4)); }
+  .qr-campo > :not(.qr), .qr-campo > .qr { grid-column: 1 / -1; justify-self: start; }
+  .cifra-campo, .grafico-campo { grid-template-columns: minmax(0, 1fr); row-gap: var(--slide-gap, var(--space-4)); }
+  .cifra-campo > .cifra-dato, .cifra-campo > .razones, .grafico-campo > :not(.lectura), .grafico-campo > .lectura { grid-column: 1 / -1; }
+  .columnas { grid-template-columns: minmax(0, 1fr); }
+  .columnas > div { gap: var(--space-3); padding-top: var(--space-3); }
+  .columnas > .actual { padding-top: calc(var(--space-3) - 1px); }
+  /* las fichas se apilan, cada una con su alto (ya no hay una fila de la otra con la
+     que alinearse) */
+  .tarjetas { grid-template-columns: minmax(0, 1fr); row-gap: var(--slide-gap, var(--space-4)); }
+  .tarjetas > .tarjeta { grid-row: auto; grid-template-rows: none; }
+  /* la secuencia: los pasos apilados, la flecha hacia abajo y el supuesto como nota */
+  .secuencia { grid-template-columns: minmax(0, 1fr); }
+  .secuencia > li { grid-row: auto; grid-template-rows: none; position: relative; padding-bottom: 2.4em; }
+  .secuencia > li:last-child { padding-bottom: 0; }
+  .secuencia > li:not(:last-child)::after {
+    grid-area: auto; position: absolute; left: 1.4em; bottom: .45em; width: .72em; height: 1.5em; margin: 0;
+    clip-path: polygon(calc(50% - 1px) 0, calc(50% + 1px) 0, calc(50% + 1px) calc(100% - .42em), 100% calc(100% - .42em),
+                       50% 100%, 0 calc(100% - .42em), calc(50% - 1px) calc(100% - .42em));
+  }
+  .secuencia .supuesto { margin: .7em 0 0; width: auto; padding: 0 0 0 .8em; text-align: left; border-top: 0; border-left: 1px solid var(--ink-soft); }
+  .secuencia .supuesto.fragil { border-left-color: var(--accent); }
+  .secuencia .supuesto::before, .secuencia .supuesto::after { display: none; }
+  /* la red: el mismo diagrama, compacto (columnas iguales, el texto a 13 px y el canal angosto) */
+  .red { --canal: 1.3em; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); row-gap: .5em; }
+  .red > .cabecera { white-space: normal; letter-spacing: .02em; line-height: 1.25; }
+  .red > .nodo { padding: .3em .4em .35em; }
+  .red .nodo :is(.nombre, .detalle) { font-size: var(--size-meta); }
+  .red > .leyenda { grid-column: 1 / -1; grid-row: auto; margin-top: .4em; }
+}
+</style>
+<style data-bv="nucleo/pagina.css" data-version="1.6.0">
+/* base-visual · núcleo · página — v1.6.0 (Etapa 4: lo que pidió el uso)
+   El marco de una página, como deck.css lo es de un deck: lo que comparten los recursos de clase y las
+   apps (skill recurso-interactivo). Sale de lo que ya existía, sin decisión visual nueva:
+   - la cabeza, el filete de tinta de cada sección y el índice en mono, de la página del plan
+     (plan-visual/plantilla.html: .cabeza, .lead, .bloque, .indice), en uso desde el 2026-09-30;
+   - el esqueleto de los seis recursos de GEP201 (volver al índice, la cabecera, secciones con cornisa,
+     título y entrada, las referencias y el pie) y el marco de las dos apps de evaluación (la cabecera
+     con su contexto, los modos, la barra de acción abajo, 100dvh y la zona segura), medidos el
+     2026-10-24 (revisiones/2026-10-24-recursos-y-apps/).
+   Nada aparece al desplazarse: todo se ve sin JS (principios/universales.md). La barra de arriba no es
+   fija (en el celular le quitaría alto a la lectura). Solo lee tokens; lo táctil mide --tap.
+   v1.5.0 (exploraciones/2026-10-29-recursos/, pasos 1 y 3, decisiones de JP del 2026-10-29): desde 75rem
+   (1200 px; la laptop de JP da 1536), el ancho G: la letra base a 20 px y la columna de 46rem al centro; la
+   barra de esquina a esquina (sigue sin ser fija); el índice, fijo a la izquierda y alineado con «Volver»;
+   en una pantalla de más de 80rem, todo en un marco de 80rem al centro. La app, con la misma escala: la
+   cabecera de esquina a esquina y las pestañas, el cuerpo y el contenido de la barra de acción en la
+   columna. Debajo de 1200 px (el celular, la tablet, una ventana más chica), lo de siempre. El índice fijo
+   mide 104 px más 44 por enlace: con los 9 de techo de la skill, unos 540 de los 697 de alto de la laptop.
+   v1.6.0 (lo técnico del diagnóstico de claude.ai, 2026-12-06; lo resolvían la página del CEPLAN y una entrega del
+   Taller PpR en su <style>): lo ancho ya no ensancha la página. Un hijo de la grilla de la página, de la cabeza, de
+   una sección o de la app puede encogerse (min-width: 0): una tabla ancha se desplaza en su .tabla-contenedor; y
+   las referencias parten sus URL largas.
+
+   Un recurso:
+   <header class="pagina-barra"><a href="…">Volver a GEP201</a><button id="theme-btn" class="boton secundario" type="button">Tema</button></header>
+   <main class="pagina">
+     <header class="cabeza">
+       <p class="kicker">GEP201 <span class="sub">· Unidad IV · Sesión 10</span></p>
+       <h1 class="titulo">Lo que se va a poder hacer, en una oración</h1>
+       <p class="entrada">Para qué sirve y cuánto toma.</p>
+       <nav class="anclas" aria-label="En esta página"><a href="#paso-1">1 · Leer</a>…</nav>
+     </header>
+     <section class="seccion" id="paso-1"><p class="kicker">Paso 1 · …</p><h2 class="titulo">…</h2><p class="cuerpo">…</p>…</section>
+     <section class="seccion referencias" id="referencias"><h2 class="titulo">Referencias</h2><ol>…</ol></section>
+   </main>
+   <footer class="pagina-pie">GEP201 · 28 de octubre de 2026</footer>
+
+   Una app:
+   <div class="app">
+     <header class="app-cabeza"><p class="nombre">…</p><p class="contexto">…</p><span class="etiqueta buena estado">Guardado</span></header>
+     <nav aria-label="Modos"><div class="app-modos" role="tablist"><button role="tab" aria-selected="true" aria-controls="modo-1">…</button>…</div></nav>
+     <main class="app-cuerpo"><section id="modo-1" role="tabpanel">…</section>…</main>
+     <footer class="app-accion"><p class="pista">…</p><button class="boton" type="button">…</button></footer>
+   </div>
+   (v1.5.0: las pestañas dentro de un <nav> y la barra de acción en un <footer>, para que todo quede en una región;
+   axe lo avisaba en la app de prueba, galeria/app-demo.html) */
+
+.pagina-barra, .pagina, .pagina-pie { max-width: 46rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+
+/* volver al índice del curso y el tema, en la voz del aparato (F3) */
+.pagina-barra { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); font-family: var(--font-mono); font-size: var(--size-meta); }
+.pagina-barra a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.pagina-barra .boton { margin-left: auto; }
+
+.pagina { display: grid; gap: var(--space-7); padding-block: var(--space-6) var(--space-8); }
+.pagina > * { margin: 0; }
+/* v1.6.0: sin esto, el hijo de una grilla toma como ancho mínimo el de su contenido: una .tabla ancha dentro de su
+   .tabla-contenedor ensanchaba la página (80 px de desborde en el celular, en la página del CEPLAN) en vez de
+   desplazarse dentro del contenedor */
+.pagina > *, .cabeza > *, .seccion > *, .app > *, .app-cuerpo > [role="tabpanel"] > * { min-width: 0; }
+.pagina .kicker { max-width: none; }
+
+/* la cabeza: la cornisa dice dónde está la página (F1); el título, lo que se va a poder hacer o la tesis */
+.cabeza { display: grid; gap: var(--space-3); }
+.cabeza > * { margin: 0; }
+.cabeza .titulo { font-size: var(--step-4); max-width: 22ch; }
+.entrada { font-size: var(--step-1); line-height: 1.45; color: var(--ink-soft); max-width: 62ch; }
+/* el índice de la página: las secciones, en mono */
+.anclas { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-family: var(--font-mono); font-size: var(--size-meta); }
+.anclas a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* cada sección, un paso: el filete de tinta arriba, la cornisa con el paso, un título que afirma o que es
+   la consigna, y lo que se hace en ella */
+.seccion { display: grid; gap: var(--space-4); border-top: 2px solid var(--ink); padding-top: var(--space-5); scroll-margin-top: var(--space-4); }
+.seccion > * { margin: 0; }
+.seccion > .kicker { margin-bottom: calc(-1 * var(--space-2)); }
+.seccion > .titulo { font-size: var(--step-2); }
+/* las referencias del final van además de la fuente junto a cada bloque (F2), nunca en su lugar. v1.6.0: una URL
+   larga se parte donde haga falta (en el celular ensanchaba la página: 397 px en 390, en una entrega del Taller PpR) */
+.referencias :is(ol, ul) { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; font-size: var(--size-meta); color: var(--ink-soft); overflow-wrap: anywhere; }
+
+.pagina-pie { padding-bottom: var(--space-6); font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+
+/* la app: una herramienta con estados. Ocupa la pantalla (100dvh, con la zona segura); la cabecera dice
+   qué es y en qué contexto se usa; los modos, en pestañas; la acción principal, abajo y siempre a mano */
+.app { min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr auto; }
+.app-cabeza, .app-modos, .app-cuerpo, .app-accion { padding-inline: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left)) max(clamp(16px, 4vw, 40px), env(safe-area-inset-right)); }
+.app-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-block: max(var(--space-3), env(safe-area-inset-top)) var(--space-3); border-bottom: 1px solid var(--line); }
+.app-cabeza > * { margin: 0; }
+.app-cabeza .nombre { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: var(--leading-tight); }
+.app-cabeza .contexto { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.app-cabeza .estado { margin-left: auto; }
+/* las pestañas: la elegida en tinta con su filete; las demás, atenuadas (F4: para destacar, se atenúa el resto) */
+.app-modos { display: flex; gap: var(--space-5); overflow-x: auto; border-bottom: 1px solid var(--line); }
+.app-modos [role="tab"] {
+  flex: none; min-height: var(--tap); padding: 0; background: none; border: 0; border-bottom: 2px solid transparent;
+  font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-soft); cursor: pointer;
+}
+.app-modos [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.app-modos [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.app-cuerpo { padding-block: var(--space-5); }
+.app-cuerpo > [role="tabpanel"] { display: grid; gap: var(--space-4); }
+/* v1.5.0: el display de arriba le ganaba a [hidden] (la regla del navegador pierde ante cualquiera de la página) y
+   los paneles ocultos se veían apilados debajo del activo */
+.app-cuerpo > [role="tabpanel"][hidden] { display: none; }
+.app-accion { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3) max(var(--space-3), env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--mark); }
+.app-accion .pista { margin: 0; font-size: var(--size-meta); color: var(--ink-soft); }
+/* lo que se ve cuando todavía no hay nada: qué falta y qué hacer, no una caja vacía */
+.vacio { display: grid; gap: var(--space-3); justify-items: start; padding-block: var(--space-6); color: var(--ink-soft); }
+.vacio > * { margin: 0; }
+
+@media (max-width: 44rem) {
+  .cabeza .titulo { font-size: var(--step-3); }
+  .pagina { gap: var(--space-6); }
+}
+
+/* v1.5.0: la computadora (G y la app B). --riel es donde empieza el riel de la izquierda («Volver» y el
+   índice); sus porcentajes se resuelven donde se usa (el ancho de la página, sin la barra de desplazamiento).
+   Si el índice no cabe en el margen (entre 1200 y unos 1400 px), la columna se corre a la derecha lo justo */
+@media (min-width: 75rem) {
+  html { font-size: 125%; }
+  :root { --riel: max(clamp(16px, 4vw, 40px), (100% - 80rem) / 2 + clamp(16px, 4vw, 40px)); }
+  .pagina-barra { max-width: 80rem; }
+  .anclas {
+    position: fixed; top: calc(var(--tap) + var(--space-7)); left: var(--riel);
+    width: 12rem; flex-direction: column; gap: 0;
+  }
+  .anclas::before { content: "En esta página"; color: var(--ink-faint); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); margin-bottom: var(--space-2); }
+  .pagina, .pagina-pie { margin-left: max(calc(var(--riel) + 12rem), (100% - 46rem) / 2); margin-right: auto; }
+  .app-modos, .app-cuerpo, .app-accion { padding-inline: max(clamp(16px, 4vw, 40px), (100% - 46rem) / 2 + clamp(16px, 4vw, 40px)); }
+}
+</style>
+<style>
+  /* propio de este recurso, solo con tokens (var(--…)): una pieza que el núcleo no trae, con un comentario
+     que diga qué hace quien la usa (se anota en base-visual/pendientes.md como candidata al núcleo) */
+
+  /* las etiquetas de la cabeza se parten si no caben en el celular; la misma solución de la guía «Triángulo
+     estratégico» (pendientes.md, 2026-12-05) */
+  .cabeza .etiquetas .etiqueta { white-space: normal; max-width: 100%; }
+
+  /* dos cadenas frente a frente (candidata al núcleo, 2026-12-05): quien la usa compara el orden en que se arma
+     cada cadena, de la condición a la intervención o de la intervención a la condición. Cada cadena es una lista
+     ordenada dentro de una ficha; entre eslabón y eslabón, una flecha (el trazo y su punta, como la de
+     .secuencia en el celular), hacia abajo o, con .sube, hacia arriba. El eslabón .final va en tinta y negrita;
+     la nota de riesgo, en mono y con su palabra */
+  .cadena { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+  .cadena > li { position: relative; margin: 0; padding: 0 0 2.2em; font-size: var(--size-body); line-height: var(--leading); color: var(--ink-soft); }
+  .cadena > li:last-child { padding-bottom: 0; }
+  .cadena > li.final { color: var(--ink); font-weight: 700; }
+  .cadena > li:not(:last-child)::after {
+    content: ""; position: absolute; left: .2em; bottom: .4em; width: .72em; height: 1.4em; background: var(--ink-soft);
+    clip-path: polygon(calc(50% - 1px) 0, calc(50% + 1px) 0, calc(50% + 1px) calc(100% - .42em), 100% calc(100% - .42em),
+                       50% 100%, 0 calc(100% - .42em), calc(50% - 1px) calc(100% - .42em));
+  }
+  .cadena.sube > li:not(:last-child)::after {
+    clip-path: polygon(50% 0, 100% .42em, calc(50% + 1px) .42em, calc(50% + 1px) 100%, calc(50% - 1px) 100%,
+                       calc(50% - 1px) .42em, 0 .42em);
+  }
+  .cadena .riesgo { display: block; margin-top: var(--space-1); font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .05em; text-transform: uppercase; color: var(--critical-ink); }
+</style>
+</head>
+<body>
+<header class="pagina-barra">
+  <a href="../">Volver a GEP201</a>
+  <button id="theme-btn" class="boton secundario" type="button">Tema</button>
+</header>
+<main class="pagina">
+  <!-- Enriquecida según el recorrido aprobado (2026-12-07). La URL no cambia. -->
+  <header class="cabeza" id="inicio">
+    <p class="kicker">GEP201 <span class="sub">· Unidad II · Sesión 5</span></p>
+    <h1 class="titulo">La cadena parte del problema, no de la solución</h1>
+    <p class="entrada">Para reconocer una cadena armada desde una intervención ya decidida, aplicar la prueba de tapar la intervención y revisar tu modelo explicativo antes de entregarlo.</p>
+    <p class="etiquetas"><span class="etiqueta">Directiva N.º 0001-2026-EF/50.01, Art. 11 y 12</span></p>
+    <nav class="anclas" aria-label="En esta página"><a href="#orden">1 · El orden</a> <a href="#riesgo-1">2 · Riesgo 1</a> <a href="#vaso-de-leche">3 · Vaso de Leche</a> <a href="#pan">4 · El PAN</a> <a href="#riesgo-2">5 · Riesgo 2</a> <a href="#edep">6 · Las EDEP</a> <a href="#tu-trabajo">7 · Tu trabajo</a> <a href="#referencias">Referencias</a></nav>
+  </header>
+
+  <section class="seccion" id="orden">
+    <p class="kicker">Paso 1 · El orden</p>
+    <h2 class="titulo">Primero las causas, después la intervención</h2>
+    <p class="cuerpo">La Directiva ordena el diseño de un programa presupuestal en seis etapas: condición de interés, modelo explicativo, modelo prescriptivo, teoría de cambio, líneas de producción e indicadores (Art. 9.1). Las del medio van en un sentido fijo. Del modelo explicativo dice:</p>
+    <figure class="cita-sola">
+      <blockquote>«[…] la representación jerarquizada de los factores causales que inciden en la condición de interés; conforme a la mejor evidencia disponible.»</blockquote>
+      <figcaption class="kicker">Directiva N.º 0001-2026-EF/50.01, Art. 11.1</figcaption>
+    </figure>
+    <p class="cuerpo">Son dos exigencias en una frase: <b>jerarquizar</b>, que obliga a comparar los factores, y <b>con la mejor evidencia</b>, que obliga a sostener cada flecha. El modelo prescriptivo viene después: elige intervenciones «que afectan los factores causales identificados en el modelo explicativo» (Art. 12). Y los productos «son diseñados a partir de las intervenciones identificadas en el modelo prescriptivo» (Art. 13.2).</p>
+    <div class="tarjetas" style="--n: 2; --filas: 2">
+      <div class="tarjeta">
+        <p class="kicker">Partir de los factores</p>
+        <ol class="cadena" aria-label="De la condición de interés a la intervención">
+          <li>Condición de interés</li>
+          <li>Factores causales, comparados y jerarquizados por evidencia</li>
+          <li>Modelo prescriptivo: qué intervenciones actúan sobre esos factores</li>
+          <li class="final">Productos</li>
+        </ol>
+      </div>
+      <div class="tarjeta">
+        <p class="kicker">Partir de la solución</p>
+        <ol class="cadena sube" aria-label="De la intervención ya decidida hacia la condición de interés">
+          <li class="final">Producto ya decidido</li>
+          <li>se elige el factor que ese producto resuelve <span class="riesgo">Riesgo 1 · no compara</span></li>
+          <li>se busca un argumento que alcance <span class="riesgo">Riesgo 2 · analiza menos</span></li>
+          <li>Condición de interés, como pretexto</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fuente">Directiva N.º 0001-2026-EF/50.01, Art. 9.1, 11.1, 12 y 13.2. Los dos riesgos son el método del curso, no texto de la Directiva.</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">Según la Directiva, ¿de dónde salen los productos de un programa presupuestal?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">De lo que la entidad ya entrega bien</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">De las intervenciones del modelo prescriptivo</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">De la teoría de cambio, que se dibuja primero</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> el orden es condición, factores, intervenciones y productos (Art. 12 y 13.2).</p>
+      <p class="retro" data-para="a"><b>Suena práctico, pero no es el punto de partida:</b> la Directiva admite intervenciones que ya se implementan, pero dentro del modelo prescriptivo, que responde a los factores del explicativo (Anexo II, sección III).</p>
+      <p class="retro" data-para="c"><b>Es al revés:</b> la teoría de cambio es la cuarta etapa de seis y se arma con las intervenciones del prescriptivo (Art. 9.1 y 13.2).</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="riesgo-1">
+    <p class="kicker">Paso 2 · Riesgo 1</p>
+    <h2 class="titulo">Un factor no es la falta de tu producto</h2>
+    <p class="cuerpo"><b>Riesgo 1, no jerarquizas.</b> Eliges el factor que tu intervención ya resuelve y nunca lo comparas con los demás. Puede ser un factor real, con evidencia, y aun así no ser el que más pesa.</p>
+    <p class="cuerpo">Cohen, March y Olsen describen la organización, entre otras cosas, como un conjunto de «soluciones que buscan cuestiones para las cuales podrían ser la respuesta»: la solución existe antes que la pregunta y se engancha al primer problema que le calza. Andrews, Pritchett y Woolcock piden empezar por «¿cuál es el problema?» y no por «¿qué solución adoptamos?»; la guía anterior lo aplicó a la condición de interés, aquí se aplica a los factores.</p>
+    <p class="fuente">Cohen, March y Olsen (1972), p. 2; Andrews, Pritchett y Woolcock (2012), p. 9. Traducciones propias.</p>
+    <p class="cuerpo"><span class="destacado">La prueba: tapa la intervención.</span> Si el factor deja de tener sentido sin ella («falta de leche», «faltan cámaras»), la cadena partió de la solución. Si sigue describiendo algo que les pasa a las personas o a su entorno, partió del factor.</p>
+    <div class="pregunta clasificar" data-correcta="factor">
+      <p class="enunciado">«Diarreas repetidas en menores de 2 años reducen la absorción de nutrientes → desnutrición crónica.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="factor">Desde el factor</button>
+        <button class="alternativa" type="button" data-valor="solucion">Desde la solución</button>
+      </div>
+      <p class="retro" data-para="factor"><b>Correcto:</b> describe un estado de los niños y su mecanismo. No nombra ninguna entrega.</p>
+      <p class="retro" data-para="solucion"><b>Es desde el factor:</b> sugiere tratar la diarrea, pero el enunciado no nombra ninguna entrega; quedan abiertas varias.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="solucion">
+      <p class="enunciado">«Los niños no toman leche en el desayuno → anemia.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="factor">Desde el factor</button>
+        <button class="alternativa" type="button" data-valor="solucion">Desde la solución</button>
+      </div>
+      <p class="retro" data-para="solucion"><b>Correcto:</b> tapa «leche» y no queda factor; el enunciado nombra lo que se quiere repartir.</p>
+      <p class="retro" data-para="factor"><b>Es desde la solución:</b> parece una conducta de los hogares, pero se eligió porque calza con la entrega, sin compararla con otras causas.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="solucion">
+      <p class="enunciado">«Escuelas rurales con pocas tabletas por alumno → bajos aprendizajes.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="factor">Desde el factor</button>
+        <button class="alternativa" type="button" data-valor="solucion">Desde la solución</button>
+      </div>
+      <p class="retro" data-para="solucion"><b>Correcto:</b> el factor es la ausencia del insumo. El paso 5 muestra qué pasó cuando se entregó.</p>
+      <p class="retro" data-para="factor"><b>Es desde la solución:</b> el acceso a tecnología es una carencia real, pero está en la escuela, no en lo que el alumno aprende.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="factor">
+      <p class="enunciado">«Poco tiempo de enseñanza efectiva en el aula → bajos aprendizajes.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="factor">Desde el factor</button>
+        <button class="alternativa" type="button" data-valor="solucion">Desde la solución</button>
+      </div>
+      <p class="retro" data-para="factor"><b>Correcto:</b> nombra un proceso que afecta al alumno y admite varias intervenciones.</p>
+      <p class="retro" data-para="solucion"><b>Es desde el factor:</b> parece pedir «más horas», pero no dice cuál intervención; quedan varias abiertas.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="factor">
+      <p class="enunciado">«Exceso de velocidad en vías urbanas → más muertes en siniestros de tránsito.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="factor">Desde el factor</button>
+        <button class="alternativa" type="button" data-valor="solucion">Desde la solución</button>
+      </div>
+      <p class="retro" data-para="factor"><b>Correcto:</b> una conducta medible en el entorno, con varias respuestas posibles: diseño vial, control, educación.</p>
+      <p class="retro" data-para="solucion"><b>Es desde el factor:</b> suena a pedir fotopapeletas, pero el factor no nombra ninguna.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="solucion">
+      <p class="enunciado">«Faltan cámaras de fotopapeleta → más muertes en siniestros de tránsito.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="factor">Desde el factor</button>
+        <button class="alternativa" type="button" data-valor="solucion">Desde la solución</button>
+      </div>
+      <p class="retro" data-para="solucion"><b>Correcto:</b> tapa «cámaras» y no queda nada.</p>
+      <p class="retro" data-para="factor"><b>Es desde la solución:</b> las cámaras pueden funcionar, pero eso se prueba en el modelo prescriptivo, no en el explicativo.</p>
+    </div>
+    <div class="puntaje"><p data-puntaje></p><button class="boton secundario" type="button" data-reiniciar>Responder de nuevo</button></div>
+    <p class="fuente">Casos ilustrativos: muestran la forma de la cadena, no son afirmaciones con fuente. El mecanismo del primero (la diarrea reduce la absorción de nutrientes) lo describe el MEF para el PAN: MEF-DGPP y GIZ (2011), p. 10.</p>
+  </section>
+
+  <section class="seccion" id="vaso-de-leche">
+    <p class="kicker">Paso 3 · Evento A</p>
+    <h2 class="titulo">El Vaso de Leche nació antes que su modelo</h2>
+    <h3>Evento · 1984-1985, un programa que salió de la calle</h3>
+    <p class="cuerpo">En 1984, la Municipalidad de Lima inicia el reparto de vasos de leche. El 5 de diciembre, 25 mil mujeres de 33 distritos marchan por una ley; el 4 de enero de 1985 se promulga la Ley 24059, que crea el programa en todas las municipalidades provinciales para niños de 0 a 6 años, gestantes y madres lactantes. La ley define la entrega («250 cc. de leche o alimento equivalente», a diario), no el problema que debe resolver.</p>
+    <p class="cuerpo">Una caracterización encargada por el MEF recoge, en 2003, que su origen fue «una respuesta política a un problema social, más que una aproximación técnicamente válida» para reducir la desnutrición, según los expertos entrevistados. <b>Un dato curioso:</b> en su primer año, el programa de Lima llegó al «reparto de un millón de vasos de leche», con 7&nbsp;400 comités en los barrios.</p>
+    <p class="fuente">Ley N.º 24059 (1985), Art. 1; Suárez (2003), pp. 15-17.</p>
+    <p class="cuerpo">Cuando por fin se evaluó, el programa llegaba razonablemente bien a los hogares pobres, pero sin efecto medible en la talla de los niños pequeños.</p>
+    <div class="tarjetas" style="--n: 2; --filas: 3">
+      <div class="tarjeta"><p class="kicker">2001</p><p class="nombre">US$ 97 millones</p><p>La mayor transferencia social del Perú.</p></div>
+      <div class="tarjeta"><p class="kicker">Encuestas de 2002</p><p class="nombre">29 céntimos</p><p>De cada sol asignado, lo que llegaba a niños y madres fuera de Lima.</p></div>
+    </div>
+    <p class="fuente">Stifel y Alderman (2006), pp. 423 y 444; Alcázar, López-Calix y Wachtenheim (2003), p. 78.</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">Para cerca de la mitad de los hogares con leche, la transferencia era inframarginal: ya compraban leche. ¿Qué dice eso de la cadena?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Que la leche no llegaba a esos hogares</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Que el vaso equivale a dinero y no aumenta la leche que toma el niño</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Que la leche no tenía nutrientes</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> la flecha «entregar leche → el niño toma más leche» se corta en el hogar.</p>
+      <p class="retro" data-para="a"><b>Confunde dos problemas:</b> las fugas existían, pero aquí la leche sí llega; lo que no cambia es el consumo.</p>
+      <p class="retro" data-para="c"><b>Va más allá del estudio:</b> no evalúa la calidad de la leche; mide si la entrega cambia el consumo.</p>
+    </div>
+    <p class="fuente">Stifel y Alderman (2006), pp. 435-436.</p>
+    <details class="desplegable">
+      <summary>Las fugas también son diseño</summary>
+      <p>Con las encuestas de 2002, de cada sol asignado solo 29 céntimos llegaban a niños y madres: una fuga combinada de 71&nbsp;%, fuera de Lima. La mayor parte se perdía en los dos últimos tramos: del comité al hogar (27&nbsp;%) y dentro del hogar, donde la ración se reparte entre toda la familia (59&nbsp;%). Los autores lo atribuyen sobre todo a que no hay una definición estricta de «beneficiario», y lo asocian a «un pobre diseño del programa y expectativas poco realistas», no solo a la malversación.</p>
+      <p>Aun con fuga cero, la pregunta del modelo explicativo seguiría abierta: ¿la leche era el factor que más pesaba?</p>
+      <p class="fuente">Alcázar, López-Calix y Wachtenheim (2003), pp. 77-78 y 159. La última pregunta es basada en razonamiento.</p>
+    </details>
+    <details class="desplegable">
+      <summary>Para discutir</summary>
+      <p><b>¿Un programa presupuestal debe conservar una intervención que ya existe, aunque la evidencia no la respalde?</b></p>
+      <p><b>Sí:</b> la Directiva admite intervenciones «que ya se vienen implementando» (Anexo II, sección III). El Vaso de Leche sostiene una red de comités de madres de cuarenta años, y retirarlo tiene un costo de legitimidad: es el entorno autorizador de Moore.</p>
+      <p><b>No:</b> la misma Directiva pide elegir las intervenciones «en base a la mejor literatura o evidencia disponible» y considerar «su eficacia y/o costo efectividad» (Art. 12). Cada sol en una entrega sin efecto deja de ir a otra que sí lo tiene.</p>
+      <p>Una tercera vía: rediseñarla (otro producto, otra focalización) y evaluarla. En setiembre de 2026, la Defensoría del Pueblo seguía dando seguimiento a su recomendación al MIDIS de «incluir indicadores y metas que permitan una reforma integral» del programa. No hay una respuesta correcta.</p>
+      <p class="fuente">Directiva N.º 0001-2026-EF/50.01, Art. 12 y Anexo II; Moore (1995); Defensoría del Pueblo (2026), Nota de Prensa 507/OGCO/DP/2026.</p>
+    </details>
+  </section>
+
+  <section class="seccion" id="pan">
+    <p class="kicker">Paso 4 · Evento B</p>
+    <h2 class="titulo">El PAN entendió el problema antes de elegir</h2>
+    <h3>Evento · 2008, el Programa Articulado Nutricional</h3>
+    <p class="cuerpo">Para el mismo problema, el camino inverso. El MEF lo cuenta así: «Para enfrentar el problema, había que entenderlo. Es por ello que en la fase de diseño del programa se procedió a determinar cuál era el modelo causal de la desnutrición».</p>
+    <p class="cuerpo">El modelo lógico fijó tres resultados intermedios: menos bajo peso al nacer, mejor alimentación y nutrición del menor de 36 meses, y menos infecciones respiratorias y diarreicas. De ahí salieron los productos: controles de crecimiento y desarrollo (CRED), vacunas contra rotavirus y neumococo, hierro para la gestante, agua segura y también complementación alimentaria. Desde 2009 se priorizó según la evidencia: la más sólida, experimental, estaba en CRED y vacunas.</p>
+    <p class="fuente">MEF-DGPP y GIZ (2011), pp. 4 y 7-9.</p>
+    <p class="cuerpo">La Directiva pide lo mismo para todo modelo explicativo: «señalar explícitamente aquellos factores con mayor poder explicativo», ordenarlos «de mayor a menor poder explicativo, conforme a la evidencia disponible», y que cada relación de causalidad esté referenciada, sin que la sección sea «un compilatorio de citas».</p>
+    <p class="fuente">Directiva N.º 0001-2026-EF/50.01, Anexo II, sección II.</p>
+    <p class="cuerpo">Para buscar la evidencia de cada flecha, el curso usa una pregunta PICO: población, factor, comparación y efecto (en inglés, <i>outcome</i>).</p>
+    <p class="fuente">La pregunta PICO es el método del curso, no texto de la Directiva, que pide buscar con «términos clave relacionados con las relaciones causales» (Anexo I).</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">¿Cuál es una pregunta bien formulada para buscar evidencia de una flecha?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">¿Funciona el Vaso de Leche?</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">En menores de 24 meses, ¿la diarrea aguda, frente a no padecerla, aumenta el riesgo de desnutrición crónica?</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">¿Cuáles son las causas de la desnutrición?</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> tiene población, factor, comparación y efecto; con ella se puede buscar evidencia de esa flecha.</p>
+      <p class="retro" data-para="a"><b>Es de otra etapa:</b> pregunta por una intervención (modelo prescriptivo) y no dice población, comparación ni efecto.</p>
+      <p class="retro" data-para="c"><b>Es el punto de partida:</b> sirve para empezar el modelo, pero con ella no se puede buscar evidencia de una flecha.</p>
+    </div>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">En el modelo del PAN aparece la entrega de alimentos. ¿Partió entonces de la solución?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Sí: si hay comida en el modelo, partió de la solución</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">No: entra por un factor y compite con otros productos</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">No importa, porque la desnutrición bajó</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> la entrega de alimentos no desaparece; entra por un factor y se prioriza frente a otros según la evidencia. CRED y vacunas pasaron adelante.</p>
+      <p class="retro" data-para="a"><b>La prueba no es esa:</b> lo que importa es si el producto entra por un factor y compite con otros, no qué producto es.</p>
+      <p class="retro" data-para="c"><b>La caída no prueba que cada producto funcione:</b> el propio MEF advierte que esa relación en el tiempo «no es suficiente para establecer de forma contundente que existe una relación de causalidad».</p>
+    </div>
+    <p class="fuente">MEF-DGPP y GIZ (2011), pp. 4-5.</p>
+  </section>
+
+  <section class="seccion" id="riesgo-2">
+    <p class="kicker">Paso 5 · Riesgo 2</p>
+    <h2 class="titulo">Si solo miras insumos, no ves el resultado</h2>
+    <p class="cuerpo"><b>Riesgo 2, analizas menos.</b> Si el objetivo real es justificar una solución ya decidida, basta un argumento que alcance. El análisis se queda en los insumos (cuánto se compró, cuánto se instaló) y no recorre el mecanismo hasta las personas, ni busca lo que lo contradiga. Nickerson llama sesgo de confirmación a buscar o interpretar la evidencia de modo que favorezca lo que ya se cree.</p>
+    <p class="cuerpo">La Directiva da con qué pesar la evidencia: tres categorías según su rigurosidad y su capacidad de sustentar relaciones de causalidad (1: meta-análisis y experimentales; 2: cuasi-experimentales; 3: observacionales), y admite como criterios la cantidad de estudios, su convergencia o divergencia y el tamaño del efecto.</p>
+    <p class="fuente">Nickerson (1998), p. 175; Directiva N.º 0001-2026-EF/50.01, Anexo I.</p>
+    <h3>Caso · Una Laptop por Niño, escuelas rurales del Perú</h3>
+    <p class="cuerpo">Un experimento en 318 escuelas primarias rurales, medido a los 15 meses.</p>
+    <ol class="secuencia" style="--n: 3">
+      <li><p class="kicker">Entrega</p><p class="nombre">Se cumplió</p>
+          <p class="detalle">Las computadoras por alumno pasaron de 0,12 a 1,18</p></li>
+      <li><p class="kicker">Uso</p><p class="nombre">Se cumplió</p>
+          <p class="detalle">El uso subió en la escuela y en la casa</p></li>
+      <li><p class="kicker">Aprendizaje</p><p class="nombre">Sin efecto</p>
+          <p class="detalle">Ni en matemática ni en lenguaje; indicios no concluyentes en habilidades cognitivas generales</p></li>
+    </ol>
+    <p class="fuente">Cristia et al. (2017), resumen.</p>
+    <div class="pregunta" data-correcta="c">
+      <p class="enunciado">¿En qué eslabón se cortó la cadena?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">En la entrega: no llegaron las laptops</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">En el uso: los alumnos no las usaron</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Entre el uso y el aprendizaje</span></button>
+      </div>
+      <p class="retro" data-para="c"><b>Correcto:</b> el producto se entregó y se usó; el mecanismo hacia el aprendizaje no funcionó como se suponía.</p>
+      <p class="retro" data-para="a"><b>No:</b> el acceso se multiplicó casi por diez.</p>
+      <p class="retro" data-para="b"><b>Tampoco:</b> el uso subió en la escuela y en la casa.</p>
+    </div>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">Un equipo encuentra tres estudios que apoyan su factor principal. ¿Qué le falta?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Nada: tres estudios bastan</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Buscar los que lo contradigan y ver la categoría de cada uno</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Sumar más estudios del mismo sentido</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> así se sabe si la evidencia converge y si el factor resiste.</p>
+      <p class="retro" data-para="a"><b>La cantidad cuenta, pero no basta:</b> sin buscar lo contrario no sabes si la evidencia converge.</p>
+      <p class="retro" data-para="c"><b>Es el sesgo de confirmación:</b> sumar lo que confirma no prueba más.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="edep">
+    <p class="kicker">Paso 6 · Evento C</p>
+    <h2 class="titulo">Las EDEP hallaron diseños hechos para cumplir</h2>
+    <h3>Evento · 2008-2015, las evaluaciones de diseño del MEF</h3>
+    <p class="cuerpo">Entre 2008 y 2015, el MEF programó 63 Evaluaciones de Diseño y Ejecución Presupuestal (EDEP), con evaluadores independientes; entre 2012 y 2014 cubrieron el 36&nbsp;% del presupuesto. Las primeras líneas de gasto evaluadas «no contaban con su respectivo marco lógico»: los evaluadores tuvieron que construirlo después, con la intervención en marcha.</p>
+    <p class="cuerpo">El balance que publicó el MEF en 2016, a partir de encuestas y entrevistas, anota como retos «programas presupuestales con diseños inapropiados» y «ausencia de uso de evidencia para sustentar actividades, productos e intervenciones», y lo atribuye en parte a un «excesivo afán de las entidades evaluadas por cumplir formalmente con los lineamientos impulsados desde el MEF».</p>
+    <p class="fuente">MEF-DGPP (2016), Tabla 1 (p. 8 del PDF), p. 19 e Infografía 5 (p. 20).</p>
+    <p class="cuerpo">El formato de la Directiva se puede llenar al revés. ¿Qué riesgo muestra cada uno de estos diseños?</p>
+    <p class="fuente">La lectura es basada en razonamiento; la fuente no lo dice así.</p>
+    <div class="pregunta clasificar" data-correcta="compara">
+      <p class="enunciado">De seis factores, el equipo desarrolla solo el que atiende el producto que ya entrega.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="compara">No compara</button>
+        <button class="alternativa" type="button" data-valor="analiza">Analiza menos</button>
+      </div>
+      <p class="retro" data-para="compara"><b>Correcto:</b> la causa a la medida del producto.</p>
+      <p class="retro" data-para="analiza"><b>Es no comparar:</b> parece falta de rigor, pero lo primero que falla es que los otros cinco no compiten.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="compara">
+      <p class="enunciado">La literatura señala las infecciones como causa principal y el modelo no las menciona.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="compara">No compara</button>
+        <button class="alternativa" type="button" data-valor="analiza">Analiza menos</button>
+      </div>
+      <p class="retro" data-para="compara"><b>Correcto:</b> el eslabón que nadie nombra. El factor que más pesa queda fuera porque ninguna intervención en curso lo ataca.</p>
+      <p class="retro" data-para="analiza"><b>Es no comparar:</b> el factor ni siquiera entró a la lista; no hay nada que analizar menos.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="compara">
+      <p class="enunciado">La anemia por dieta pobre en hierro y la que causan las infecciones van en una sola cadena.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="compara">No compara</button>
+        <button class="alternativa" type="button" data-valor="analiza">Analiza menos</button>
+      </div>
+      <p class="retro" data-para="compara"><b>Correcto:</b> el paraguas único. Al no separar los mecanismos, no se pueden comparar, y una medida para uno se presenta como respuesta a los dos.</p>
+      <p class="retro" data-para="analiza"><b>Es no comparar:</b> el problema no es cuánta evidencia hay, sino que dos causas distintas no se ponen frente a frente.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="analiza">
+      <p class="enunciado">La medida se defiende por cuántas cámaras se instalaron.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="compara">No compara</button>
+        <button class="alternativa" type="button" data-valor="analiza">Analiza menos</button>
+      </div>
+      <p class="retro" data-para="analiza"><b>Correcto:</b> la visibilidad como sustituto de la evidencia. Mide el insumo, no el mecanismo.</p>
+      <p class="retro" data-para="compara"><b>Es analizar menos:</b> no dice nada de otros factores; el análisis se detiene en lo que se compró.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="analiza">
+      <p class="enunciado">Una flecha dice «X reduce Y» sin estudio ni dato.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="compara">No compara</button>
+        <button class="alternativa" type="button" data-valor="analiza">Analiza menos</button>
+      </div>
+      <p class="retro" data-para="analiza"><b>Correcto:</b> el eslabón sin fuente.</p>
+      <p class="retro" data-para="compara"><b>Es analizar menos:</b> la flecha puede ser la correcta; lo que falta es sostenerla.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="analiza">
+      <p class="enunciado">Los únicos estudios citados son los que envió el proveedor del producto.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="compara">No compara</button>
+        <button class="alternativa" type="button" data-valor="analiza">Analiza menos</button>
+      </div>
+      <p class="retro" data-para="analiza"><b>Correcto:</b> solo lo que confirma. Nadie buscó evidencia contraria.</p>
+      <p class="retro" data-para="compara"><b>Es analizar menos:</b> el sesgo está en la búsqueda de evidencia, no en la lista de factores.</p>
+    </div>
+    <div class="puntaje"><p data-puntaje></p><button class="boton secundario" type="button" data-reiniciar>Responder de nuevo</button></div>
+    <p class="fuente">Casos ilustrativos.</p>
+  </section>
+
+  <section class="seccion" id="tu-trabajo">
+    <p class="kicker">Paso 7 · Para tu trabajo</p>
+    <h2 class="titulo">Antes de entregar, revisa tu modelo explicativo</h2>
+    <p class="cuerpo">Marca lo que tu modelo ya cumple. Lo que quede sin marcar es tu lista de pendientes.</p>
+    <div class="lista-control" data-lista="cadena-desde-la-solucion-2026-12">
+      <p class="avance"><span data-avance>0 de 15</span> <span class="pista" aria-hidden="true"><span class="barra"></span></span>
+        <button class="boton secundario" type="button" data-desmarcar>Empezar de nuevo</button></p>
+      <fieldset><legend class="kicker">Orden</legend>
+        <label class="criterio"><input type="checkbox"> <span>Tapé mi intervención y el factor se sostiene solo</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Ningún factor se llama «falta de» mi producto</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Comparé mi factor principal con otros factores plausibles</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Digo por qué descarté los que no prioricé</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Cada mecanismo distinto tiene su propia cadena</span></label>
+      </fieldset>
+      <fieldset><legend class="kicker">Evidencia</legend>
+        <label class="criterio"><input type="checkbox"> <span>Cada flecha tiene su pregunta de búsqueda (PICO)</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Cada flecha tiene fuente o dice «basado en razonamiento»</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Busqué estudios que contradigan mi factor principal</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Digo la categoría de cada estudio (1, 2 o 3)</span></label>
+        <label class="criterio"><input type="checkbox"> <span>El mecanismo llega a las personas, no se queda en insumos</span></label>
+      </fieldset>
+      <fieldset><legend class="kicker">Precisión</legend>
+        <label class="criterio"><input type="checkbox"> <span>Cada factor dice qué cambia y en quién</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Cada factor existe en el país, con un dato de magnitud</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Ordené los factores de mayor a menor poder explicativo</span></label>
+      </fieldset>
+      <fieldset><legend class="kicker">Fuentes</legend>
+        <label class="criterio"><input type="checkbox"> <span>Cada cifra viene de la fuente primaria, no de la prensa</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Si dos fuentes oficiales difieren, lo digo</span></label>
+      </fieldset>
+      <p class="nota">Tu avance se guarda en este navegador. Es una ayuda para revisar tu modelo, no la rúbrica.</p>
+    </div>
+    <h3>Qué viene</h3>
+    <p class="cuerpo">Antes venía <a href="../condicion-de-interes/condicion-de-interes.html">la condición de interés</a>. Con los factores ordenados, la evidencia de cada flecha se busca y se lee: la <a href="revision-de-evidencia-con-ia.html">guía siguiente</a> enseña a hacerlo con IA sin volverla una caja negra. Después, el modelo prescriptivo elige qué hacer con los factores priorizados.</p>
+  </section>
+
+  <section class="seccion referencias" id="referencias">
+    <h2 class="titulo">Referencias</h2>
+    <ol>
+      <li>Alcázar, L., López-Calix, J. R. y Wachtenheim, E. (2003). <i>Las pérdidas en el camino. Fugas en el gasto público: transferencias municipales, Vaso de Leche y sector educación</i>. Instituto Apoyo; Banco Mundial. <a href="https://www.mef.gob.pe/contenidos/pol_econ/documentos/Perdidas_en_el_camnio_PVL.pdf">mef.gob.pe</a>.</li>
+      <li>Andrews, M., Pritchett, L. y Woolcock, M. (2013). Escaping capability traps through Problem-Driven Iterative Adaptation (PDIA). <i>World Development, 51</i>, 234–244. <a href="https://doi.org/10.1016/j.worlddev.2013.05.011">doi.org/10.1016/j.worlddev.2013.05.011</a>. Versión abierta: CGD Working Paper 299 (2012), <a href="https://www.cgdev.org/sites/default/files/1426292_file_Andrews_Pritchett_Woolcock_traps_FINAL_0.pdf">cgdev.org</a>.</li>
+      <li>Cohen, M. D., March, J. G. y Olsen, J. P. (1972). A garbage can model of organizational choice. <i>Administrative Science Quarterly, 17</i>(1), 1–25. <a href="https://doi.org/10.2307/2392088">doi.org/10.2307/2392088</a> (sin versión abierta).</li>
+      <li>Congreso de la República (1985). Ley N.º 24059, crean el Programa del Vaso de Leche en todos los municipios provinciales de la República. <a href="https://www.leyes.congreso.gob.pe/Documentos/Leyes/24059.pdf">leyes.congreso.gob.pe</a>.</li>
+      <li>Cristia, J., Ibarrarán, P., Cueto, S., Santiago, A. y Severín, E. (2017). Technology and child development: Evidence from the One Laptop per Child program. <i>American Economic Journal: Applied Economics, 9</i>(3), 295–320. <a href="https://doi.org/10.1257/app.20150385">doi.org/10.1257/app.20150385</a>. Versión abierta previa: BID, Working Paper IDB-WP-304 (2012), <a href="https://doi.org/10.18235/0012202">doi.org/10.18235/0012202</a>.</li>
+      <li>Defensoría del Pueblo (2026). <i>Nota de Prensa n.º 507/OGCO/DP/2026</i>, 1 de setiembre de 2026. <a href="https://www.defensoria.gob.pe/wp-content/uploads/2026/09/NP-507-2026.pdf">defensoria.gob.pe</a>.</li>
+      <li>Ministerio de Economía y Finanzas (2026). Directiva N.º 0001-2026-EF/50.01, Directiva de los Programas Presupuestales en el marco del Presupuesto por Resultados, y sus Anexos I y II. R.D. N.º 0018-2026-EF/50.01. <i>El Peruano</i>, 8 de junio de 2026. <a href="https://busquedas.elperuano.pe/dispositivo/NL/2523026-1">busquedas.elperuano.pe</a>.</li>
+      <li>MEF-DGPP y GIZ (2011). <i>Programación presupuestaria por resultados: una evaluación del Programa Articulado Nutricional (PAN)</i>. <a href="https://www.mef.gob.pe/contenidos/servicios_web/conectamef_quechua/files_publicaciones/pdf/Publicacion_PAN.pdf">mef.gob.pe</a>.</li>
+      <li>MEF-DGPP (2016). <i>Las evaluaciones de diseño y ejecución presupuestal para la mejora del gasto público</i>. <a href="https://www.mef.gob.pe/contenidos/presu_publ/ppr/eval_indep/publicacion_EDEP2016.pdf">mef.gob.pe</a>.</li>
+      <li>Moore, M. H. (1995). <i>Creating public value: Strategic management in government</i>. Harvard University Press. Sin versión abierta; página del editor: <a href="https://www.hup.harvard.edu/books/9780674175587">hup.harvard.edu</a>.</li>
+      <li>Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. <i>Review of General Psychology, 2</i>(2), 175–220. <a href="https://doi.org/10.1037/1089-2680.2.2.175">doi.org/10.1037/1089-2680.2.2.175</a> (sin versión abierta).</li>
+      <li>Stifel, D. y Alderman, H. (2006). The «Glass of Milk» subsidy program and malnutrition in Peru. <i>The World Bank Economic Review, 20</i>(3), 421–448. <a href="https://doi.org/10.1093/wber/lhl002">doi.org/10.1093/wber/lhl002</a>. Versión abierta: <a href="https://hdl.handle.net/10986/16437">repositorio del Banco Mundial</a>.</li>
+      <li>Suárez Bustamante, M. A. (2003). <i>Caracterización del Programa del Vaso de Leche</i>. MEF, Dirección General de Asuntos Económicos y Sociales. <a href="https://mef.gob.pe/contenidos/pol_econ/documentos/caracvaso.pdf">mef.gob.pe</a>.</li>
+    </ol>
+  </section>
+</main>
+<footer class="pagina-pie">GEP201 · Unidad II · Sesión 5 · Gestión Financiera del Estado · PUCP · Juan Pablo Silva Macher</footer>
+<script data-bv="nucleo/pagina.js" data-version="1.6.0">
+/* base-visual · núcleo · página (JS) — v1.6.0 (Etapa 4: suma Copiar; v1.4.0, el marco de un recurso y de una app)
+   Lo que hace una página del núcleo (un recurso o una app; skill recurso-interactivo). Cada parte no hace
+   nada si su pieza no está, y sin JS todo se ve y se usa igual (solo no se guarda nada):
+   - el botón «Tema» (#theme-btn): claro por defecto y el oscuro si la persona lo elige, recordado con la
+     misma clave que el deck (bv-tema), así que vale para todo lo publicado en el mismo sitio;
+   - la lista de control (.lista-control[data-lista]): guarda en el navegador lo marcado, con el nombre de
+     data-lista (único en la página), cuenta el avance en [data-avance] y --hecho, y lo desmarca todo con
+     un botón [data-desmarcar] (no data-reiniciar: ese es el de la pregunta);
+   - las pestañas de una app ([role="tablist"] con [role="tab"][aria-controls]): muestran el panel de la
+     elegida y ocultan los demás (sin JS se ven todos);
+   - (v1.6.0) copiar (.copiar con un botón [data-copiar], el id de su <pre>): copia el texto al portapapeles y lo
+     dice en .hecho («Copiado»); si el navegador no deja, lo selecciona y lo dice. Antes, cada recurso traía este
+     script en su plantilla. */
+(function () {
+  'use strict';
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+  function leer(clave) { try { return localStorage.getItem(clave); } catch (e) { return null; } }
+  function guardar(clave, valor) {
+    try { if (valor === null) localStorage.removeItem(clave); else localStorage.setItem(clave, valor); } catch (e) {}
+  }
+  function todos(sel, dentro) { return Array.prototype.slice.call((dentro || document).querySelectorAll(sel)); }
+
+  // el tema
+  raiz.setAttribute('data-theme', leer('bv-tema') === 'dark' ? 'dark' : 'light');
+  var botonTema = document.getElementById('theme-btn');
+  function rotularTema() {
+    botonTema.textContent = raiz.getAttribute('data-theme') === 'dark' ? 'Tema claro' : 'Tema oscuro';
+  }
+  if (botonTema) {
+    botonTema.addEventListener('click', function () {
+      var t = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      raiz.setAttribute('data-theme', t);
+      guardar('bv-tema', t);
+      rotularTema();
+    });
+    rotularTema();
+  }
+
+  // la lista de control
+  todos('.lista-control[data-lista]').forEach(function (lista) {
+    var clave = 'bv-lista:' + location.pathname + ':' + lista.getAttribute('data-lista');
+    var casillas = todos('input[type="checkbox"]', lista);
+    var avance = lista.querySelector('[data-avance]');
+    var marcadas = [];
+    try { marcadas = JSON.parse(leer(clave) || '[]'); } catch (e) {}
+    casillas.forEach(function (c, i) { if (marcadas.indexOf(i) !== -1) c.checked = true; });
+    function contar(guardando) {
+      var hechas = casillas.filter(function (c) { return c.checked; }).length;
+      if (avance) avance.textContent = hechas + ' de ' + casillas.length;
+      lista.style.setProperty('--hecho', casillas.length ? hechas / casillas.length : 0);
+      if (guardando) {
+        var lo = [];
+        casillas.forEach(function (c, i) { if (c.checked) lo.push(i); });
+        guardar(clave, lo.length ? JSON.stringify(lo) : null);
+      }
+    }
+    casillas.forEach(function (c) { c.addEventListener('change', function () { contar(true); }); });
+    todos('[data-desmarcar]', lista).forEach(function (b) {
+      b.addEventListener('click', function () {
+        casillas.forEach(function (c) { c.checked = false; });
+        contar(true);
+      });
+    });
+    contar(false);
+  });
+
+  // las pestañas
+  todos('[role="tablist"]').forEach(function (grupo) {
+    var pestanas = todos('[role="tab"][aria-controls]', grupo);
+    function elegir(p) {
+      pestanas.forEach(function (o) {
+        var si = o === p;
+        o.setAttribute('aria-selected', si ? 'true' : 'false');
+        o.tabIndex = si ? 0 : -1;
+        var panel = document.getElementById(o.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !si;
+      });
+    }
+    pestanas.forEach(function (p, i) {
+      p.addEventListener('click', function () { elegir(p); });
+      p.addEventListener('keydown', function (ev) {
+        var paso = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (!paso) return;
+        var otra = pestanas[(i + paso + pestanas.length) % pestanas.length];
+        elegir(otra);
+        otra.focus();
+      });
+    });
+    var elegida = pestanas.filter(function (p) { return p.getAttribute('aria-selected') === 'true'; })[0] || pestanas[0];
+    if (elegida) elegir(elegida);
+  });
+
+  // copiar
+  todos('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = document.getElementById(b.getAttribute('data-copiar'));
+      if (!pre) return;
+      var hecho = b.parentNode.querySelector('.hecho');
+      function dijo(t) { if (hecho) hecho.textContent = t; }
+      function seleccionar() {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        dijo('Seleccionado: cópialo con Ctrl+C');
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { dijo('Copiado'); }, seleccionar);
+      } else { seleccionar(); }
+    });
+  });
+})();
+</script>
+<script data-bv="nucleo/pregunta.js" data-version="1.5.0">
+/* base-visual · núcleo · la pregunta (JS) — v1.5.0 (el contador, por paso)
+   Un solo guion para el quiz y el clasificador de los recursos (antes, answer(), classify()
+   y pick(), con las respuestas en objetos de JS lejos de cada pregunta). Lee todo del HTML:
+   data-correcta en .pregunta, data-valor en cada .alternativa y data-para en cada .retro
+   (sin data-para, la explicación vale para cualquier respuesta). Ver componentes.css.
+   Al responder: .respondida, .correcta y .elegida; una etiqueta «Correcta» y, si hace
+   falta, otra «Incorrecta»; se muestran las explicaciones que corresponden y un aviso para
+   lectores de pantalla. Sin JS, nada se oculta: las explicaciones se ven todas.
+   Opcional en cada paso: un elemento con data-puntaje (lo llena: «2 de 5 respondidas ·
+   1 correcta») y un botón con data-reiniciar, que cuentan y reinician las preguntas de su
+   paso (la .seccion; fuera de una, el contenedor más cercano que tenga preguntas).
+   v1.5.0 (exploraciones/2026-10-29-recursos/, paso 5): hasta la 1.4.0 contaban y reiniciaban
+   todas las de la página, y el contador decía «0 de 0 correctas · 8 preguntas». */
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+  var preguntas = Array.prototype.slice.call(document.querySelectorAll('.pregunta[data-correcta]'));
+  if (!preguntas.length) return;
+
+  function etiqueta(clase, texto) {
+    var e = document.createElement('span');
+    e.className = 'etiqueta ' + clase;
+    e.textContent = texto;
+    return e;
+  }
+  function alternativas(p) { return Array.prototype.slice.call(p.querySelectorAll('.alternativa')); }
+  function letra(a) { var l = a.querySelector('.letra'); return l ? l.textContent.trim() : a.textContent.trim(); }
+
+  preguntas.forEach(function (p) {
+    var aviso = document.createElement('p');
+    aviso.className = 'visualmente-oculto';
+    aviso.setAttribute('aria-live', 'polite');
+    p.appendChild(aviso);
+    alternativas(p).forEach(function (a) {
+      a.addEventListener('click', function () { responder(p, a); });
+    });
+  });
+
+  function responder(p, elegida) {
+    if (p.classList.contains('respondida')) return;
+    var correcta = p.getAttribute('data-correcta'), valor = elegida.getAttribute('data-valor');
+    var buena = null;
+    p.classList.add('respondida');
+    alternativas(p).forEach(function (a) {
+      a.setAttribute('aria-disabled', 'true');
+      if (a.getAttribute('data-valor') === correcta) {
+        a.classList.add('correcta');
+        a.appendChild(etiqueta('buena', 'Correcta'));
+        buena = a;
+      }
+    });
+    elegida.classList.add('elegida');
+    elegida.setAttribute('aria-pressed', 'true');
+    if (valor !== correcta) elegida.appendChild(etiqueta('critica', 'Incorrecta'));
+    Array.prototype.slice.call(p.querySelectorAll('.retro')).forEach(function (r) {
+      var para = (r.getAttribute('data-para') || '').split(/\s+/).filter(Boolean);
+      r.classList.toggle('otra', para.length > 0 && para.indexOf(valor) < 0);
+    });
+    var aviso = p.querySelector('[aria-live]');
+    if (aviso) aviso.textContent = valor === correcta ? 'Correcta.' : 'Incorrecta. La correcta es ' + (buena ? letra(buena) : correcta) + '.';
+    puntajes();
+  }
+
+  // el paso de un contador o de su botón: la .seccion; fuera de una, el contenedor más cercano con preguntas
+  function alcance(el) {
+    var s = el.closest('.seccion');
+    if (s) return s;
+    for (var n = el.parentNode; n && n !== document; n = n.parentNode) {
+      if (n.querySelector('.pregunta[data-correcta]')) return n;
+    }
+    return document;
+  }
+  function delPaso(el) {
+    var a = alcance(el);
+    return preguntas.filter(function (p) { return a === document || a.contains(p); });
+  }
+
+  function puntajes() {
+    Array.prototype.slice.call(document.querySelectorAll('[data-puntaje]')).forEach(function (caja) {
+      var suyas = delPaso(caja);
+      var hechas = suyas.filter(function (p) { return p.classList.contains('respondida'); });
+      var bien = hechas.filter(function (p) { var e = p.querySelector('.alternativa.elegida'); return e && e.classList.contains('correcta'); });
+      caja.textContent = hechas.length + ' de ' + suyas.length + (suyas.length === 1 ? ' respondida' : ' respondidas') +
+        (hechas.length ? ' · ' + bien.length + (bien.length === 1 ? ' correcta' : ' correctas') : '');
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-reiniciar]')).forEach(function (reiniciar) {
+    reiniciar.addEventListener('click', function () {
+      delPaso(reiniciar).forEach(function (p) {
+        p.classList.remove('respondida');
+        alternativas(p).forEach(function (a) {
+          a.classList.remove('correcta', 'elegida');
+          a.removeAttribute('aria-disabled');
+          a.removeAttribute('aria-pressed');
+          Array.prototype.slice.call(a.querySelectorAll('.etiqueta')).forEach(function (e) { e.remove(); });
+        });
+        Array.prototype.slice.call(p.querySelectorAll('.retro')).forEach(function (r) { r.classList.remove('otra'); });
+        var aviso = p.querySelector('[aria-live]');
+        if (aviso) aviso.textContent = '';
+      });
+      puntajes();
+    });
+  });
+  puntajes();
+})();
+</script>
+</body>
+</html>
