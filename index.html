@@ -336,6 +336,15 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .cifra-banda .numero small { display: block; font-size: var(--step-1); letter-spacing: 0; font-weight: 700; margin-top: var(--space-2); }
 .cifra-banda h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; margin: 0 0 var(--space-3); max-width: 24ch; }
 .cifra-banda p { margin: 0 0 var(--space-2); }
+.rota-cifras { border-bottom: 1px solid var(--line); padding-bottom: var(--space-5); }
+.rota-cifras .cifra-banda { border-bottom: 0; padding-bottom: var(--space-4); }
+.cifra-banda .numero.largo { font-size: clamp(3rem, 12vw, 7.5rem); }
+.rota-mando { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; max-width: none; }
+.rota-mando[hidden] { display: none; }
+.boton-otra { min-height: var(--tap); padding: 0 var(--space-4); font: inherit; font-weight: 700; color: var(--ink); background: transparent; border: 2px solid var(--ink); cursor: pointer; }
+.boton-otra:hover { background: var(--ink); color: var(--paper); }
+.boton-otra:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.columna .rota-mando { margin-top: var(--space-2); }
 .bloque-titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-7); margin-bottom: var(--space-4); }
 .bloque-titulo h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); letter-spacing: -.02em; line-height: 1.05; margin: 0; max-width: 26ch; }
 .bloque-titulo p { margin: 0; }
@@ -446,11 +455,32 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <h1 id="tesis">Cuentas sostenibles para llegar primero a quienes no están en la mesa.</h1>
       <p class="entrada">En GEP201 estudiamos cómo el Estado decide su presupuesto: cómo cuidar la sostenibilidad fiscal y, a la vez, asignar según las prioridades de las personas, sobre todo de quienes tienen menos oportunidades, y comprobar si el gasto les cambió la vida.</p>
     </div>
-    <aside class="columna" aria-labelledby="conversar">
-      <p class="mono suave">Para conversar · diciembre 2026</p>
-      <h2 id="conversar">Las prioridades nacionales se aprobarán antes de repartir el presupuesto</h2>
-      <p>La Ley de Presupuesto 2027 incorpora el enfoque de presupuesto top-down: el Consejo de Ministros aprueba, a propuesta del MEF, las prioridades de alcance nacional a más tardar el 31 de marzo de 2027, y con ellas se programa y formula el presupuesto de 2028. Por qué importa: es un momento formal para decidir qué va primero antes de asignar.</p>
-      <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.º 32750, arts. 46 y 47.2</a>. Se estudia en la sesión 3.</p>
+    <aside class="columna" data-rota="conversar" data-reciente-primero aria-label="Para conversar">
+      <div data-item="prioridades-nacionales" data-fecha="2026-12-02" data-retiro="2027-04-01" data-sesiones="3">
+        <p class="mono suave">Para conversar · diciembre 2026</p>
+        <h2 id="t-prioridades-nacionales">Las prioridades nacionales se aprobarán antes de repartir el presupuesto</h2>
+        <p>La Ley de Presupuesto 2027 incorpora el enfoque de presupuesto top-down: el Consejo de Ministros aprueba, a propuesta del MEF, las prioridades de alcance nacional a más tardar el 31 de marzo de 2027, y con ellas se programa y formula el presupuesto de 2028. Por qué importa: es un momento formal para decidir qué va primero antes de asignar.</p>
+        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, arts. 46 y 47.2</a>. Se estudia en la sesión 3.</p>
+      </div>
+      <div data-item="presupuesto-2028" data-fecha="2026-12-01" data-retiro="2027-12-01" data-sesiones="3" hidden>
+        <p class="mono suave">Para conversar · diciembre 2026</p>
+        <h2 id="t-presupuesto-2028">El presupuesto 2028 será el primero hecho de arriba hacia abajo</h2>
+        <p>Primero se fijará el límite de gasto; luego se costeará lo que ya está en marcha (la línea de base), y lo que quede (el espacio fiscal) irá a las prioridades nacionales. Por qué importa: cambia el orden de las decisiones, y el debate pasa de cuánto pide cada entidad a qué va primero.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, láminas 4 y 18; Ley N.° 32750, arts. 46 a 50. Se estudia en la sesión 3.</p>
+      </div>
+      <div data-item="reforma-reglas" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden>
+        <p class="mono suave">Para conversar · agosto 2026</p>
+        <h2 id="t-reforma-reglas">Se anuncia una reforma de las reglas fiscales</h2>
+        <p>El Gobierno anunció en el Marco Macroeconómico Multianual 2027-2030 que cambiará las reglas fiscales. El Consejo Fiscal pide que la reforma no se limite a cambiar los números, sino que evite que los ingresos extraordinarios se conviertan en gasto permanente. Por qué importa: las reglas definen cuánto puede gastar el Estado.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, pp. 3-4. Se estudia en la sesión 2.</p>
+      </div>
+      <div data-item="revisar-leyes" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden>
+        <p class="mono suave">Para conversar · agosto 2026</p>
+        <h2 id="t-revisar-leyes">El Consejo Fiscal pide revisar 316 leyes con costo fiscal</h2>
+        <p>Propone que el Ejecutivo presente demandas de inconstitucionalidad y que el Congreso modifique o derogue las normas que generan esos costos. Por qué importa: cada obligación permanente aprobada sin financiamiento reduce el espacio para nuevas prioridades.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, pp. 17-18. Se estudia en la sesión 3.</p>
+      </div>
+      <p class="rota-mando" hidden><button class="boton-otra" type="button">Otro tema →</button><span class="mono suave rota-cuenta"></span></p>
     </aside>
   </section>
 
@@ -459,14 +489,113 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
     <a href="curso/index.html"><b>Quiero saber de qué va</b><span>Qué se aprende, cómo se organiza y cómo se evalúa.</span></a>
   </nav>
 
-  <section class="cifra-banda" aria-labelledby="cifra">
-    <p class="numero">266 506<small>millones de soles</small></p>
-    <div>
-      <h2 id="cifra">El Perú decidió gastar S/ 266 506 millones en 2027</h2>
-      <p>La pregunta del curso es a quién le cambia la vida cada sol.</p>
-      <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.º 32750, art. 1.1</a> (El Peruano, 2 de diciembre de 2026). Se estudia en la sesión 2.</p>
-    </div>
-  </section>
+  <div class="rota-cifras" data-rota="cifras">
+    <section class="cifra-banda" data-item="presupuesto-2027" data-fecha="2026-12-02" data-retiro="2028-01-01" data-sesiones="2" data-transversal aria-labelledby="c-presupuesto-2027">
+      <p class="numero largo">266 506<small>millones de soles</small></p>
+      <div>
+        <h2 id="c-presupuesto-2027">El Perú decidió gastar S/ 266 506 millones en 2027</h2>
+        <p>La pregunta del curso es a quién le cambia la vida cada sol.</p>
+        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, art. 1.1</a>, El Peruano, 2 de diciembre de 2026. Se estudia en la sesión 2.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="servicio-deuda-2027" data-fecha="2026-12-02" data-retiro="2028-01-01" data-sesiones="1 2" hidden aria-labelledby="c-servicio-deuda-2027">
+      <p class="numero">11,7<small>de cada 100 soles</small></p>
+      <div>
+        <h2 id="c-servicio-deuda-2027">De cada 100 soles del presupuesto 2027, 11,7 se van en pagar deuda</h2>
+        <p>Son S/ 31 221 millones, sumando el Gobierno nacional, los gobiernos regionales y los locales: más que todo el gasto de capital de las municipalidades del país (S/ 19 272 millones).</p>
+        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, art. 1.1</a>, cálculo propio con los montos de servicio de la deuda de cada nivel de gobierno. Se estudia en las sesiones 1 y 2.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="brecha-pia-pim" data-fecha="2026-12-01" data-retiro="2028-01-01" data-sesiones="3" data-transversal hidden aria-labelledby="c-brecha-pia-pim">
+      <p class="numero">21 %<small>más que el presupuesto inicial</small></p>
+      <div>
+        <h2 id="c-brecha-pia-pim">Cada año, el presupuesto termina 21 % por encima del que se aprobó al inicio</h2>
+        <p>Es el promedio de 2006 a 2025; en 13 de esos 20 años la diferencia pasó de 20 %. Cuando el presupuesto cambia tanto durante el año, deja de reflejar lo que se decidió primero.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 13, con datos de Consulta Amigable. Se estudia en la sesión 3.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="brecha-inversion" data-fecha="2026-12-01" data-retiro="2028-01-01" data-sesiones="9" hidden aria-labelledby="c-brecha-inversion">
+      <p class="numero">167 %<small>por encima del presupuesto inicial</small></p>
+      <div>
+        <h2 id="c-brecha-inversion">En inversión pública, el presupuesto final supera al inicial en 167 % en promedio</h2>
+        <p>Es el promedio de 2006 a 2025. Una obra que entra a mitad de año tiene pocos meses para ejecutarse.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 14, con datos de Consulta Amigable. Se estudia en la sesión 9.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="obras-paralizadas" data-fecha="2026-12-01" data-retiro="2027-12-31" data-sesiones="12" hidden aria-labelledby="c-obras-paralizadas">
+      <p class="numero">2 238<small>obras públicas paralizadas</small></p>
+      <div>
+        <h2 id="c-obras-paralizadas">A setiembre de 2026 había 2 238 obras públicas paralizadas</h2>
+        <p>Suman S/ 30 700 millones sin ejecutar. La primera causa es la falta de recursos (27,8 %), seguida del incumplimiento de contrato (24,6 %).</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 12, con datos de la Contraloría. Se estudia en la sesión 12.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="reglas-incumplidas" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden aria-labelledby="c-reglas-incumplidas">
+      <p class="numero">4<small>años seguidos</small></p>
+      <div>
+        <h2 id="c-reglas-incumplidas">Si se cumplen las proyecciones, 2026 será el cuarto año seguido en que se incumplen a la vez las reglas fiscales</h2>
+        <p>Las reglas ponen un límite al déficit y al gasto. Para 2026, el gasto proyectado supera en unos S/ 10 mil millones lo que permite la regla.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 11. Se estudia en la sesión 2.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="reserva-liquidez" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden aria-labelledby="c-reserva-liquidez">
+      <p class="numero">0<small>soles en la Reserva Secundaria de Liquidez</small></p>
+      <div>
+        <h2 id="c-reserva-liquidez">A junio de 2026, el colchón de liquidez del Tesoro no tenía recursos</h2>
+        <p>La Reserva Secundaria de Liquidez llegó a S/ 13 mil millones en 2022. Desde entonces se usó para financiar el gasto en lugar de emitir más deuda.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, nota 46, p. 17. Se estudia en la sesión 2.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="beneficios-tributarios" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden aria-labelledby="c-beneficios-tributarios">
+      <p class="numero">46<small>leyes de beneficios tributarios</small></p>
+      <div>
+        <h2 id="c-beneficios-tributarios">Entre 2021 y 2026 se aprobaron 46 leyes que crean, amplían o prorrogan beneficios tributarios</h2>
+        <p>El Ejecutivo observó solo 14. Una de ellas, la tasa reducida del IGV para restaurantes y alojamientos turísticos, cuesta S/ 600 millones al año.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 10 y nota 28. Se estudia en la sesión 2.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="leyes-impacto-fiscal" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden aria-labelledby="c-leyes-impacto-fiscal">
+      <p class="numero">316<small>leyes con impacto fiscal adverso</small></p>
+      <div>
+        <h2 id="c-leyes-impacto-fiscal">El Congreso 2021-2026 aprobó 316 leyes que elevan el gasto o reducen los ingresos</h2>
+        <p>70 de ellas cuestan cerca de S/ 40 mil millones al año; 241 se aprobaron sin una estimación de su costo fiscal.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 17, notas 47 y 48. Se estudia en la sesión 3.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="gasto-corriente" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden aria-labelledby="c-gasto-corriente">
+      <p class="numero">74,3 %<small>del presupuesto inicial 2026</small></p>
+      <div>
+        <h2 id="c-gasto-corriente">Tres de cada cuatro soles del presupuesto inicial 2026 son gasto corriente</h2>
+        <p>En 2023 eran 68,7 %. En el mismo periodo, la inversión pública bajó de 28,5 % a 22,3 %: cada nueva obligación permanente achica lo que queda para obras.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, notas 30 y 31, p. 11 (dato del MMM 2027-2030). Se estudia en la sesión 3.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="normas-personal" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden aria-labelledby="c-normas-personal">
+      <p class="numero">50 mil<small>millones de soles en 2027</small></p>
+      <div>
+        <h2 id="c-normas-personal">Las normas sobre remuneraciones y personal aprobadas desde 2021 costarán cerca de S/ 50 mil millones en 2027</h2>
+        <p>Es casi la quinta parte del presupuesto 2027, y el costo sigue creciendo en los años siguientes.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, nota 30, p. 11 (dato del MMM 2027-2030). Se estudia en la sesión 3.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="inversion-ejecutada" data-fecha="2023-06-01" data-retiro="2028-01-01" data-sesiones="9" hidden aria-labelledby="c-inversion-ejecutada">
+      <p class="numero">58 %<small>de la inversión prevista se ejecuta</small></p>
+      <div>
+        <h2 id="c-inversion-ejecutada">De los proyectos de inversión del presupuesto inicial, solo se ejecuta en promedio el 58 %</h2>
+        <p>Y del total que sí se ejecuta, solo el 55 % estaba en ese presupuesto: el resto entra durante el año (2017-2021).</p>
+        <p class="fuente">Fuente: <a href="https://doi.org/10.1787/8b6b289c-es">OCDE (2023), Gestión de las finanzas públicas en el Perú</a>, cap. 5, cuadro 5.1, p. 202. Se estudia en la sesión 9.</p>
+      </div>
+    </section>
+    <section class="cifra-banda" data-item="ejecucion-municipal" data-fecha="2023-06-01" data-retiro="2028-01-01" data-sesiones="12" hidden aria-labelledby="c-ejecucion-municipal">
+      <p class="numero">63 %<small>de su presupuesto de inversión</small></p>
+      <div>
+        <h2 id="c-ejecucion-municipal">Los gobiernos locales ejecutan en promedio el 63 % de su presupuesto de inversión</h2>
+        <p>Es el promedio de los últimos diez años. En todo el sector público, la ejecución de la inversión está por debajo de 70 %.</p>
+        <p class="fuente">Fuente: <a href="https://doi.org/10.1787/8b6b289c-es">OCDE (2023), Gestión de las finanzas públicas en el Perú</a>, cap. 5, p. 172. Se estudia en la sesión 12.</p>
+      </div>
+    </section>
+    <p class="rota-mando" hidden><button class="boton-otra" type="button">Otra cifra →</button><span class="mono suave rota-cuenta"></span></p>
+  </div>
 </main>
 <footer class="envoltura pie">
   <p>Gestión Financiera del Estado · Facultad de Gestión y Alta Dirección · PUCP</p>
@@ -621,6 +750,61 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   var ses = vigente ? vigente.getAttribute('data-sesion') : null;
   Array.prototype.forEach.call(document.querySelectorAll('details.unidad[data-sesiones]'), function (u) {
     if (ses) u.open = (' ' + u.getAttribute('data-sesiones') + ' ').indexOf(' ' + ses + ' ') >= 0;
+  });
+})();
+
+/* Cifras y «Para conversar» (decisión C2b): una distinta en cada visita, sin repetir las últimas vistas (se
+   recuerdan en este navegador). Durante el ciclo rotan las transversales + las de la sesión de esta semana y la
+   anterior; fuera del ciclo, todas. Sin temporizador: el botón muestra la siguiente. Sin JS se ve la más reciente. */
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search).get('fecha');
+  var d = new Date();
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  var hoy = q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+  var enCiclo = document.documentElement.classList.contains('fase-ciclo');
+  var viene = document.querySelector('.sesion-viene[data-sesion]:not([hidden])');
+  var ses = enCiclo && viene ? +viene.getAttribute('data-sesion') : 0;
+  function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function escribir(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* modo privado */ } }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-rota]'), function (bloque) {
+    var todos = Array.prototype.slice.call(bloque.querySelectorAll('[data-item]'));
+    var vigentes = todos.filter(function (el) { return el.getAttribute('data-retiro') > hoy; });
+    var semana = vigentes.filter(function (el) {
+      if (el.hasAttribute('data-transversal')) return true;
+      var ns = el.getAttribute('data-sesiones').split(' ').map(Number);
+      return ns.indexOf(ses) >= 0 || ns.indexOf(ses - 1) >= 0;
+    });
+    var grupo = ses && semana.length >= 2 ? semana : vigentes;
+    if (!grupo.length) return;
+    var clave = 'gep201-vistas-' + bloque.getAttribute('data-rota');
+    var vistas = leer(clave);
+    var primera = !Array.isArray(vistas);
+    if (primera) vistas = [];
+    var libres = grupo.filter(function (el) { return vistas.indexOf(el.getAttribute('data-item')) < 0; });
+    if (!libres.length) libres = grupo;
+    var elegido = primera && bloque.hasAttribute('data-reciente-primero')
+      ? libres[0] : libres[Math.floor(Math.random() * libres.length)];
+    var i = grupo.indexOf(elegido);
+    var cuenta = bloque.querySelector('.rota-cuenta');
+    function mostrar() {
+      todos.forEach(function (el) { el.hidden = el !== grupo[i]; });
+      if (cuenta) cuenta.textContent = (i + 1) + ' de ' + grupo.length;
+      var id = grupo[i].getAttribute('data-item');
+      vistas = vistas.filter(function (v) { return v !== id; });
+      vistas.push(id);
+      escribir(clave, vistas.slice(-Math.max(grupo.length - 1, 1)));
+    }
+    mostrar();
+    var mando = bloque.querySelector('.rota-mando');
+    if (!mando || grupo.length < 2) return;
+    mando.hidden = false;
+    mando.querySelector('button').addEventListener('click', function () {
+      grupo[i].removeAttribute('aria-live');
+      i = (i + 1) % grupo.length;
+      grupo[i].setAttribute('aria-live', 'polite');
+      mostrar();
+    });
   });
 })();
 </script>
