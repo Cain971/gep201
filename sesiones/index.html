@@ -348,30 +348,73 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .bloque-titulo p { margin: 0; }
 .hoy { padding-block: var(--space-5) var(--space-4); }
 .hoy p { margin: 0; max-width: none; }
-.bloque { margin-top: var(--space-7); }
-.bloque > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-3); }
-.unidad { border-top: 1px solid var(--line); }
-.unidad:last-of-type { border-bottom: 1px solid var(--line); }
-.unidad > summary { display: grid; grid-template-columns: 4ch 1fr auto; gap: var(--space-3); align-items: center; min-height: calc(var(--tap) + var(--space-2)); cursor: pointer; list-style: none; }
-.unidad > summary::-webkit-details-marker { display: none; }
-.unidad > summary .rom { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); }
-.unidad > summary .nom { font-weight: 700; }
-.unidad > summary .cuenta { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
-.unidad > summary .cuenta::after { content: " +"; }
-.unidad[open] > summary .cuenta::after { content: " −"; }
-.unidad > div { padding: 0 0 var(--space-4) calc(4ch + var(--space-3)); }
-.unidad article { margin: 0 0 var(--space-4); }
-.unidad h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); color: var(--ink-soft); margin: var(--space-3) 0 var(--space-1); }
-.unidad .titulo-ses { font-weight: 700; margin: 0 0 var(--space-1); }
-.unidad .pregunta { margin: 0 0 var(--space-2); color: var(--ink-soft); }
-.unidad ul { list-style: none; margin: 0; padding: 0; max-width: none; }
-.unidad li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); min-height: var(--tap); padding-block: var(--space-2); }
-.unidad li a small { display: inline-block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); text-decoration: none; }
-.recien { display: grid; gap: var(--space-4); margin-top: var(--space-7); padding-top: var(--space-5); border-top: 3px solid var(--ink); }
-.recien h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); max-width: 26ch; }
-.recien p { margin: 0 0 var(--space-3); max-width: 48ch; }
-.recien ul { list-style: none; margin: 0; padding: 0; max-width: none; }
-.recien li a { display: flex; align-items: center; min-height: var(--tap); }
+.todas { margin-top: var(--space-7); }
+.todas > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.avance { margin: 0 0 var(--space-2); }
+.avance p { margin: 0 0 var(--space-2); font-weight: 700; max-width: none; }
+.tramos { list-style: none; display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 0; padding: 0; max-width: 46rem; }
+.tramos li { margin: 0; }
+.tramos a { display: block; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.tramos a[data-estado="dictada"] { background: var(--ink); }
+.tramos a[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
+.estado { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .04em; color: var(--ink-soft); }
+[data-estado="proxima"] .estado { color: var(--accent-ink); font-weight: 500; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; max-width: none; }
+.chips li { margin: 0; }
+.chips a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-size: var(--size-meta); }
+.chips a:hover { border-color: var(--ink); }
+.chips small { font-family: var(--font-mono); color: var(--ink-soft); }
+.chips .aviso { font-size: var(--size-meta); color: var(--ink-soft); align-self: center; }
+.sum-unidad { margin-top: var(--space-5); }
+.sum-unidad > h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; margin: 0; padding-bottom: var(--space-1); border-bottom: 2px solid var(--ink); }
+.sum-lista { list-style: none; margin: 0; padding: 0; max-width: none; }
+.fila { display: grid; grid-template-columns: 3rem 1fr; grid-template-areas: "num fecha" "num cuerpo"; gap: var(--space-1) var(--space-3); margin: 0; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-5); }
+.fila .num { grid-area: num; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
+.fila .fecha { grid-area: fecha; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.fila .cuerpo { grid-area: cuerpo; }
+.fila .cuerpo b { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
+.fila .cuerpo p { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: 60ch; }
+.fila[data-estado="dictada"] .num, .fila[data-estado="dictada"] .cuerpo b { color: var(--ink-soft); }
+.fila[data-estado="proxima"] { background: var(--surface); box-shadow: inset 4px 0 0 var(--accent); padding-left: var(--space-3); }
+.fila.otra .num { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--accent-ink); padding-top: .2em; }
+.fila.otra .cuerpo b { font-family: inherit; font-size: 1rem; }
+.fila.sin-clase .cuerpo b { font-weight: 400; color: var(--ink-soft); }
+.semana.pareja { align-items: stretch; }
+.semana + .leyenda { margin-top: var(--space-3); }
+.semana.pareja > div:first-child { display: grid; }
+.lateral { display: flex; flex-direction: column; gap: var(--space-5); border: 2px solid var(--ink); padding: var(--space-5); }
+.lateral .entregas { border-top: 0; padding-top: 0; }
+.lateral .entrega:last-child { border-bottom: 0; }
+.escribeme { margin-top: auto; border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.escribeme h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.escribeme p { margin: 0 0 var(--space-3); max-width: 40ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.boton { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); text-decoration: none; }
+.boton:hover { background: var(--accent); border-color: var(--accent); }
+.boton.secundario { color: var(--ink); background: transparent; }
+.boton.secundario:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.perfil { display: grid; gap: var(--space-5); align-items: end; }
+.perfil img { display: block; width: 100%; max-width: 20rem; height: auto; border: 2px solid var(--ink); }
+.perfil p { margin: 0 0 var(--space-3); max-width: 56ch; }
+.perfil .entrada { margin-bottom: var(--space-4); }
+.perfil img { max-width: 16rem; }
+.seccion > h3 { font-family: var(--font-display); font-size: var(--step-1); margin: var(--space-6) 0 var(--space-2); }
+.trayecto { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+.trayecto li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.trayecto .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .15em; }
+.trayecto b { display: block; }
+.trayecto span:last-child span { color: var(--ink-soft); }
+.fichas .fuente { margin-top: var(--space-2); }
+.proy-lista { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.proy-lista li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.proy-lista .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .3em; }
+.proy-lista h3 { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; margin: 0 0 var(--space-1); }
+.proy-lista p { margin: 0 0 var(--space-1); max-width: 60ch; }
+.proy-lista .rol { font-size: var(--size-meta); color: var(--ink-soft); }
+.proy-lista .dato { font-weight: 700; }
+.proy-lista .dato b { color: var(--accent-ink); }
+.trayecto { border-top: 3px solid var(--ink); }
+@media (max-width: 30rem) { .proy-lista li, .trayecto li { grid-template-columns: 1fr; gap: var(--space-1); } }
 .cab-pagina { padding-block: var(--space-6) var(--space-5); border-bottom: 3px solid var(--ink); }
 .cab-pagina h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; margin: var(--space-2) 0 var(--space-3); max-width: 24ch; }
 .cab-pagina .entrada { font-size: var(--step-1); max-width: 52ch; margin: 0; }
@@ -406,7 +449,10 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   .entradas a:first-child { border-left: 0; padding-left: 0; }
   .cifra-banda { grid-template-columns: 1.3fr 1fr; }
   .fichas { grid-template-columns: repeat(2, 1fr); }
-  .recien { grid-template-columns: 1.4fr 1fr; }
+  .fila { grid-template-columns: 3.4rem 8.5rem 1fr; grid-template-areas: "num fecha cuerpo"; align-items: baseline; }
+  .fila .fecha { flex-direction: column; }
+  .perfil { grid-template-columns: minmax(14rem, 20rem) 1fr; }
+  .perfil img { max-width: 20rem; }
 }
 @media (min-width: 52rem) { .semana { grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-6); } }
 
@@ -416,13 +462,13 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="envoltura barra">
   <a class="marca" href="../index.html">GEP201</a>
-  <nav aria-label="Secciones"><a href="../sesiones/index.html" aria-current="page">Sesiones</a><a href="../curso/index.html">El curso</a></nav>
+  <nav aria-label="Secciones"><a href="../sesiones/index.html" aria-current="page">Sesiones</a><a href="../curso/index.html">El curso</a><a href="../profesor/index.html">El profesor</a></nav>
 </header>
 <main class="envoltura" id="contenido">
   <section class="hoy" aria-label="Dónde estamos">
     <p class="mono suave"><span data-solo="antes">Edición 2027-1 · empieza el miércoles 24 de marzo</span><span data-solo="ciclo">Edición 2027-1 en curso</span><span data-solo="despues">La edición 2027-1 terminó</span> · Miércoles, 5 a 7 p. m.</p>
   </section>
-  <div class="semana">
+  <div class="semana pareja">
     <div>
 <article class="sesion-viene" data-sesion="1" data-desde="0000-01-01" data-hasta="2027-03-24"><p class="cuando">Primera clase · miércoles 24 de marzo, 5 p. m. · sesión 1 · Unidad I</p><h2>Por qué importa el presupuesto</h2><p class="que">¿Qué tiene que ver el presupuesto con la vida de un hogar pobre? El triángulo estratégico como marco.</p><ul class="mats"><li class="principal"><a href="../triangulo-estrategico/triangulo-estrategico.html"><span><b>Una buena idea pública necesita apoyo y capacidad</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul></article>
 <article class="sesion-viene" data-sesion="2" data-desde="2027-03-25" data-hasta="2027-03-31" hidden><p class="cuando">Próxima clase · miércoles 31 de marzo, 5 p. m. · sesión 2 · Unidad II</p><h2>Cuánto puede gastar el Estado</h2><p class="que">¿Cuánto puede gastar el Estado y por qué no alcanza para todo? Reglas fiscales, techo, espacio fiscal; el SAFI en el mapa.</p><ul class="mats"><li class="principal"><a href="../reglas-fiscales/1990-y-las-reglas-fiscales.html"><span><b>1990 y las reglas fiscales</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
@@ -440,24 +486,17 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 <article class="sesion-viene" data-sesion="14" data-desde="2027-06-24" data-hasta="2027-06-30" hidden><p class="cuando">Próxima clase · miércoles 30 de junio, 5 p. m. · sesión 14 · Unidad VII</p><h2>Cierre y taller del trabajo final</h2><p class="que">Integración, taller del TF y cierre del curso; sesión amortiguable.</p><p class="sin-material">Esta sesión aún no tiene material publicado.</p></article>
 <article class="sesion-viene" data-sesion="15" data-desde="2027-07-01" data-hasta="2027-07-07" hidden><p class="cuando">Próxima clase · miércoles 7 de julio, 5 p. m. · sesión 15 · Unidad VII</p><h2>Sustentación del trabajo final</h2><p class="que">Sustentación del trabajo final (semana 16).</p><ul class="mats"><li class="principal"><a href="../trabajo-final/trabajo-final-pautas-generales.pdf"><span><b>Pautas del trabajo final</b><small>Pautas · PDF</small></span><span class="ir">Abrir</span></a></li></ul></article>
     </div>
-<aside class="entregas" data-tope="3" aria-labelledby="t-entregas"><h2 id="t-entregas">Próximas entregas</h2><ol><li class="entrega" data-entrega="2027-05-05"><span class="dia">5<small>MAY</small></span><b>Reporte parcial 1</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-05-19"><span class="dia">19<small>MAY</small></span><b>Reporte parcial 2</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-06-02"><span class="dia">2<small>JUN</small></span><b>Reporte parcial 3</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-06-28" hidden><span class="dia">28<small>JUN</small></span><b>Informe de análisis de caso: «La Señal»</b><span class="det">Lunes · individual</span></li><li class="entrega" data-entrega="2027-07-07" hidden><span class="dia">7<small>JUL</small></span><b>Trabajo final</b><span class="det">Miércoles · en grupo</span></li></ol><p class="nota-paideia">Se entregan en PAIDEIA, donde también están las notas y los avisos.</p></aside>
+    <div class="lateral">
+<aside class="entregas" data-tope="1" aria-labelledby="t-entregas"><h2 id="t-entregas">Próxima entrega</h2><ol><li class="entrega" data-entrega="2027-05-05"><span class="dia">5<small>MAY</small></span><b>Reporte parcial 1</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-05-19" hidden><span class="dia">19<small>MAY</small></span><b>Reporte parcial 2</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-06-02" hidden><span class="dia">2<small>JUN</small></span><b>Reporte parcial 3</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-06-28" hidden><span class="dia">28<small>JUN</small></span><b>Informe de análisis de caso: «La Señal»</b><span class="det">Lunes · individual</span></li><li class="entrega" data-entrega="2027-07-07" hidden><span class="dia">7<small>JUL</small></span><b>Trabajo final</b><span class="det">Miércoles · en grupo</span></li></ol><p class="nota-paideia">Se entregan en PAIDEIA, donde también están las notas y los avisos.</p></aside>
+      <section class="escribeme" aria-labelledby="t-escribeme"><h2 id="t-escribeme">¿Una duda, una idea o una sugerencia?</h2><p>Escríbeme: tus preguntas e ideas ayudan a mejorar el curso.</p><p class="acciones"><a class="boton" href="mailto:jpsilva@pucp.edu.pe?subject=GEP201%20%E2%80%94%20">Escríbeme</a></p></section>
+    </div>
   </div>
   <p class="leyenda mono suave">Fechas tentativas: se confirman cuando la PUCP publique el calendario académico 2027-1.</p>
 
-  <section class="bloque" aria-labelledby="t-todas">
-    <h2 id="t-todas">Todas las sesiones, por unidad</h2>
-    <details class="unidad" id="u1" data-sesiones="1" open><summary><span class="rom">I</span><span class="nom">Por qué importa el presupuesto</span><span class="cuenta">S1</span></summary><div><article id="s1"><h3>Sesión 1 · miércoles 24 de marzo</h3><p class="titulo-ses">Por qué importa el presupuesto</p><p class="pregunta">¿Qué tiene que ver el presupuesto con la vida de un hogar pobre? El triángulo estratégico como marco.</p><ul><li><a href="../triangulo-estrategico/triangulo-estrategico.html">Una buena idea pública necesita apoyo y capacidad <small>Guía</small></a></li></ul></article></div></details><details class="unidad" id="u2" data-sesiones="2 3"><summary><span class="rom">II</span><span class="nom">El presupuesto de arriba hacia abajo</span><span class="cuenta">S2–S3</span></summary><div><article id="s2"><h3>Sesión 2 · miércoles 31 de marzo</h3><p class="titulo-ses">Cuánto puede gastar el Estado</p><p class="pregunta">¿Cuánto puede gastar el Estado y por qué no alcanza para todo? Reglas fiscales, techo, espacio fiscal; el SAFI en el mapa.</p><ul><li><a href="../reglas-fiscales/1990-y-las-reglas-fiscales.html">1990 y las reglas fiscales <small>Guía</small></a></li></ul><p class="mono suave">La presentación se publica al terminar la clase.</p></article><article id="s3"><h3>Sesión 3 · miércoles 7 de abril</h3><p class="titulo-ses">Cómo se reparte el presupuesto</p><p class="pregunta">¿Cómo se reparte? Línea de base (costo de continuidad), costo incremental, asignación, nuevas políticas; laboratorio de Consulta Amigable.</p></article></div></details><details class="unidad" id="u3" data-sesiones="4"><summary><span class="rom">III</span><span class="nom">Del gasto al resultado</span><span class="cuenta">S4</span></summary><div><article id="s4"><h3>Sesión 4 · miércoles 14 de abril</h3><p class="titulo-ses">Del gasto al resultado</p><p class="pregunta">¿Por qué presupuestar por resultados? Modelos, mecanismos, programas presupuestales.</p><ul><li><a href="../presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html">Qué es y de dónde viene el PPR <small>Guía</small></a></li></ul><p class="mono suave">La presentación se publica al terminar la clase.</p></article></div></details><details class="unidad" id="u4" data-sesiones="5 6 7 8"><summary><span class="rom">IV</span><span class="nom">Diseño de programas presupuestales</span><span class="cuenta">S5–S8</span></summary><div><article id="s5"><h3>Sesión 5 · miércoles 21 de abril</h3><p class="titulo-ses">La condición de interés</p><p class="pregunta">Condición de interés; magnitud frente a causa.</p><ul><li><a href="../condicion-de-interes/condicion-de-interes.html">Todo programa empieza por un problema bien medido <small>Guía</small></a></li></ul></article><article id="s6"><h3>Sesión 6 · miércoles 28 de abril</h3><p class="titulo-ses">El modelo explicativo</p><p class="pregunta">Modelo explicativo; causas y evidencia.</p><ul><li><a href="../modelo-explicativo/cadena-desde-la-solucion.html">La cadena parte del problema, no de la solución <small>Guía</small></a></li><li><a href="../modelo-explicativo/revision-de-evidencia-con-ia.html">La IA busca la evidencia; leerla y pesarla es tuyo <small>Guía</small></a></li></ul></article><article id="s7"><h3>Sesión 7 · miércoles 5 de mayo</h3><p class="titulo-ses">Modelo prescriptivo y teoría de cambio</p><p class="pregunta">Modelo prescriptivo y teoría de cambio; producto frente a resultado.</p><p class="mono suave">La presentación se publica al terminar la clase.</p><p class="mono suave">Entrega: Reporte parcial 1 · miércoles 5 de mayo</p></article><article id="s8"><h3>Sesión 8 · miércoles 12 de mayo</h3><p class="titulo-ses">Indicadores y costo-efectividad</p><p class="pregunta">Indicadores (tipo, dimensión, línea de base, meta); costo-efectividad.</p></article></div></details><details class="unidad" id="u5" data-sesiones="9 10"><summary><span class="rom">V</span><span class="nom">Seguimiento y evaluación</span><span class="cuenta">S9–S10</span></summary><div><article id="s9"><h3>Sesión 9 · miércoles 26 de mayo</h3><p class="titulo-ses">El seguimiento</p><p class="pregunta">¿Cuándo un dato cambia conductas? Dato + poder + consecuencias (Punjab, Semáforo Escuela, Incentivos Municipales).</p><ul><li><a href="../seguimiento/lectura-barber-punjab.html">Barber con lupa <small>Guía</small></a></li></ul><p class="mono suave">La presentación se publica al terminar la clase.</p></article><article id="s10"><h3>Sesión 10 · miércoles 2 de junio</h3><p class="titulo-ses">La evaluación</p><p class="pregunta">¿Qué pregunta responde cada evaluación? Uso en el Perú (conceptual; lo cuantitativo, en el recurso).</p><ul><li><a href="../evaluacion/evaluacion-de-impacto.html">Evaluación de impacto <small>Guía</small></a></li></ul><p class="mono suave">La presentación se publica al terminar la clase.</p><p class="mono suave">Entrega: Reporte parcial 3 · miércoles 2 de junio</p></article></div></details><details class="unidad" id="u6" data-sesiones="11 12"><summary><span class="rom">VI</span><span class="nom">Consenso y capacidad</span><span class="cuenta">S11–S12</span></summary><div><article id="s11"><h3>Sesión 11 · miércoles 9 de junio</h3><p class="titulo-ses">Legitimidad y apoyo</p><p class="pregunta">La Ley 30288; actores, veto, comunicación con producto.</p><p class="mono suave">La presentación se publica al terminar la clase.</p></article><article id="s12"><h3>Sesión 12 · miércoles 16 de junio</h3><p class="titulo-ses">Capacidad operativa</p><p class="pregunta">Capacidad operativa; ¿quién lo opera y con qué? (Cuna Más)</p></article></div></details><details class="unidad" id="u7" data-sesiones="13 14 15"><summary><span class="rom">VII</span><span class="nom">Integración</span><span class="cuenta">S13–S15</span></summary><div><article id="s13"><h3>Sesión 13 · miércoles 23 de junio</h3><p class="titulo-ses">Documental «La Señal»</p><p class="pregunta">El documental; lo real, después de las herramientas.</p><p class="mono suave">La presentación se publica al terminar la clase.</p><p class="mono suave">Entrega: Informe de análisis de caso: «La Señal» · lunes 28 de junio</p></article><article id="s14"><h3>Sesión 14 · miércoles 30 de junio</h3><p class="titulo-ses">Cierre y taller del trabajo final</p><p class="pregunta">Integración, taller del TF y cierre del curso; sesión amortiguable.</p></article><article id="s15"><h3>Sesión 15 · miércoles 7 de julio</h3><p class="titulo-ses">Sustentación del trabajo final</p><p class="pregunta">Sustentación del trabajo final (semana 16).</p><ul><li><a href="../trabajo-final/trabajo-final-pautas-generales.pdf">Pautas del trabajo final <small>Pautas · PDF</small></a></li></ul><p class="mono suave">Entrega: Trabajo final · miércoles 7 de julio</p></article></div></details>
-    <p class="mono suave">Miércoles 19 de mayo: semana de exámenes parciales, sin clase.</p>
-  </section>
-
-  <section class="recien" aria-labelledby="t-recien">
-    <div>
-      <h2 id="t-recien">¿Recién llegas? El curso estudia cómo el Estado decide su presupuesto</h2>
-      <p>Cuentas sostenibles para llegar primero a quienes no están en la mesa: cómo cuidar la sostenibilidad fiscal y, a la vez, asignar según las prioridades de las personas, y comprobar si el gasto les cambió la vida.</p>
-    </div>
-    <ul>
-      <li><a href="../curso/index.html">Qué se aprende y cómo se evalúa</a></li>
-    </ul>
+  <section class="todas" aria-labelledby="t-todas">
+    <h2 id="t-todas">Las 15 sesiones</h2>
+    <div class="avance"><p><span data-solo="antes">15 sesiones, del miércoles 24 de marzo al miércoles 7 de julio</span><span data-solo="ciclo" data-avance>Vamos en la sesión 1 de 15</span><span data-solo="despues">Las 15 sesiones ya se dictaron</span></p><ol class="tramos" aria-label="Avance del curso"><li><a href="#s1" data-ses="1" data-dia="2027-03-24" data-estado="proxima"><span class="visualmente-oculto">Sesión 1: Por qué importa el presupuesto</span></a></li><li><a href="#s2" data-ses="2" data-dia="2027-03-31" data-estado="viene"><span class="visualmente-oculto">Sesión 2: Cuánto puede gastar el Estado</span></a></li><li><a href="#s3" data-ses="3" data-dia="2027-04-07" data-estado="viene"><span class="visualmente-oculto">Sesión 3: Cómo se reparte el presupuesto</span></a></li><li><a href="#s4" data-ses="4" data-dia="2027-04-14" data-estado="viene"><span class="visualmente-oculto">Sesión 4: Del gasto al resultado</span></a></li><li><a href="#s5" data-ses="5" data-dia="2027-04-21" data-estado="viene"><span class="visualmente-oculto">Sesión 5: La condición de interés</span></a></li><li><a href="#s6" data-ses="6" data-dia="2027-04-28" data-estado="viene"><span class="visualmente-oculto">Sesión 6: El modelo explicativo</span></a></li><li><a href="#s7" data-ses="7" data-dia="2027-05-05" data-estado="viene"><span class="visualmente-oculto">Sesión 7: Modelo prescriptivo y teoría de cambio</span></a></li><li><a href="#s8" data-ses="8" data-dia="2027-05-12" data-estado="viene"><span class="visualmente-oculto">Sesión 8: Indicadores y costo-efectividad</span></a></li><li><a href="#s9" data-ses="9" data-dia="2027-05-26" data-estado="viene"><span class="visualmente-oculto">Sesión 9: El seguimiento</span></a></li><li><a href="#s10" data-ses="10" data-dia="2027-06-02" data-estado="viene"><span class="visualmente-oculto">Sesión 10: La evaluación</span></a></li><li><a href="#s11" data-ses="11" data-dia="2027-06-09" data-estado="viene"><span class="visualmente-oculto">Sesión 11: Legitimidad y apoyo</span></a></li><li><a href="#s12" data-ses="12" data-dia="2027-06-16" data-estado="viene"><span class="visualmente-oculto">Sesión 12: Capacidad operativa</span></a></li><li><a href="#s13" data-ses="13" data-dia="2027-06-23" data-estado="viene"><span class="visualmente-oculto">Sesión 13: Documental «La Señal»</span></a></li><li><a href="#s14" data-ses="14" data-dia="2027-06-30" data-estado="viene"><span class="visualmente-oculto">Sesión 14: Cierre y taller del trabajo final</span></a></li><li><a href="#s15" data-ses="15" data-dia="2027-07-07" data-estado="viene"><span class="visualmente-oculto">Sesión 15: Sustentación del trabajo final</span></a></li></ol></div>
+    <section class="sum-unidad" id="u1" aria-labelledby="tu1"><h3 id="tu1">Unidad I · Por qué importa el presupuesto</h3><ol class="sum-lista"><li class="fila" id="s1" data-ses="1" data-dia="2027-03-24" data-estado="proxima"><span class="num">1</span><span class="fecha"><span>mié. 24 mar</span><span class="estado">Próxima clase</span></span><div class="cuerpo"><b>Por qué importa el presupuesto</b><p>¿Qué tiene que ver el presupuesto con la vida de un hogar pobre? El triángulo estratégico como marco.</p><ul class="chips"><li><a href="../triangulo-estrategico/triangulo-estrategico.html">Una buena idea pública necesita apoyo y capacidad <small>Guía</small></a></li></ul></div></li></ol></section><section class="sum-unidad" id="u2" aria-labelledby="tu2"><h3 id="tu2">Unidad II · El presupuesto de arriba hacia abajo</h3><ol class="sum-lista"><li class="fila" id="s2" data-ses="2" data-dia="2027-03-31" data-estado="viene"><span class="num">2</span><span class="fecha"><span>mié. 31 mar</span><span class="estado"></span></span><div class="cuerpo"><b>Cuánto puede gastar el Estado</b><p>¿Cuánto puede gastar el Estado y por qué no alcanza para todo? Reglas fiscales, techo, espacio fiscal; el SAFI en el mapa.</p><ul class="chips"><li><a href="../reglas-fiscales/1990-y-las-reglas-fiscales.html">1990 y las reglas fiscales <small>Guía</small></a></li><li class="aviso">La presentación se publica al terminar la clase.</li></ul></div></li><li class="fila" id="s3" data-ses="3" data-dia="2027-04-07" data-estado="viene"><span class="num">3</span><span class="fecha"><span>mié. 7 abr</span><span class="estado"></span></span><div class="cuerpo"><b>Cómo se reparte el presupuesto</b><p>¿Cómo se reparte? Línea de base (costo de continuidad), costo incremental, asignación, nuevas políticas; laboratorio de Consulta Amigable.</p></div></li></ol></section><section class="sum-unidad" id="u3" aria-labelledby="tu3"><h3 id="tu3">Unidad III · Del gasto al resultado</h3><ol class="sum-lista"><li class="fila" id="s4" data-ses="4" data-dia="2027-04-14" data-estado="viene"><span class="num">4</span><span class="fecha"><span>mié. 14 abr</span><span class="estado"></span></span><div class="cuerpo"><b>Del gasto al resultado</b><p>¿Por qué presupuestar por resultados? Modelos, mecanismos, programas presupuestales.</p><ul class="chips"><li><a href="../presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html">Qué es y de dónde viene el PPR <small>Guía</small></a></li><li class="aviso">La presentación se publica al terminar la clase.</li></ul></div></li></ol></section><section class="sum-unidad" id="u4" aria-labelledby="tu4"><h3 id="tu4">Unidad IV · Diseño de programas presupuestales</h3><ol class="sum-lista"><li class="fila" id="s5" data-ses="5" data-dia="2027-04-21" data-estado="viene"><span class="num">5</span><span class="fecha"><span>mié. 21 abr</span><span class="estado"></span></span><div class="cuerpo"><b>La condición de interés</b><p>Condición de interés; magnitud frente a causa.</p><ul class="chips"><li><a href="../condicion-de-interes/condicion-de-interes.html">Todo programa empieza por un problema bien medido <small>Guía</small></a></li></ul></div></li><li class="fila" id="s6" data-ses="6" data-dia="2027-04-28" data-estado="viene"><span class="num">6</span><span class="fecha"><span>mié. 28 abr</span><span class="estado"></span></span><div class="cuerpo"><b>El modelo explicativo</b><p>Modelo explicativo; causas y evidencia.</p><ul class="chips"><li><a href="../modelo-explicativo/cadena-desde-la-solucion.html">La cadena parte del problema, no de la solución <small>Guía</small></a></li><li><a href="../modelo-explicativo/revision-de-evidencia-con-ia.html">La IA busca la evidencia; leerla y pesarla es tuyo <small>Guía</small></a></li></ul></div></li><li class="fila" id="s7" data-ses="7" data-dia="2027-05-05" data-estado="viene"><span class="num">7</span><span class="fecha"><span>mié. 5 may</span><span class="estado"></span></span><div class="cuerpo"><b>Modelo prescriptivo y teoría de cambio</b><p>Modelo prescriptivo y teoría de cambio; producto frente a resultado.</p><ul class="chips"><li class="aviso">La presentación se publica al terminar la clase.</li></ul></div></li><li class="fila otra"><span class="num">Entrega</span><span class="fecha"><span>mié. 5 may</span></span><div class="cuerpo"><b>Reporte parcial 1</b><p>En grupo, en PAIDEIA.</p></div></li><li class="fila" id="s8" data-ses="8" data-dia="2027-05-12" data-estado="viene"><span class="num">8</span><span class="fecha"><span>mié. 12 may</span><span class="estado"></span></span><div class="cuerpo"><b>Indicadores y costo-efectividad</b><p>Indicadores (tipo, dimensión, línea de base, meta); costo-efectividad.</p></div></li><li class="fila otra"><span class="num">Entrega</span><span class="fecha"><span>mié. 19 may</span></span><div class="cuerpo"><b>Reporte parcial 2</b><p>En grupo, en PAIDEIA.</p></div></li><li class="fila otra sin-clase"><span class="num">—</span><span class="fecha"><span>mié. 19 may</span></span><div class="cuerpo"><b>Semana de exámenes parciales: sin clase.</b></div></li></ol></section><section class="sum-unidad" id="u5" aria-labelledby="tu5"><h3 id="tu5">Unidad V · Seguimiento y evaluación</h3><ol class="sum-lista"><li class="fila" id="s9" data-ses="9" data-dia="2027-05-26" data-estado="viene"><span class="num">9</span><span class="fecha"><span>mié. 26 may</span><span class="estado"></span></span><div class="cuerpo"><b>El seguimiento</b><p>¿Cuándo un dato cambia conductas? Dato + poder + consecuencias (Punjab, Semáforo Escuela, Incentivos Municipales).</p><ul class="chips"><li><a href="../seguimiento/lectura-barber-punjab.html">Barber con lupa <small>Guía</small></a></li><li class="aviso">La presentación se publica al terminar la clase.</li></ul></div></li><li class="fila" id="s10" data-ses="10" data-dia="2027-06-02" data-estado="viene"><span class="num">10</span><span class="fecha"><span>mié. 2 jun</span><span class="estado"></span></span><div class="cuerpo"><b>La evaluación</b><p>¿Qué pregunta responde cada evaluación? Uso en el Perú (conceptual; lo cuantitativo, en el recurso).</p><ul class="chips"><li><a href="../evaluacion/evaluacion-de-impacto.html">Evaluación de impacto <small>Guía</small></a></li><li class="aviso">La presentación se publica al terminar la clase.</li></ul></div></li><li class="fila otra"><span class="num">Entrega</span><span class="fecha"><span>mié. 2 jun</span></span><div class="cuerpo"><b>Reporte parcial 3</b><p>En grupo, en PAIDEIA.</p></div></li></ol></section><section class="sum-unidad" id="u6" aria-labelledby="tu6"><h3 id="tu6">Unidad VI · Consenso y capacidad</h3><ol class="sum-lista"><li class="fila" id="s11" data-ses="11" data-dia="2027-06-09" data-estado="viene"><span class="num">11</span><span class="fecha"><span>mié. 9 jun</span><span class="estado"></span></span><div class="cuerpo"><b>Legitimidad y apoyo</b><p>La Ley 30288; actores, veto, comunicación con producto.</p><ul class="chips"><li class="aviso">La presentación se publica al terminar la clase.</li></ul></div></li><li class="fila" id="s12" data-ses="12" data-dia="2027-06-16" data-estado="viene"><span class="num">12</span><span class="fecha"><span>mié. 16 jun</span><span class="estado"></span></span><div class="cuerpo"><b>Capacidad operativa</b><p>Capacidad operativa; ¿quién lo opera y con qué? (Cuna Más)</p></div></li></ol></section><section class="sum-unidad" id="u7" aria-labelledby="tu7"><h3 id="tu7">Unidad VII · Integración</h3><ol class="sum-lista"><li class="fila" id="s13" data-ses="13" data-dia="2027-06-23" data-estado="viene"><span class="num">13</span><span class="fecha"><span>mié. 23 jun</span><span class="estado"></span></span><div class="cuerpo"><b>Documental «La Señal»</b><p>El documental; lo real, después de las herramientas.</p><ul class="chips"><li class="aviso">La presentación se publica al terminar la clase.</li></ul></div></li><li class="fila otra"><span class="num">Entrega</span><span class="fecha"><span>lun. 28 jun</span></span><div class="cuerpo"><b>Informe de análisis de caso: «La Señal»</b><p>Individual, en PAIDEIA.</p></div></li><li class="fila" id="s14" data-ses="14" data-dia="2027-06-30" data-estado="viene"><span class="num">14</span><span class="fecha"><span>mié. 30 jun</span><span class="estado"></span></span><div class="cuerpo"><b>Cierre y taller del trabajo final</b><p>Integración, taller del TF y cierre del curso; sesión amortiguable.</p></div></li><li class="fila" id="s15" data-ses="15" data-dia="2027-07-07" data-estado="viene"><span class="num">15</span><span class="fecha"><span>mié. 7 jul</span><span class="estado"></span></span><div class="cuerpo"><b>Sustentación del trabajo final</b><p>Sustentación del trabajo final (semana 16).</p><ul class="chips"><li><a href="../trabajo-final/trabajo-final-pautas-generales.pdf">Pautas del trabajo final <small>Pautas · PDF</small></a></li></ul></div></li><li class="fila otra"><span class="num">Entrega</span><span class="fecha"><span>mié. 7 jul</span></span><div class="cuerpo"><b>Trabajo final</b><p>En grupo, en PAIDEIA.</p></div></li></ol></section>
   </section>
 </main>
 <footer class="envoltura pie">
@@ -610,10 +649,32 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       e.hidden = !mostrar;
     });
   });
-  var ses = vigente ? vigente.getAttribute('data-sesion') : null;
-  Array.prototype.forEach.call(document.querySelectorAll('details.unidad[data-sesiones]'), function (u) {
-    if (ses) u.open = (' ' + u.getAttribute('data-sesiones') + ' ').indexOf(' ' + ses + ' ') >= 0;
+})();
+
+/* Página de Sesiones (C3): el estado de cada sesión por fecha (dictada / próxima / viene) y el avance. Sin JS
+   queda el de la fecha de construcción. ?fecha=AAAA-MM-DD para revisar. */
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search).get('fecha');
+  var d = new Date();
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  var hoy = q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+  var texto = { dictada: 'Dictada', proxima: 'Próxima clase', viene: '' };
+  var prox = null, hechas = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.fila[data-ses]'), function (el) {
+    var e = el.getAttribute('data-dia') < hoy ? 'dictada' : (prox === null ? 'proxima' : 'viene');
+    if (e === 'proxima') prox = el.getAttribute('data-ses');
+    if (e === 'dictada') hechas++;
+    el.setAttribute('data-estado', e);
+    el.querySelector('.estado').textContent = texto[e];
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.tramos a[data-ses]'), function (a) {
+    var n = a.getAttribute('data-ses');
+    a.setAttribute('data-estado', a.getAttribute('data-dia') < hoy ? 'dictada' : (n === prox ? 'proxima' : 'viene'));
+  });
+  var aviso = document.querySelector('[data-avance]');
+  var total = document.querySelectorAll('.tramos a').length;
+  if (aviso && prox) aviso.textContent = 'Vamos en la sesión ' + prox + ' de ' + total + (hechas ? ' · ' + hechas + (hechas === 1 ? ' dictada' : ' dictadas') : '');
 })();
 </script>
 </body>

@@ -348,30 +348,73 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .bloque-titulo p { margin: 0; }
 .hoy { padding-block: var(--space-5) var(--space-4); }
 .hoy p { margin: 0; max-width: none; }
-.bloque { margin-top: var(--space-7); }
-.bloque > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-3); }
-.unidad { border-top: 1px solid var(--line); }
-.unidad:last-of-type { border-bottom: 1px solid var(--line); }
-.unidad > summary { display: grid; grid-template-columns: 4ch 1fr auto; gap: var(--space-3); align-items: center; min-height: calc(var(--tap) + var(--space-2)); cursor: pointer; list-style: none; }
-.unidad > summary::-webkit-details-marker { display: none; }
-.unidad > summary .rom { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); }
-.unidad > summary .nom { font-weight: 700; }
-.unidad > summary .cuenta { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
-.unidad > summary .cuenta::after { content: " +"; }
-.unidad[open] > summary .cuenta::after { content: " −"; }
-.unidad > div { padding: 0 0 var(--space-4) calc(4ch + var(--space-3)); }
-.unidad article { margin: 0 0 var(--space-4); }
-.unidad h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); color: var(--ink-soft); margin: var(--space-3) 0 var(--space-1); }
-.unidad .titulo-ses { font-weight: 700; margin: 0 0 var(--space-1); }
-.unidad .pregunta { margin: 0 0 var(--space-2); color: var(--ink-soft); }
-.unidad ul { list-style: none; margin: 0; padding: 0; max-width: none; }
-.unidad li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); min-height: var(--tap); padding-block: var(--space-2); }
-.unidad li a small { display: inline-block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); text-decoration: none; }
-.recien { display: grid; gap: var(--space-4); margin-top: var(--space-7); padding-top: var(--space-5); border-top: 3px solid var(--ink); }
-.recien h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); max-width: 26ch; }
-.recien p { margin: 0 0 var(--space-3); max-width: 48ch; }
-.recien ul { list-style: none; margin: 0; padding: 0; max-width: none; }
-.recien li a { display: flex; align-items: center; min-height: var(--tap); }
+.todas { margin-top: var(--space-7); }
+.todas > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.avance { margin: 0 0 var(--space-2); }
+.avance p { margin: 0 0 var(--space-2); font-weight: 700; max-width: none; }
+.tramos { list-style: none; display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 0; padding: 0; max-width: 46rem; }
+.tramos li { margin: 0; }
+.tramos a { display: block; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.tramos a[data-estado="dictada"] { background: var(--ink); }
+.tramos a[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
+.estado { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .04em; color: var(--ink-soft); }
+[data-estado="proxima"] .estado { color: var(--accent-ink); font-weight: 500; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; max-width: none; }
+.chips li { margin: 0; }
+.chips a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-size: var(--size-meta); }
+.chips a:hover { border-color: var(--ink); }
+.chips small { font-family: var(--font-mono); color: var(--ink-soft); }
+.chips .aviso { font-size: var(--size-meta); color: var(--ink-soft); align-self: center; }
+.sum-unidad { margin-top: var(--space-5); }
+.sum-unidad > h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; margin: 0; padding-bottom: var(--space-1); border-bottom: 2px solid var(--ink); }
+.sum-lista { list-style: none; margin: 0; padding: 0; max-width: none; }
+.fila { display: grid; grid-template-columns: 3rem 1fr; grid-template-areas: "num fecha" "num cuerpo"; gap: var(--space-1) var(--space-3); margin: 0; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-5); }
+.fila .num { grid-area: num; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
+.fila .fecha { grid-area: fecha; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.fila .cuerpo { grid-area: cuerpo; }
+.fila .cuerpo b { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
+.fila .cuerpo p { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: 60ch; }
+.fila[data-estado="dictada"] .num, .fila[data-estado="dictada"] .cuerpo b { color: var(--ink-soft); }
+.fila[data-estado="proxima"] { background: var(--surface); box-shadow: inset 4px 0 0 var(--accent); padding-left: var(--space-3); }
+.fila.otra .num { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--accent-ink); padding-top: .2em; }
+.fila.otra .cuerpo b { font-family: inherit; font-size: 1rem; }
+.fila.sin-clase .cuerpo b { font-weight: 400; color: var(--ink-soft); }
+.semana.pareja { align-items: stretch; }
+.semana + .leyenda { margin-top: var(--space-3); }
+.semana.pareja > div:first-child { display: grid; }
+.lateral { display: flex; flex-direction: column; gap: var(--space-5); border: 2px solid var(--ink); padding: var(--space-5); }
+.lateral .entregas { border-top: 0; padding-top: 0; }
+.lateral .entrega:last-child { border-bottom: 0; }
+.escribeme { margin-top: auto; border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.escribeme h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.escribeme p { margin: 0 0 var(--space-3); max-width: 40ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.boton { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); text-decoration: none; }
+.boton:hover { background: var(--accent); border-color: var(--accent); }
+.boton.secundario { color: var(--ink); background: transparent; }
+.boton.secundario:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.perfil { display: grid; gap: var(--space-5); align-items: end; }
+.perfil img { display: block; width: 100%; max-width: 20rem; height: auto; border: 2px solid var(--ink); }
+.perfil p { margin: 0 0 var(--space-3); max-width: 56ch; }
+.perfil .entrada { margin-bottom: var(--space-4); }
+.perfil img { max-width: 16rem; }
+.seccion > h3 { font-family: var(--font-display); font-size: var(--step-1); margin: var(--space-6) 0 var(--space-2); }
+.trayecto { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+.trayecto li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.trayecto .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .15em; }
+.trayecto b { display: block; }
+.trayecto span:last-child span { color: var(--ink-soft); }
+.fichas .fuente { margin-top: var(--space-2); }
+.proy-lista { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.proy-lista li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.proy-lista .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .3em; }
+.proy-lista h3 { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; margin: 0 0 var(--space-1); }
+.proy-lista p { margin: 0 0 var(--space-1); max-width: 60ch; }
+.proy-lista .rol { font-size: var(--size-meta); color: var(--ink-soft); }
+.proy-lista .dato { font-weight: 700; }
+.proy-lista .dato b { color: var(--accent-ink); }
+.trayecto { border-top: 3px solid var(--ink); }
+@media (max-width: 30rem) { .proy-lista li, .trayecto li { grid-template-columns: 1fr; gap: var(--space-1); } }
 .cab-pagina { padding-block: var(--space-6) var(--space-5); border-bottom: 3px solid var(--ink); }
 .cab-pagina h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; margin: var(--space-2) 0 var(--space-3); max-width: 24ch; }
 .cab-pagina .entrada { font-size: var(--step-1); max-width: 52ch; margin: 0; }
@@ -406,7 +449,10 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   .entradas a:first-child { border-left: 0; padding-left: 0; }
   .cifra-banda { grid-template-columns: 1.3fr 1fr; }
   .fichas { grid-template-columns: repeat(2, 1fr); }
-  .recien { grid-template-columns: 1.4fr 1fr; }
+  .fila { grid-template-columns: 3.4rem 8.5rem 1fr; grid-template-areas: "num fecha cuerpo"; align-items: baseline; }
+  .fila .fecha { flex-direction: column; }
+  .perfil { grid-template-columns: minmax(14rem, 20rem) 1fr; }
+  .perfil img { max-width: 20rem; }
 }
 @media (min-width: 52rem) { .semana { grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-6); } }
 
@@ -416,7 +462,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="envoltura barra">
   <a class="marca" href="../index.html">GEP201</a>
-  <nav aria-label="Secciones"><a href="../sesiones/index.html">Sesiones</a><a href="../curso/index.html" aria-current="page">El curso</a></nav>
+  <nav aria-label="Secciones"><a href="../sesiones/index.html">Sesiones</a><a href="../curso/index.html" aria-current="page">El curso</a><a href="../profesor/index.html">El profesor</a></nav>
 </header>
 <main class="envoltura" id="contenido">
   <header class="cab-pagina">
@@ -621,10 +667,6 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       if (mostrar) n++;
       e.hidden = !mostrar;
     });
-  });
-  var ses = vigente ? vigente.getAttribute('data-sesion') : null;
-  Array.prototype.forEach.call(document.querySelectorAll('details.unidad[data-sesiones]'), function (u) {
-    if (ses) u.open = (' ' + u.getAttribute('data-sesiones') + ' ').indexOf(' ' + ses + ' ') >= 0;
   });
 })();
 
