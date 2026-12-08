@@ -336,8 +336,6 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .cifra-banda .numero small { display: block; font-size: var(--step-1); letter-spacing: 0; font-weight: 700; margin-top: var(--space-2); }
 .cifra-banda h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; margin: 0 0 var(--space-3); max-width: 24ch; }
 .cifra-banda p { margin: 0 0 var(--space-2); }
-.rota-cifras { border-bottom: 1px solid var(--line); padding-bottom: var(--space-5); }
-.rota-cifras .cifra-banda { border-bottom: 0; padding-bottom: var(--space-4); }
 .cifra-banda .numero.largo { font-size: clamp(3rem, 12vw, 7.5rem); }
 .rota-mando { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; max-width: none; }
 .rota-mando[hidden] { display: none; }
@@ -646,7 +644,6 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
         <p class="fuente">Fuente: <a href="https://doi.org/10.1787/8b6b289c-es">OCDE (2023), Gestión de las finanzas públicas en el Perú</a>, cap. 5, p. 172. Se estudia en la sesión 12.</p>
       </div>
     </section>
-    <p class="rota-mando" hidden><button class="boton-otra" type="button">Otra cifra →</button><span class="mono suave rota-cuenta"></span></p>
   </div>
 </main>
 <footer class="envoltura pie">
@@ -807,7 +804,8 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 
 /* Cifras y «Para conversar» (decisión C2b): una distinta en cada visita, sin repetir las últimas vistas (se
    recuerdan en este navegador). Durante el ciclo rotan las transversales + las de la sesión de esta semana y la
-   anterior; fuera del ciclo, todas. Sin temporizador: el botón muestra la siguiente. Sin JS se ve la más reciente. */
+   anterior; fuera del ciclo, todas. Sin temporizador. «Para conversar» tiene botón «Otro tema»; las cifras, no:
+   la nueva llega al recargar o volver (JP, 2026-12-08). Sin JS se ve la más reciente. */
 (function () {
   'use strict';
   var q = new URLSearchParams(location.search).get('fecha');
