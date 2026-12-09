@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1990 y las reglas fiscales · GEP201</title>
+<title>Reglas fiscales y Consejo Fiscal · GEP201</title>
 <!-- Construido con base-visual (herramientas/ensamblar.py) desde 1990-y-las-reglas-fiscales.plantilla.html: no se edita aquí; se edita la plantilla y se vuelve a construir. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1085,26 +1085,21 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
      que diga qué hace quien la usa (se anota en base-visual/pendientes.md como candidata al núcleo) */
 
   /* cifras en fila (candidata al núcleo; composiciones.md, «Lo que el núcleo no trae», y el deck «El para qué
-     de la reforma» de mef-top-down): quien la usa compara de un vistazo cuánto subió cada producto. Fichas con
+     de la reforma» de mef-top-down): quien la usa compara de un vistazo cuánto subió cada precio. Fichas con
      su rótulo, el número y su nota; el número con el tamaño del dato del veredicto. En el celular, de dos en
-     dos (como la guía de origen), no las cuatro apiladas */
+     dos, no las cuatro apiladas */
   .cifras-fila .valor { font-size: calc(var(--size-body) * 1.6); font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   .cifras-fila .tarjeta > p:last-child { color: var(--ink-soft); }
   @media (max-width: 720px) {
     .cifras-fila.en-pares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  /* las etiquetas de la cabeza se parten si no caben en el celular («Unidad III · Sistema de presupuesto» no cabe
-     en 320 px); la misma solución de las guías «Triángulo estratégico» y «Cuando la solución elige su propio
-     factor» (pendientes.md, 2026-12-05) */
+  /* las etiquetas de la cabeza se parten si no caben en el celular (la misma solución de las guías «Triángulo
+     estratégico» y «Cuando la solución elige su propio factor», pendientes.md, 2026-12-05) */
   .cabeza .etiquetas .etiqueta { white-space: normal; max-width: 100%; }
 
-  /* la cifra suelta, con aire respecto de las columnas de arriba */
+  /* la cifra suelta, con aire respecto de lo que tiene arriba */
   .seccion > .cifra-dato { margin-top: var(--space-5); }
-
-  /* las fuentes de la sección, en su lugar (la guía de origen las juntaba en un recuadro al final del paso 2) */
-  .fuentes { display: grid; gap: var(--space-2); }
-  .fuentes > * { margin: 0; }
 </style>
 </head>
 <body>
@@ -1113,73 +1108,579 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   <button id="theme-btn" class="boton secundario" type="button">Tema</button>
 </header>
 <main class="pagina">
-  <!-- Migración 1:1 a base-visual (2026-12-05): mismos textos, cifras y orden que la guía publicada en setiembre
-       de 2026 (main de recursos-clase); solo cambia la forma. Las anclas conservan los id de la guía original
-       (#fujishock, #deuda, #ejercicio). El recorrido: 1990-y-las-reglas-fiscales.migracion.md. -->
+  <!-- Recurso 1 del bloque top-down de 2027-1 (rediseno-2027-1/top-down-estructura.md), sobre el recorrido
+       aprobado el 2026-12-09. Conserva los id de la guía de 2026-2 (#fujishock, #deuda, #ejercicio) en los
+       pasos 3, 5 y 8, por si alguien los enlazó. -->
   <header class="cabeza" id="inicio">
     <p class="kicker">GEP201 <span class="sub">· Unidad II · Clase 2</span></p>
-    <h1 class="titulo">1990 y las reglas fiscales</h1>
-    <p class="entrada">En clase vimos la cifra (7&nbsp;650&nbsp;% de inflación anual) y por qué el Banco Central es autónomo. Aquí está el detalle que no entra en la sesión en vivo: un día concreto de 1990, y el argumento técnico completo de por qué el déficit y la deuda importan.</p>
-    <p class="etiquetas"><span class="etiqueta">Unidad III · Sistema de presupuesto</span> <span class="etiqueta">Juan Pablo Silva · PUCP</span></p>
-    <nav class="anclas" aria-label="En esta página"><a href="#fujishock">1 · Fujishock</a> <a href="#deuda">2 · Deuda y déficit</a> <a href="#ejercicio">3 · Ejercicio</a></nav>
+    <h1 class="titulo">Antes de decidir en qué gastar, el Estado fija cuánto puede gastar</h1>
+    <p class="entrada">Lo que importa es que el presupuesto logre resultados, pero nada se logra si el gasto rompe la economía. Esta guía explica de dónde sale el límite del gasto, quién vigila que se respete y cómo se convierte en el punto de partida del presupuesto.</p>
+    <p class="etiquetas"><span class="etiqueta">Reglas vigentes: DL 1276 y DL 1621</span></p>
+    <nav class="anclas" aria-label="En esta página"><a href="#evento">1 · 1990</a> <a href="#mecanismo">2 · Mecanismo</a> <a href="#fujishock">3 · Ajuste</a> <a href="#regla">4 · Regla</a> <a href="#deuda">5 · Hoy</a> <a href="#excepcion">6 · 2020</a> <a href="#consejo">7 · Consejo Fiscal</a> <a href="#ejercicio">8 · ¿Se cumplen?</a> <a href="#limite">9 · Límite</a> <a href="#tu-trabajo">10 · Tu trabajo</a> <a href="#referencias">Referencias</a></nav>
   </header>
 
+  <!-- Paso 1 -->
+  <section class="seccion" id="evento">
+    <p class="kicker">Paso 1 · El evento</p>
+    <h2 class="titulo">En 1990, los precios se multiplicaron por 77</h2>
+    <p class="cuerpo">Antes de ver las cifras, una predicción.</p>
+    <div class="pregunta" data-correcta="c">
+      <p class="enunciado">En agosto de 1990, ¿cuánto subieron los precios en un solo mes?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Cerca de 40&nbsp;%</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Cerca de 100&nbsp;%</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Casi 400&nbsp;%</span></button>
+      </div>
+      <p class="retro" data-para="c"><b>Correcto:</b> 396,98&nbsp;%. Lo que costaba 100 intis al empezar el mes costaba casi 500 al terminarlo.</p>
+      <p class="retro" data-para="a"><b>Era el ritmo de 1989:</b> ese año los precios subieron entre 23&nbsp;% y 49&nbsp;% cada mes. Agosto de 1990 fue otra cosa.</p>
+      <p class="retro" data-para="b"><b>Ya había pasado una vez:</b> en septiembre de 1988 subieron 114&nbsp;% en un mes. Agosto de 1990 fue unas tres veces y media eso.</p>
+    </div>
+    <h3>Evento · Septiembre de 1988 a agosto de 1990, la hiperinflación</h3>
+    <p class="cuerpo"><b>Qué pasó.</b> El gobierno de 1985-1990 financió el déficit con crédito del Banco Central, mantuvo controles de precios y de tipo de cambio y, cuando ya nadie le prestaba, siguió emitiendo. Con la definición clásica de hiperinflación (Cagan, 1956: un alza de 50&nbsp;% o más en un mes), el Perú tuvo dos episodios: septiembre de 1988 y julio-agosto de 1990.</p>
+    <p class="cuerpo"><b>De dónde vino.</b> Martinelli y Vega leen las décadas de 1970 y 1980 como un régimen de «dominancia fiscal»: la política monetaria servía para financiar al Tesoro, y la hiperinflación llegó cuando el Estado ya no pudo endeudarse.</p>
+    <p class="cuerpo"><b>Qué enseña.</b> La inflación de esos años fue un impuesto que nadie votó, cobrado a quien tenía intis en el bolsillo. La economía se contrajo cerca de 25&nbsp;% en los tres años previos a la estabilización y la pobreza superó el 60&nbsp;%.</p>
+    <p class="fuente">Martinelli y Vega (2019), pp. 23-24; Cagan (1956), citado en Martinelli y Vega, p. 24; FMI (2015).</p>
+    <figure class="marco">
+      <div class="grafico-campo">
+        <dl class="barras">
+          <dt>1987</dt><dd style="--v: .015"><span class="barra"></span><span class="valor">114&nbsp;%</span></dd>
+          <dt>1988</dt><dd style="--v: .225"><span class="barra"></span><span class="valor">1&nbsp;722&nbsp;%</span></dd>
+          <dt>1989</dt><dd style="--v: .363"><span class="barra"></span><span class="valor">2&nbsp;775&nbsp;%</span></dd>
+          <dt>1990</dt><dd style="--v: 1"><span class="barra destacada"></span><span class="valor">7&nbsp;650&nbsp;%</span></dd>
+          <dt>1991</dt><dd style="--v: .018"><span class="barra"></span><span class="valor">139&nbsp;%</span></dd>
+          <dt>1992</dt><dd style="--v: .007"><span class="barra"></span><span class="valor">57&nbsp;%</span></dd>
+        </dl>
+        <p class="lectura"><b>7&nbsp;650&nbsp;% en 1990.</b> Dos años después, la inflación ya era de dos dígitos.</p>
+      </div>
+      <figcaption class="fuente">Inflación de diciembre a diciembre, IPC de Lima. BCRP, BCRPData, serie PN01273PM (con datos del INEI); BCRP, <i>Memoria 1990</i>.</figcaption>
+    </figure>
+    <div class="pregunta" data-correcta="c">
+      <p class="enunciado">Si los precios suben 7&nbsp;650&nbsp;% en un año, ¿por cuánto se multiplican?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Por 7,65</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Por 76,5</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Por 77,5</span></button>
+      </div>
+      <p class="retro" data-para="c"><b>Correcto:</b> 1 + 76,5. Con S/&nbsp;10 que hoy compran 10&nbsp;kg de arroz, en un año compras unos 130&nbsp;g (10&nbsp;÷&nbsp;77,5). Equivale a 43,7&nbsp;% de inflación cada mes.</p>
+      <p class="retro" data-para="a"><b>Confunde por ciento con veces:</b> 7&nbsp;650&nbsp;% es 76,5 veces el precio inicial, solo de aumento.</p>
+      <p class="retro" data-para="b"><b>Falta el precio de partida:</b> el nuevo precio es el inicial más 76,5 veces el inicial.</p>
+    </div>
+    <p class="fuente">El arroz es una traducción de la tasa anual, no un precio histórico (cálculo propio).</p>
+  </section>
+
+  <!-- Paso 2 -->
+  <section class="seccion" id="mecanismo">
+    <p class="kicker">Paso 2 · El mecanismo</p>
+    <h2 class="titulo">El déficit se pagó con billetes, y eso lo agrandó</h2>
+    <p class="cuerpo">Cuando el Estado gasta más de lo que recauda y el Banco Central no puede negarse a financiarlo, el déficit se cubre con dinero nuevo. Sargent y Wallace (1981) lo llaman la «aritmética monetarista desagradable»: si la política fiscal fija el déficit y la monetaria debe financiarlo, la inflación la decide el Tesoro, no el Banco Central.</p>
+    <p class="cuerpo">En el Perú se sumó un segundo efecto. Con inflación alta, el impuesto se paga meses después de la venta o del ingreso, con intis que ya valen menos (el efecto Olivera-Tanzi). La recaudación tributaria cayó de cerca de 12,2&nbsp;% del PBI en 1986 a 6,5&nbsp;% en 1989. Menos recaudación, más déficit, más emisión.</p>
+    <div class="columnas" style="--n: 2">
+      <div><span class="n">1</span><div><h3>Déficit sin límite</h3><p>El Estado gasta más de lo que recauda.</p></div></div>
+      <div><span class="n">2</span><div><h3>El Banco Central emite</h3><p>Cubre el déficit con dinero nuevo.</p></div></div>
+      <div><span class="n">3</span><div><h3>Los precios suben</h3><p>Hay más dinero para los mismos bienes.</p></div></div>
+      <div><span class="n">4</span><div><h3>La recaudación real cae</h3><p>El déficit crece y el círculo vuelve al paso 1.</p></div></div>
+    </div>
+    <p class="fuente">Sargent y Wallace (1981); Martinelli y Vega (2019), p. 25 (recaudación y nota 24, sobre Olivera-Tanzi).</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">Con inflación alta, ¿por qué cae la recaudación aunque nadie baje los impuestos?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Porque la gente evade más</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Porque se paga después, con dinero que vale menos</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Porque el Estado baja las tasas</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> es el efecto Olivera-Tanzi. Con 40&nbsp;% de inflación mensual, un mes de demora se lleva más de la cuarta parte del valor real del impuesto (1&nbsp;−&nbsp;1/1,40, unos 29&nbsp;%).</p>
+      <p class="retro" data-para="a"><b>Puede pasar:</b> pero la caída ocurre aunque todos paguen a tiempo y completo.</p>
+      <p class="retro" data-para="c"><b>Suena a política de crisis:</b> pero la caída no necesita ningún cambio de tasas; sale solo del tiempo entre el hecho y el pago.</p>
+    </div>
+  </section>
+
+  <!-- Paso 3 -->
   <section class="seccion" id="fujishock">
-    <p class="kicker">Paso 1 · El Fujishock</p>
-    <h2 class="titulo">Un día, un producto, un precio distinto</h2>
-    <p class="cuerpo">En agosto de 1990, al liberar los precios que hasta entonces estaban controlados, el alza no fue gradual — fue de golpe. Esto es lo que subieron algunos precios y el sueldo mínimo ese mes.</p>
+    <p class="kicker">Paso 3 · El ajuste</p>
+    <h2 class="titulo">Agosto de 1990: el Tesoro dejó de pedirle al BCRP</h2>
+    <h3>Evento · Agosto de 1990, el ajuste</h3>
+    <p class="cuerpo"><b>Qué pasó.</b> El nuevo gobierno corrigió de golpe los precios controlados y el tipo de cambio, y se comprometió a no pedir financiamiento al Banco Central, salvo un préstamo de emergencia para el aumento inicial de sueldos, que devolvió en 30 días. La inflación de agosto fue 396,98&nbsp;%; la de septiembre, 13,77&nbsp;%, y hubo varias semanas de deflación.</p>
     <div class="tarjetas cifras-fila en-pares" style="--n: 4; --filas: 3">
       <div class="tarjeta"><p class="kicker">Gasolina</p><p class="valor">+3&nbsp;040&nbsp;%</p><p>Se multiplicó por 31</p></div>
       <div class="tarjeta"><p class="kicker">Electricidad</p><p class="valor">+5&nbsp;270&nbsp;%</p><p>Se multiplicó por más de 50</p></div>
       <div class="tarjeta"><p class="kicker">Agua</p><p class="valor">+1&nbsp;318&nbsp;%</p><p>Se multiplicó por 14</p></div>
-      <div class="tarjeta"><p class="kicker">Sueldo mínimo</p><p class="valor">+400&nbsp;%</p><p>Se multiplicó por 5</p></div>
+      <div class="tarjeta"><p class="kicker">Sueldo mínimo</p><p class="valor">+400&nbsp;%</p><p>Y un bono excepcional de 100&nbsp;%</p></div>
     </div>
-    <p class="cuerpo">Ese mes, los precios al consumidor subieron 396,98&nbsp;%: una hiperinflación según la definición clásica de Cagan (1956), un alza de 50&nbsp;% o más en un solo mes. El sueldo mínimo es el dato más útil para dimensionarlo: subió cinco veces, mientras la gasolina se multiplicó por 31 y la electricidad por más de 50.</p>
-    <div class="tarjeta">
-      <p class="kicker">Nota sobre la fuente</p>
-      <p class="cuerpo">Las alzas por producto y el sueldo mínimo vienen del cuadro 2 de Martinelli y Vega (2019, p. 26), que lo toman de Velarde y Rodríguez (1992). La inflación del mes es la serie oficial del BCRP (IPC de Lima, del INEI). La definición de Cagan se cita a través de Martinelli y Vega (p. 24).</p>
+    <p class="fuente">Alzas de agosto de 1990: Martinelli y Vega (2019), cuadro 2, p. 26 (de Velarde y Rodríguez, 1992). Inflación mensual: BCRPData, serie PN01271PM.</p>
+    <p class="cuerpo"><b>Qué enseña.</b> La inflación no cayó por subir los precios, sino porque se cortó la fuente: el financiamiento monetario del déficit. La confianza tardó más: volver a una inflación anual cercana a 10&nbsp;% tomó cinco años (10,2&nbsp;% de diciembre a diciembre en 1995). La Constitución de 1993 lo dejó por escrito.</p>
+    <figure class="cita-sola">
+      <figcaption class="kicker">Constitución Política del Perú (1993), Art. 84</figcaption>
+      <blockquote>«El Banco está prohibido de conceder financiamiento al erario, salvo la compra, en el mercado secundario, de valores emitidos por el Tesoro Público, dentro del límite que señala su Ley Orgánica.»</blockquote>
+    </figure>
+    <p class="fuente">Inflación de 1995: BCRPData, serie PN01273PM.</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">En agosto de 1990 la inflación fue casi 400&nbsp;%. ¿Por qué en septiembre bajó a 14&nbsp;%?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Porque se congelaron los precios</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Porque el Tesoro dejó de financiarse con emisión</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Porque subió el sueldo mínimo</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> sin dinero nuevo para el déficit, el alza de precios fue de una vez y no una espiral.</p>
+      <p class="retro" data-para="a"><b>Era la receta anterior:</b> el gobierno de 1985-1990 controló precios y la inflación siguió subiendo; en 1990 se liberaron.</p>
+      <p class="retro" data-para="c"><b>Subió, y 400&nbsp;%:</b> pero más sueldo empuja los precios hacia arriba, no hacia abajo.</p>
     </div>
-    <div class="fuentes">
-      <h3>Fuentes</h3>
-      <p class="fuente"><b>Martinelli, C. y Vega, M. (2019).</b> <i lang="en">The monetary and fiscal history of Peru, 1960-2017</i> (Discussion Paper 1068), George Mason University, pp. 24-26 y cuadro 2. <a href="https://www3.gmu.edu/schools/chss/economics/icesworkingpapers.gmu.edu/pdf/1068.pdf">PDF</a>. En español: BCRP, Documento de Trabajo 2018-007, <a href="https://www.bcrp.gob.pe/docs/Publicaciones/Documentos-de-Trabajo/2018/documento-de-trabajo-007-2018-esp.pdf">PDF</a>.</p>
-      <p class="fuente"><b>BCRP, BCRPData.</b> Series PN01271PM (inflación mensual: 396,98&nbsp;% en agosto de 1990) y PN01273PM (de diciembre a diciembre: 7&nbsp;649,6&nbsp;% en 1990), IPC de Lima del INEI. <a href="https://estadisticas.bcrp.gob.pe/estadisticas/series/">estadisticas.bcrp.gob.pe</a>. La cifra anual también está en la <i>Memoria 1990</i> del BCRP.</p>
-    </div>
+    <details class="desplegable">
+      <summary>«Que Dios nos ayude»</summary>
+      <p>El programa se anunció por televisión y el mensaje cerró con esa frase, que retrata la incertidumbre de ese momento. El presidente del Consejo de Ministros y ministro de Economía y Finanzas era Juan Carlos Hurtado Miller: con ese doble cargo firma la Ley 25295, en diciembre de 1990.</p>
+      <p class="fuente">Martinelli y Vega (2019), pp. 26-27; Ley 25295.</p>
+    </details>
+    <details class="desplegable">
+      <summary>Un sol, un millón de intis</summary>
+      <p>La Ley 25295 (promulgada el 31 de diciembre de 1990) creó el nuevo sol y fijó su valor en un millón de intis (Art. 3); el BCRP lo puso en vigencia el 1 de julio de 1991. El inti era la unidad monetaria desde el 1 de febrero de 1985: duró menos de seis años y medio.</p>
+      <p class="fuente">Ley 25295, Art. 3; BCRP, Regulación Nuevo Sol N.º 001-91-EF/90, Art. 1; BCRP, Regulación Inti N.º 001-85-EF/90 (Ley 24064).</p>
+    </details>
   </section>
 
+  <!-- Paso 4 -->
+  <section class="seccion" id="regla">
+    <p class="kicker">Paso 4 · Qué es una regla fiscal</p>
+    <h2 class="titulo">Una regla ata las manos antes de la tentación</h2>
+    <p class="cuerpo">Una regla fiscal es un límite numérico y duradero sobre un agregado del presupuesto: el déficit, la deuda, el gasto o el ingreso. El FMI la define como «<span lang="en">a long-lasting constraint on fiscal policy through numerical limits on budgetary aggregates</span>». En el Perú se fija por ley.</p>
+    <p class="cuerpo">Por qué atarse las manos: Kydland y Prescott (1977) muestran que un gobierno que decide cada año lo que conviene ese año termina peor que uno que se compromete con una regla, porque todos anticipan que cederá. La regla vale porque saca la decisión del momento de la tentación, como el año electoral o la presión de un gremio.</p>
+    <p class="fuente">FMI, <i lang="en">Fiscal Rules Dataset</i> (definición); Kydland y Prescott (1977). Los ejemplos de tentación son basados en razonamiento.</p>
+    <figure class="cita-sola">
+      <figcaption class="kicker">Ley 27245 (1999), Art. 2</figcaption>
+      <blockquote>«[…] acumulando superávit fiscales en los períodos favorables y permitiendo únicamente déficit fiscales moderados y no recurrentes en períodos de menor crecimiento.»</blockquote>
+    </figure>
+    <h3>El camino peruano</h3>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead><tr><th scope="col">Año y norma</th><th scope="col">Qué hizo</th></tr></thead>
+        <tbody>
+          <tr><td><b>1993 · Constitución</b></td><td>El BCRP no financia al Tesoro, salvo comprando sus valores en el mercado secundario (Art. 84).</td></tr>
+          <tr><td><b>1999 · Ley 27245</b></td><td>Déficit de hasta 1&nbsp;% del PBI; tope al crecimiento del gasto; reglas para años electorales; Fondo de Estabilización Fiscal; nace el Marco Macroeconómico Multianual (MMM).</td></tr>
+          <tr><td><b>2003 · Ley 27958</b></td><td>Pasa a ser de Responsabilidad y Transparencia Fiscal; el gasto no financiero no crece más de 3&nbsp;% real al año.</td></tr>
+          <tr><td><b>2013 · Ley 30099</b></td><td>Crea el Consejo Fiscal (Art. 23).</td></tr>
+          <tr><td><b>2016 · DL 1276</b></td><td>Cuatro reglas que se cumplen juntas (paso 5).</td></tr>
+          <tr><td><b>2020 · DL 1457</b></td><td>Suspende las reglas en 2020 y 2021 (paso 6).</td></tr>
+          <tr><td><b>2024 · DL 1621</b></td><td>Senda de retorno gradual a las reglas (reemplaza la de la Ley 31541, de 2022).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fuente">Ley 27245, Arts. 2, 4, 6 y 9; Ley 27958, Art. 1 y Primera Disposición Transitoria; Ley 30099, Art. 23; DL 1276; DL 1457; DL 1621.</p>
+    <h3>¿Qué hace cada norma?</h3>
+    <div class="pregunta clasificar" data-correcta="bcr">
+      <p class="enunciado">«El BCRP no puede financiar al Tesoro, salvo en el mercado secundario.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="bcr">Ata al Banco Central</button>
+        <button class="alternativa" type="button" data-valor="limita">Limita el agregado</button>
+        <button class="alternativa" type="button" data-valor="vigila">Transparencia y vigilancia</button>
+      </div>
+      <p class="retro" data-para="bcr"><b>Correcto:</b> cierra una forma de financiar el déficit, la que llevó a 1990.</p>
+      <p class="retro" data-para="limita"><b>Ata al Banco Central:</b> parece un límite al déficit, pero no fija cuánto: cierra una forma de financiarlo.</p>
+      <p class="retro" data-para="vigila"><b>Ata al Banco Central:</b> no informa ni vigila nada; prohíbe.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="limita">
+      <p class="enunciado">«El déficit anual no puede pasar de 1&nbsp;% del PBI.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="bcr">Ata al Banco Central</button>
+        <button class="alternativa" type="button" data-valor="limita">Limita el agregado</button>
+        <button class="alternativa" type="button" data-valor="vigila">Transparencia y vigilancia</button>
+      </div>
+      <p class="retro" data-para="limita"><b>Correcto:</b> pone un techo numérico a un agregado del presupuesto.</p>
+      <p class="retro" data-para="bcr"><b>Limita el agregado:</b> no dice cómo se financia el déficit, sino cuánto puede ser.</p>
+      <p class="retro" data-para="vigila"><b>Limita el agregado:</b> se publica, pero lo que hace es poner un techo.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="vigila">
+      <p class="enunciado">«Cada año el MEF publica proyecciones fiscales a cuatro años» (el MMM).</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="bcr">Ata al Banco Central</button>
+        <button class="alternativa" type="button" data-valor="limita">Limita el agregado</button>
+        <button class="alternativa" type="button" data-valor="vigila">Transparencia y vigilancia</button>
+      </div>
+      <p class="retro" data-para="vigila"><b>Correcto:</b> hace visible si las cuentas van a cumplir las reglas.</p>
+      <p class="retro" data-para="bcr"><b>Es transparencia:</b> el MMM lo publica el MEF y no dice nada sobre el Banco Central.</p>
+      <p class="retro" data-para="limita"><b>Es transparencia:</b> el límite lo pone la regla; el MMM lo traduce a soles y lo hace público (paso 9). Publicar las proyecciones no restringe nada por sí solo.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="vigila">
+      <p class="enunciado">«Un consejo independiente opina sobre el cumplimiento de las reglas.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="bcr">Ata al Banco Central</button>
+        <button class="alternativa" type="button" data-valor="limita">Limita el agregado</button>
+        <button class="alternativa" type="button" data-valor="vigila">Transparencia y vigilancia</button>
+      </div>
+      <p class="retro" data-para="vigila"><b>Correcto:</b> es el Consejo Fiscal (paso 7): vigila y publica.</p>
+      <p class="retro" data-para="bcr"><b>Es vigilancia:</b> el Consejo Fiscal no tiene relación con el Banco Central.</p>
+      <p class="retro" data-para="limita"><b>Es vigilancia:</b> su opinión no es vinculante; no pone ningún techo.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="limita">
+      <p class="enunciado">«En año electoral, el gasto de los primeros siete meses no pasa del 60&nbsp;% del anual.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="bcr">Ata al Banco Central</button>
+        <button class="alternativa" type="button" data-valor="limita">Limita el agregado</button>
+        <button class="alternativa" type="button" data-valor="vigila">Transparencia y vigilancia</button>
+      </div>
+      <p class="retro" data-para="limita"><b>Correcto:</b> evita adelantar el gasto antes de las elecciones.</p>
+      <p class="retro" data-para="bcr"><b>Limita el agregado:</b> habla del gasto, no de cómo se financia.</p>
+      <p class="retro" data-para="vigila"><b>Limita el agregado:</b> suena a control, pero es un techo.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="vigila">
+      <p class="enunciado">«El MEF informa cada trimestre cómo va el cumplimiento de las reglas.»</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="bcr">Ata al Banco Central</button>
+        <button class="alternativa" type="button" data-valor="limita">Limita el agregado</button>
+        <button class="alternativa" type="button" data-valor="vigila">Transparencia y vigilancia</button>
+      </div>
+      <p class="retro" data-para="vigila"><b>Correcto:</b> informa; no restringe.</p>
+      <p class="retro" data-para="bcr"><b>Es transparencia:</b> lo hace el MEF, no el Banco Central.</p>
+      <p class="retro" data-para="limita"><b>Es transparencia:</b> mide el avance contra el límite, pero no es el límite.</p>
+    </div>
+    <div class="puntaje"><p data-puntaje></p><button class="boton secundario" type="button" data-reiniciar>Responder de nuevo</button></div>
+    <p class="fuente">Constitución, Art. 84; Ley 27245, Art. 4; DL 1276, Arts. 6.4, 8, 11.1 y 15.</p>
+  </section>
+
+  <!-- Paso 5 -->
   <section class="seccion" id="deuda">
-    <p class="kicker">Paso 2 · Por qué importan el déficit y la deuda</p>
-    <h2 class="titulo">El argumento no es Alan García — es el modelo</h2>
-    <p class="cuerpo">1990 es el canal más extremo de un problema general: cuando el déficit y la deuda pública se salen de control, hay tres mecanismos técnicos por los que eso termina pagándose — más allá de si el resultado es una hiperinflación o algo más silencioso.</p>
-    <div class="columnas" style="--n: 3">
-      <div><span class="n">1</span><div><h3>Dinámica r − g («efecto bola de nieve»)</h3><p>Si la tasa de interés real que paga el Estado por su deuda (r) supera la tasa de crecimiento de la economía (g), la deuda crece sola, sin que el gobierno tenga que gastar de más — el servicio de la deuda se come una porción creciente del presupuesto cada año.</p></div></div>
-      <div><span class="n">2</span><div><h3>Espacio fiscal</h3><p>Más deuda hoy es menos margen para responder a la próxima crisis — una pandemia, un desastre natural, una recesión. Un país con poco espacio fiscal llega a la próxima emergencia sin capacidad de endeudarse más para enfrentarla.</p></div></div>
-      <div><span class="n">3</span><div><h3>Desplazamiento del crédito privado (<i>crowding out</i>)</h3><p>Más deuda pública compite por el mismo crédito disponible en la economía — sube el costo del financiamiento para las empresas privadas, que terminan invirtiendo menos.</p></div></div>
+    <p class="kicker">Paso 5 · Las reglas de hoy</p>
+    <h2 class="titulo">Hoy son cuatro reglas y se cumplen juntas</h2>
+    <p class="cuerpo">El DL 1276 sujeta al sector público no financiero al «cumplimiento conjunto» de cuatro reglas. No basta cumplir una: se cumplen las cuatro o el marco se incumple.</p>
+    <div class="tarjetas" style="--n: 2; --filas: 3">
+      <div class="tarjeta"><p class="kicker">Deuda</p><p class="nombre">Hasta 30&nbsp;% del PBI</p><p>Con un desvío temporal de hasta 4 puntos en volatilidad financiera.</p></div>
+      <div class="tarjeta"><p class="kicker">Déficit</p><p class="nombre">Hasta 1&nbsp;% del PBI</p><p>El resultado económico del sector público no financiero.</p></div>
+      <div class="tarjeta"><p class="kicker">Gasto no financiero</p><p class="nombre">Crece hasta el PBI de largo plazo + 1</p><p>El crecimiento real promedio del PBI de 20 años, más 1 punto.</p></div>
+      <div class="tarjeta"><p class="kicker">Gasto corriente</p><p class="nombre">Crece hasta el PBI de largo plazo − 1</p><p>Sin mantenimiento; y nunca más que el gasto no financiero.</p></div>
     </div>
-    <div class="cifra-dato">
-      <p class="cifra">−0,2&nbsp;<span class="unidad">pp</span></p>
-      <p class="cifra-nota">Un hallazgo de un estudio del FMI: en promedio, 10 puntos más de deuda pública inicial (como % del PBI) se asocian con un crecimiento anual del PBI real per cápita unos 0,2 puntos porcentuales menor — un costo que se repite cada año.</p>
+    <p class="cuerpo">Desde 2024 rige una senda de retorno (DL 1621): déficit de hasta 2,8&nbsp;% del PBI en 2024, 2,2&nbsp;% en 2025, 1,8&nbsp;% en 2026, 1,4&nbsp;% en 2027 y 1,0&nbsp;% en 2028; deuda de hasta 38&nbsp;% desde 2024 y de 30&nbsp;% a más tardar en 2035; y, de 2025 a 2028, el gasto corriente sin mantenimiento no crece más que el promedio de 20 años menos 1,2 puntos.</p>
+    <p class="fuente">DL 1276, Arts. 2 y 6.1 (<i>El Peruano</i>, 23-12-2016); DL 1621, Arts. 2, 3 y 4 (<i>El Peruano</i>, 8-7-2024).</p>
+    <details class="desplegable">
+      <summary>Por qué importa la deuda</summary>
+      <p><b>1. r − g.</b> Si la tasa de interés real de la deuda (r) supera el crecimiento de la economía (g), la deuda como porcentaje del PBI sube sola; si es menor, puede bajar sola, pero eso no está garantizado (Blanchard, 2019).</p>
+      <p><b>2. Espacio fiscal.</b> La deuda de hoy es el margen que falta para la próxima crisis (paso 6).</p>
+      <p><b>3. Crecimiento.</b> 10 puntos más de deuda inicial se asocian, en promedio, con 0,2 puntos menos de crecimiento anual del PBI real per cápita (Kumar y Woo, 2010).</p>
+      <p class="fuente">Blanchard (2019); Kumar y Woo (2010), versión publicada: Woo y Kumar (2015).</p>
+    </details>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">Deuda de 30&nbsp;% del PBI, tasa real de 5&nbsp;%, crecimiento real de 3&nbsp;% y presupuesto primario en equilibrio. ¿Qué pasa con la deuda en un año?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Se queda en 30&nbsp;%: no hay déficit primario</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Sube unos 0,6 puntos del PBI</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Baja, porque la economía crece</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> (r&nbsp;−&nbsp;g)&nbsp;×&nbsp;deuda&nbsp;=&nbsp;0,02&nbsp;×&nbsp;30. Los intereses se pagan con deuda nueva si no hay superávit.</p>
+      <p class="retro" data-para="a"><b>Falta el interés:</b> sin superávit primario, los intereses se pagan con deuda nueva.</p>
+      <p class="retro" data-para="c"><b>Crece 3&nbsp;%:</b> pero la deuda crece 5&nbsp;% por los intereses; el cociente sube.</p>
     </div>
-    <p class="cuerpo">1990 combinó los tres mecanismos a la vez, en su forma más violenta: sin límite institucional al déficit y sin un Banco Central que pudiera decir «no» al financiamiento monetario. Las reglas fiscales de hoy (déficit, deuda, gasto) existen para que ningún gobierno vuelva a poner los tres a la vez.</p>
-    <div class="fuentes">
-      <h3>Fuentes</h3>
-      <p class="fuente"><b>Kumar, M. S. y Woo, J. (2010).</b> <i lang="en">Public debt and growth</i> (IMF Working Paper 10/174), FMI (hallazgo de −0,2 pp por cada 10 puntos de deuda). <a href="https://www.imf.org/en/Publications/WP/Issues/2016/12/31/Public-Debt-and-Growth-24080">imf.org</a>. Versión publicada: Woo y Kumar (2015), <i>Economica</i>, 82(328), 705-739, <a href="https://doi.org/10.1111/ecca.12138">doi:10.1111/ecca.12138</a>.</p>
-      <p class="fuente"><b>Blanchard, O. (2019).</b> Public debt and low interest rates. <i>American Economic Review</i>, 109(4), 1197-1229 (dinámica r − g). <a href="https://doi.org/10.1257/aer.109.4.1197">doi:10.1257/aer.109.4.1197</a>.</p>
-      <p class="fuente"><b>Constitución Política del Perú, 1993, Art. 84</b> — autonomía del BCRP y prohibición de financiar al Tesoro salvo en el mercado secundario.</p>
+    <p class="fuente">Cifras ilustrativas.</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">En 2025 el déficit fue 2,2&nbsp;% del PBI (límite: 2,2&nbsp;%); el gasto no financiero creció 3,5&nbsp;% real (límite: 0,7&nbsp;%) y el corriente, 4,8&nbsp;% (límite: 2,1&nbsp;%). ¿Se cumplió el marco?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Sí: se cumplió el déficit, la regla principal</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">No: se incumplieron dos reglas de gasto</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Sí: la deuda está bajo el límite de 38&nbsp;%</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> y el déficit se cumplió gracias a ingresos extraordinarios (precios récord de las materias primas, venta de activos, pago de deudas tributarias) que, para el Consejo Fiscal, probablemente no se repetirán.</p>
+      <p class="retro" data-para="a"><b>Es la regla más citada:</b> pero el DL 1276 pide cumplirlas juntas.</p>
+      <p class="retro" data-para="c"><b>Es cierto que está bajo el límite</b> (31&nbsp;% al tercer trimestre): pero tampoco basta una regla; el cumplimiento es conjunto.</p>
     </div>
+    <p class="fuente">Consejo Fiscal, Comunicado N.º 01-2026-CF, pp. 1-3 y nota 3.</p>
   </section>
 
-  <section class="seccion" id="ejercicio">
-    <p class="kicker">Paso 3 · Ejercicio</p>
-    <h2 class="titulo">El Consejo Fiscal en acción</h2>
-    <p class="cuerpo">El mismo ejercicio que se hacía en clase, para trabajar por su cuenta o en grupo.</p>
-    <div class="tarjeta">
-      <p class="kicker">A mano · sin laptop</p>
-      <p class="cuerpo">En grupos: redacten, en 3 frases y con la cifra exacta, un comunicado estilo Consejo Fiscal sobre la medida de su tarjeta (una ley o norma con impacto fiscal, real o hipotética).</p>
-      <ul class="cuerpo">
-        <li>¿Qué regla fiscal se pone en riesgo — déficit, deuda o gasto?</li>
-        <li>¿Por qué es distinta de un gasto de un solo año? (piensen en compromisos permanentes vs. transitorios)</li>
-      </ul>
+  <!-- Paso 6 -->
+  <section class="seccion" id="excepcion">
+    <p class="kicker">Paso 6 · La cláusula de excepción</p>
+    <h2 class="titulo">2020: la regla se suspende, no se abandona</h2>
+    <h3>Evento · 12 de abril de 2020, el DL 1457</h3>
+    <p class="cuerpo"><b>Qué pasó.</b> Con la pandemia, el PBI cayó 10,9&nbsp;% en 2020 (en abril, 39,3&nbsp;% frente a abril de 2019). El DL 1457 suspendió las reglas fiscales para 2020 y 2021. El Estado puso en marcha un plan de 20,6&nbsp;% del PBI; el déficit pasó de 1,6&nbsp;% (2019) a 8,9&nbsp;% del PBI (2020) y la deuda pública, de 26,8&nbsp;% a 34,8&nbsp;%.</p>
+    <figure class="marco">
+      <div class="grafico-campo">
+        <dl class="barras">
+          <dt>Perú 2019</dt><dd style="--v: .345"><span class="barra"></span><span class="valor">26,8&nbsp;%</span></dd>
+          <dt>Perú 2020</dt><dd style="--v: .448"><span class="barra destacada"></span><span class="valor">34,8&nbsp;%</span></dd>
+          <dt>Mediana AL</dt><dd style="--v: 1"><span class="barra"></span><span class="valor">77,7&nbsp;%</span></dd>
+        </dl>
+        <p class="lectura"><b>Aun después de la pandemia,</b> la deuda peruana era menos de la mitad de la mediana de América Latina en 2020.</p>
+      </div>
+      <figcaption class="fuente">Deuda pública, % del PBI. MEF (2021), <i>Reporte fiscal trimestral: seguimiento de las reglas macrofiscales, primer trimestre 2021</i>, pp. 3-4 y 12 (cifras de 2020 preliminares; América Latina, con datos del FMI). PBI: BCRPData, series PM04863AA y PN01728AM.</figcaption>
+    </figure>
+    <p class="cuerpo"><b>Qué enseña.</b> El espacio para responder se había ahorrado antes. La suspensión fue por decreto legislativo, con facultades delegadas por el Congreso y con plazo, y el DL 1276 exige que la modificación diga cómo se vuelve a las reglas (Art. 7.2). Esa vuelta la fijó la Ley 31541 (2022) y hoy la rige el DL 1621.</p>
+    <p class="fuente">DL 1457 (<i>El Peruano</i>, 12-4-2020), considerandos y Arts. 1 y 2; DL 1276, Art. 7; DL 1621, considerandos.</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">¿Por qué el Perú pudo gastar en 2020 un plan de 20,6&nbsp;% del PBI?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Porque el BCRP financió al Tesoro</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Porque tenía deuda baja y ahorros previos</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Porque las reglas no rigen en emergencias</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> en sus considerandos, el DL 1457 habla de «las buenas prácticas en el manejo de la política fiscal que llevaron al país a acumular fortalezas macrofiscales».</p>
+      <p class="retro" data-para="a"><b>El BCRP sí actuó en 2020:</b> pero la Constitución le prohíbe financiar al Tesoro (paso 3).</p>
+      <p class="retro" data-para="c"><b>Las reglas se suspendieron:</b> pero suspender un límite no crea el dinero; hace falta poder endeudarse barato.</p>
     </div>
+    <details class="desplegable">
+      <summary>La deuda desde 1990</summary>
+      <p>Deuda del gobierno, % del PBI: 58 (1990), 34 (1995), 34 (2000), 30 (2005), 20 (2010), 23 (2017).</p>
+      <p class="fuente">Martinelli y Vega (2019), cuadro A-1, p. 44. Es otra serie que la deuda bruta del sector público no financiero del MEF: no se mezclan sin decirlo.</p>
+    </details>
+  </section>
+
+  <!-- Paso 7 -->
+  <section class="seccion" id="consejo">
+    <p class="kicker">Paso 7 · Quién vigila</p>
+    <h2 class="titulo">El Consejo Fiscal vigila, pero no decide</h2>
+    <p class="cuerpo">Lo creó la Ley 30099 en 2013 (Art. 23). Si solo evalúa la regla quien gasta, el incumplimiento puede quedar oculto; un evaluador independiente que publica lo hace visible. Es la misma idea de compromiso del paso 4. Su fuerza no es legal sino de reputación: publica, y lo que publica se lee.</p>
+    <figure class="cita-sola">
+      <figcaption class="kicker">DL 1276, Art. 15.1</figcaption>
+      <blockquote>«[…] es una comisión autónoma, dependiente del Ministerio de Economía y Finanzas, cuyo objeto es contribuir con el análisis técnico independiente de la política fiscal, mediante la emisión de opinión no vinculante a través de informes […].»</blockquote>
+    </figure>
+    <div class="tarjetas" style="--n: 2; --filas: 3">
+      <div class="tarjeta"><p class="kicker">Qué es</p><p class="nombre">Una comisión autónoma</p><p>Depende del MEF. Su Secretaría Técnica opera como unidad ejecutora, con presupuesto del MEF.</p></div>
+      <div class="tarjeta"><p class="kicker">Quién lo integra</p><p class="nombre">Al menos tres expertos</p><p>Designados por resolución suprema, por cuatro años prorrogables una vez. Solo cesan por renuncia o falta grave.</p></div>
+      <div class="tarjeta"><p class="kicker">Sobre qué opina</p><p class="nombre">Cuatro materias</p><p>Las reglas (nacionales, regionales y locales); las proyecciones del MMM; las finanzas públicas; el resultado estructural.</p></div>
+      <div class="tarjeta"><p class="kicker">Qué no puede</p><p class="nombre">Vetar ni obligar</p><p>Su opinión no es vinculante. Sí puede pedir información a las entidades, y sus informes se publican.</p></div>
+    </div>
+    <p class="fuente">Ley 30099, Art. 23; DL 1276, Arts. 15 y 16 (<i>El Peruano</i>, 23-12-2016, pp. 607467-607468).</p>
+    <div class="pregunta" data-correcta="a">
+      <p class="enunciado">¿Por qué importa que los miembros del Consejo Fiscal solo cesen por renuncia o falta grave?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Para que no los saquen por un informe incómodo</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Para darles estabilidad laboral</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Para que puedan sancionar a quien incumple</span></button>
+      </div>
+      <p class="retro" data-para="a"><b>Correcto:</b> los designa el Ejecutivo al que evalúan; si pudiera removerlos por lo que opinan, su independencia no valdría nada.</p>
+      <p class="retro" data-para="b"><b>Suena a un cargo público más:</b> pero reciben dietas y pueden tener otro trabajo, público o privado (Art. 15.3).</p>
+      <p class="retro" data-para="c"><b>No sancionan:</b> opinan. La estabilidad protege la opinión, no un poder de sanción que no tienen.</p>
+    </div>
+    <h3>¿Le toca opinar al Consejo Fiscal?</h3>
+    <div class="pregunta clasificar" data-correcta="si">
+      <p class="enunciado">El proyecto de MMM, antes de que lo apruebe el Consejo de Ministros.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="si">Le toca opinar</button>
+        <button class="alternativa" type="button" data-valor="no">No le toca</button>
+      </div>
+      <p class="retro" data-para="si"><b>Correcto:</b> el MEF se lo envía hasta el 31 de julio y el Consejo opina en 15 días (Arts. 13.1 y 15.1.b).</p>
+      <p class="retro" data-para="no"><b>Le toca:</b> es una de sus cuatro materias, y la ley le fija plazo para hacerlo.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="si">
+      <p class="enunciado">El costo de las leyes que aprueba el Congreso.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="si">Le toca opinar</button>
+        <button class="alternativa" type="button" data-valor="no">No le toca</button>
+      </div>
+      <p class="retro" data-para="si"><b>Correcto:</b> es parte de la evolución de las finanzas públicas (Art. 15.1.c). Es lo que hacen sus comunicados y la Nota de Discusión 01-2025 (paso 8).</p>
+      <p class="retro" data-para="no"><b>Le toca:</b> ninguna línea dice «leyes del Congreso», pero su costo es parte de las finanzas públicas.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="no">
+      <p class="enunciado">Observar una ley para que no entre en vigencia.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="si">Le toca opinar</button>
+        <button class="alternativa" type="button" data-valor="no">No le toca</button>
+      </div>
+      <p class="retro" data-para="no"><b>Correcto:</b> observar una ley es del Presidente de la República (Constitución, Art. 108).</p>
+      <p class="retro" data-para="si"><b>No le toca:</b> sus comunicados suelen criticar leyes, pero opinar no es observar.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="si">
+      <p class="enunciado">Si un gobierno regional cumple sus reglas fiscales.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="si">Le toca opinar</button>
+        <button class="alternativa" type="button" data-valor="no">No le toca</button>
+      </div>
+      <p class="retro" data-para="si"><b>Correcto:</b> las reglas de los gobiernos regionales y locales están en su primera materia (Art. 15.1.a).</p>
+      <p class="retro" data-para="no"><b>Le toca:</b> no solo vigila al gobierno nacional; también las reglas subnacionales.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="no">
+      <p class="enunciado">Cuánto presupuesto recibe un ministerio.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="si">Le toca opinar</button>
+        <button class="alternativa" type="button" data-valor="no">No le toca</button>
+      </div>
+      <p class="retro" data-para="no"><b>Correcto:</b> el presupuesto lo propone el MEF y lo aprueba el Congreso. El Consejo mira el total, no el reparto.</p>
+      <p class="retro" data-para="si"><b>No le toca:</b> opina sobre el total del gasto y las reglas, no sobre cuánto recibe cada ministerio.</p>
+    </div>
+    <div class="puntaje"><p data-puntaje></p><button class="boton secundario" type="button" data-reiniciar>Responder de nuevo</button></div>
+    <details class="desplegable">
+      <summary>Qué publica</summary>
+      <p><b>Informes:</b> su opinión sobre el MMM se publica junto con él (DL 1276, Art. 13.2). <b>Comunicados:</b> el 01-2026, sobre el cumplimiento de las reglas en 2025; el 02-2026, sobre leyes con costo fiscal. <b>Notas de discusión:</b> la 01-2025, sobre 229 leyes con impacto fiscal adverso. Todo está en <a href="https://cf.gob.pe/">cf.gob.pe</a>.</p>
+      <p class="fuente">DL 1276, Arts. 13.2 y 15.4; Consejo Fiscal, Comunicados 01-2026-CF y 02-2026-CF; Nota de Discusión N.º 01-2025.</p>
+    </details>
+  </section>
+
+  <!-- Paso 8 -->
+  <section class="seccion" id="ejercicio">
+    <p class="kicker">Paso 8 · ¿Se cumplen?</p>
+    <h2 class="titulo">Una regla vale lo que vale su cumplimiento</h2>
+    <p class="cuerpo">El Consejo Fiscal informa que 2023, 2024 y 2025 son tres años seguidos de incumplimiento de las reglas fiscales, «un hecho sin precedentes» desde que existen, a inicios de los 2000.</p>
+    <p class="cuerpo">Una de las presiones: entre agosto de 2021 y el 18 de octubre de 2025 se promulgaron 229 leyes con impacto fiscal adverso. De ellas, 101 se promulgaron por insistencia, con un costo conjunto de S/&nbsp;35&nbsp;795 millones al año. Lo que más presiona las reglas no es el gasto de un año, sino el que se repite cada año.</p>
+    <div class="cifra-dato">
+      <p class="cifra">229&nbsp;<span class="unidad">leyes</span></p>
+      <p class="cifra-nota"><b>Con impacto fiscal adverso, de agosto de 2021 a octubre de 2025:</b> tres veces las 68 que, en promedio, promulgó cada Congreso de 2006 a 2021 en sus primeros cuatro años.</p>
+    </div>
+    <p class="fuente">Consejo Fiscal, Comunicado N.º 01-2026-CF (29-1-2026), p. 1; Nota de Discusión N.º 01-2025 (Merino y Murga, datos al 18-10-2025), pp. 5-6 y 9.</p>
+    <h3>¿Este costo se repite cada año?</h3>
+    <div class="pregunta clasificar" data-correcta="transitorio">
+      <p class="enunciado">Ley 31495, bonificación docente (2022): S/&nbsp;40&nbsp;561 millones.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="permanente">Permanente</button>
+        <button class="alternativa" type="button" data-valor="transitorio">Transitorio</button>
+      </div>
+      <p class="retro" data-para="transitorio"><b>Correcto:</b> el Consejo Fiscal lo registra como transitorio.</p>
+      <p class="retro" data-para="permanente"><b>Es el monto más grande:</b> pero el Consejo Fiscal lo registra como transitorio; el tamaño no dice si se repite.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="permanente">
+      <p class="enunciado">Ley 32448, gestión fiscal de recursos humanos (2025): S/&nbsp;12&nbsp;110 millones.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="permanente">Permanente</button>
+        <button class="alternativa" type="button" data-valor="transitorio">Transitorio</button>
+      </div>
+      <p class="retro" data-para="permanente"><b>Correcto:</b> es planilla: se paga todos los años y presiona la regla de gasto corriente.</p>
+      <p class="retro" data-para="transitorio"><b>Es planilla:</b> se paga todos los años, no una vez.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="transitorio">
+      <p class="enunciado">Ley 31729, actualiza el bono de reconocimiento de la ONP (2023): S/&nbsp;6&nbsp;380 millones.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="permanente">Permanente</button>
+        <button class="alternativa" type="button" data-valor="transitorio">Transitorio</button>
+      </div>
+      <p class="retro" data-para="transitorio"><b>Correcto:</b> el Consejo Fiscal lo registra como transitorio.</p>
+      <p class="retro" data-para="permanente"><b>Suena a pensión:</b> pero el Consejo Fiscal lo registra como transitorio; el tema no dice si el costo se repite.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="permanente">
+      <p class="enunciado">Nivelación de pensiones docentes (2026, por insistencia): al menos S/&nbsp;8&nbsp;000 millones al año.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="permanente">Permanente</button>
+        <button class="alternativa" type="button" data-valor="transitorio">Transitorio</button>
+      </div>
+      <p class="retro" data-para="permanente"><b>Correcto:</b> dice «al año»: es un compromiso que se repite.</p>
+      <p class="retro" data-para="transitorio"><b>Dice «al año»:</b> es un compromiso que se repite.</p>
+    </div>
+    <div class="pregunta clasificar" data-correcta="permanente">
+      <p class="enunciado">Ley 32563, beneficios para trabajadores CAS (2026): unos S/&nbsp;3&nbsp;000 millones al año.</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="permanente">Permanente</button>
+        <button class="alternativa" type="button" data-valor="transitorio">Transitorio</button>
+      </div>
+      <p class="retro" data-para="permanente"><b>Correcto:</b> es un costo anual que se repite.</p>
+      <p class="retro" data-para="transitorio"><b>Dice «al año»:</b> igual que la anterior, se repite.</p>
+    </div>
+    <div class="puntaje"><p data-puntaje></p><button class="boton secundario" type="button" data-reiniciar>Responder de nuevo</button></div>
+    <p class="fuente">Consejo Fiscal, Nota de Discusión N.º 01-2025, p. 9 (leyes, monto y tipo); Comunicado N.º 02-2026-CF (26-3-2026), pp. 1-3.</p>
+    <details class="desplegable">
+      <summary>Para discutir</summary>
+      <p><b>¿Debería el Consejo Fiscal poder frenar una ley con costo fiscal?</b></p>
+      <p><b>Sí:</b> la regla sin quien la haga cumplir no sirve; 101 leyes por insistencia muestran que la observación del Ejecutivo no alcanza.</p>
+      <p><b>No:</b> el Consejo no es elegido; darle veto le quita poder a quien sí lo es, y la Constitución ya tiene sus frenos (la observación del Ejecutivo, el Tribunal Constitucional).</p>
+      <p><b>En medio:</b> que su informe sea obligatorio antes de votar, sin veto.</p>
+      <p>No hay una respuesta correcta: las posiciones se pueden defender.</p>
+    </details>
+  </section>
+
+  <!-- Paso 9 -->
+  <section class="seccion" id="limite">
+    <p class="kicker">Paso 9 · Del ingreso al límite</p>
+    <h2 class="titulo">El MMM convierte las reglas en un límite en soles</h2>
+    <p class="cuerpo">El instrumento no es nuevo: el Marco Macroeconómico Multianual existe desde la Ley 27245 (1999). Proyecta a cuatro años (el del presupuesto y al menos los tres siguientes) el PBI, la inflación, el tipo de cambio y las exportaciones y, con ellos, los ingresos fiscales, el resultado fiscal y los gastos, «consistentes con las reglas macrofiscales».</p>
+    <p class="cuerpo">La lógica, simplificada: se proyectan los ingresos; la regla de déficit dice cuánto se puede gastar por encima de ellos; las reglas de gasto ponen además un tope a cuánto crece. El límite es el más estricto de los dos.</p>
+    <p class="fuente">Ley 27245, Art. 9; DL 1276, Arts. 11.1 y 12.b. La lógica simplificada es basada en razonamiento: el MMM también incluye intereses, empresas públicas y gobiernos subnacionales.</p>
+    <h3>El calendario del límite</h3>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead><tr><th scope="col">Cuándo</th><th scope="col">Qué pasa</th></tr></thead>
+        <tbody>
+          <tr><td><b>Abril</b></td><td>El MEF actualiza las proyecciones del MMM vigente: «sirve de base para la elaboración del presupuesto».</td></tr>
+          <tr><td><b>Hasta el 31 de mayo</b></td><td>Se estima la asignación presupuestaria multianual, dentro de ese marco.</td></tr>
+          <tr><td><b>31 de julio</b></td><td>El MEF envía el proyecto de MMM al Consejo Fiscal, que opina en 15 días.</td></tr>
+          <tr><td><b>Antes del 30 de agosto</b></td><td>El Consejo de Ministros aprueba el MMM; se publica con el informe del Consejo Fiscal.</td></tr>
+          <tr><td><b>Hasta el 30 de agosto</b></td><td>El proyecto de Ley de Presupuesto va al Congreso.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fuente">DL 1276, Arts. 11.2, 13.1 y 13.2 (en año de elecciones generales, el MMM va al Consejo Fiscal hasta el 20 de agosto, que opina en 5 días); DL 1440 (asignación presupuestaria multianual); Constitución, Art. 78.</p>
+    <div class="pregunta" data-correcta="b">
+      <p class="enunciado">Ingresos proyectados: S/&nbsp;200&nbsp;000 millones. PBI: S/&nbsp;1&nbsp;200&nbsp;000 millones. La regla permite un déficit de 1,4&nbsp;% del PBI. Sin contar las reglas de gasto, ¿hasta cuánto puede gastar el Estado?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">S/&nbsp;200&nbsp;000 millones</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">S/&nbsp;216&nbsp;800 millones</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">S/&nbsp;183&nbsp;200 millones</span></button>
+      </div>
+      <p class="retro" data-para="b"><b>Correcto:</b> el déficit permitido es 1,4&nbsp;% × 1&nbsp;200&nbsp;000 = 16&nbsp;800; el gasto es el ingreso más el déficit.</p>
+      <p class="retro" data-para="a"><b>Sería un presupuesto en equilibrio:</b> la regla permite gastar algo más de lo que entra.</p>
+      <p class="retro" data-para="c"><b>Resta el déficit:</b> el déficit es lo que el gasto supera al ingreso, así que se suma.</p>
+    </div>
+    <p class="fuente">Cifras ilustrativas.</p>
+    <div class="pregunta" data-correcta="a">
+      <p class="enunciado">En marzo cae el precio del cobre y el MEF proyecta menos ingresos para el próximo año. ¿Qué pasa con el límite de gasto?</p>
+      <div class="alternativas">
+        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Baja: hay menos ingreso que gastar</span></button>
+        <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">No cambia: el presupuesto ya se aprobó</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Sube: el Estado puede endeudarse más</span></button>
+      </div>
+      <p class="retro" data-para="a"><b>Correcto:</b> con la misma regla de déficit, menos ingreso es menos gasto posible. Por eso el punto de partida son las proyecciones de abril, no el pedido de los ministerios.</p>
+      <p class="retro" data-para="b"><b>El de este año, sí:</b> pero el límite del próximo año se fija con las proyecciones de abril.</p>
+      <p class="retro" data-para="c"><b>Solo hasta el déficit que permite la regla:</b> ir más allá exige modificarla (paso 6).</p>
+    </div>
+    <h3>Del límite del MMM al LGAM</h3>
+    <p class="cuerpo">La Ley de Presupuesto 2027 dispone que la Dirección General de Política Macroeconómica y Descentralización Fiscal del MEF establezca un «Límite de Gasto Agregado Multianual, consistente con las reglas fiscales», para la programación y la formulación del presupuesto. El límite ya estaba en el MMM; lo que se busca es que sea el punto de partida explícito, a tres años, de toda la asignación, y que no se rebase después.</p>
+    <p class="fuente">Ley 32750, Ley de Presupuesto del Sector Público para el Año Fiscal 2027, Art. 48.1 (<i>El Peruano</i>, 2-12-2026).</p>
+  </section>
+
+  <!-- Paso 10 -->
+  <section class="seccion" id="tu-trabajo">
+    <p class="kicker">Paso 10 · Para tu trabajo</p>
+    <h2 class="titulo">Antes de entregar, revisa el costo de tu propuesta</h2>
+    <p class="cuerpo">Marca lo que tu propuesta ya cumple. Lo que quede sin marcar es tu lista de pendientes.</p>
+    <div class="lista-control" data-lista="reglas-fiscales-2027-1">
+      <p class="avance"><span data-avance>0 de 12</span> <span class="pista" aria-hidden="true"><span class="barra"></span></span>
+        <button class="boton secundario" type="button" data-desmarcar>Empezar de nuevo</button></p>
+      <fieldset><legend class="kicker">Costo</legend>
+        <label class="criterio"><input type="checkbox"> <span>Dice cuánto cuesta al año, con su fuente</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Separa el costo permanente del que se paga una vez</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Dice cuántos años dura el gasto</span></label>
+      </fieldset>
+      <fieldset><legend class="kicker">Financiamiento</legend>
+        <label class="criterio"><input type="checkbox"> <span>Dice de dónde sale: reasignación, ingreso o deuda</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Si reasigna, dice qué deja de financiarse</span></label>
+        <label class="criterio"><input type="checkbox"> <span>No supone más presupuesto sin decirlo</span></label>
+      </fieldset>
+      <fieldset><legend class="kicker">Reglas</legend>
+        <label class="criterio"><input type="checkbox"> <span>Dice qué regla presiona (planilla: gasto corriente)</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Compara el costo con el MMM vigente</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Usa la senda fiscal vigente, no la de otro año</span></label>
+      </fieldset>
+      <fieldset><legend class="kicker">Fuentes</legend>
+        <label class="criterio"><input type="checkbox"> <span>Cifras fiscales del MEF, el BCRP o el Consejo Fiscal</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Cada cifra fiscal con su fecha: preliminar o final</span></label>
+        <label class="criterio"><input type="checkbox"> <span>Lo que no tiene fuente dice «basado en razonamiento»</span></label>
+      </fieldset>
+      <p class="nota">Tu avance se guarda en este navegador. Es una ayuda para revisar tu trabajo, no la rúbrica.</p>
+    </div>
+    <h3>Qué viene</h3>
+    <p class="cuerpo">El límite del paso 9 es el dato con que empieza la próxima guía, «El ciclo presupuestal»: qué parte de ese límite ya está comprometida en lo que el Estado hace hoy, qué queda para lo nuevo y cómo se decide. Y queda abierta la pregunta de fondo: gastar dentro del límite no asegura resultados. Esa es la pregunta del presupuesto por resultados (sesión 4).</p>
+    <p class="cuerpo"><a class="boton secundario" href="../presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html">Qué es y de dónde viene el PpR</a></p>
+  </section>
+
+  <section class="seccion referencias" id="referencias">
+    <h2 class="titulo">Referencias</h2>
+    <ol>
+      <li>Banco Central de Reserva del Perú. BCRPData, series PN01271PM, PN01273PM (IPC de Lima, INEI), PM04863AA y PN01728AM (PBI). <a href="https://estadisticas.bcrp.gob.pe/estadisticas/series/">estadisticas.bcrp.gob.pe</a>.</li>
+      <li>Banco Central de Reserva del Perú (1991). <i>Memoria 1990</i>. <a href="https://www.bcrp.gob.pe/publicaciones/memoria-anual/memoria-1990.html">bcrp.gob.pe</a>.</li>
+      <li>Banco Central de Reserva del Perú (1985). Regulación Inti N.º 001-85-EF/90 (Ley 24064). <a href="https://leyes.congreso.gob.pe/Documentos/Leyes/24064.pdf">leyes.congreso.gob.pe</a>.</li>
+      <li>Banco Central de Reserva del Perú (1991). Regulación Nuevo Sol N.º 001-91-EF/90. <a href="https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/regulacion-001-91-EF-90.pdf">bcrp.gob.pe</a>.</li>
+      <li>Blanchard, O. (2019). Public debt and low interest rates. <i>American Economic Review, 109</i>(4), 1197–1229. <a href="https://doi.org/10.1257/aer.109.4.1197">doi.org/10.1257/aer.109.4.1197</a>.</li>
+      <li>Cagan, P. (1956). The monetary dynamics of hyperinflation. En M. Friedman (ed.), <i>Studies in the quantity theory of money</i> (pp. 25–117). University of Chicago Press. Citado a través de Martinelli y Vega (sin versión abierta).</li>
+      <li>Congreso de la República (1990). Ley N.º 25295, establece como unidad monetaria del Perú el «Nuevo Sol». <a href="https://leyes.congreso.gob.pe/Documentos/Leyes/25295.pdf">leyes.congreso.gob.pe</a>.</li>
+      <li>Congreso de la República (1999). Ley N.º 27245, Ley de Prudencia y Transparencia Fiscal. <a href="https://leyes.congreso.gob.pe/Documentos/Leyes/27245.pdf">leyes.congreso.gob.pe</a>.</li>
+      <li>Congreso de la República (2003). Ley N.º 27958, modifica la Ley N.º 27245. <a href="https://leyes.congreso.gob.pe/Documentos/Leyes/27958.pdf">leyes.congreso.gob.pe</a>.</li>
+      <li>Congreso de la República (2013). Ley N.º 30099, Ley de Fortalecimiento de la Responsabilidad y Transparencia Fiscal. <a href="https://leyes.congreso.gob.pe/Documentos/Leyes/30099.pdf">leyes.congreso.gob.pe</a>.</li>
+      <li>Congreso de la República (2026). Ley N.º 32750, Ley de Presupuesto del Sector Público para el Año Fiscal 2027. <i>El Peruano</i>, 2 de diciembre de 2026.</li>
+      <li>Consejo Fiscal del Perú (2025). Nota de Discusión N.º 01-2025 (Merino, C. y Murga, A.). <a href="https://cf.gob.pe/wp-content/uploads/2025/10/ND-Iniciativas-legislativas-vfinal-1.pdf">cf.gob.pe</a>.</li>
+      <li>Consejo Fiscal del Perú (2026). Comunicado N.º 01-2026-CF. <a href="https://cf.gob.pe/wp-content/uploads/2026/01/Comunicado-01-2026-vf-Reglas.pdf">cf.gob.pe</a>.</li>
+      <li>Consejo Fiscal del Perú (2026). Comunicado N.º 02-2026-CF. <a href="https://cf.gob.pe/wp-content/uploads/2026/03/Comunicado2-2026-Congreso-vf.pdf">cf.gob.pe</a>.</li>
+      <li>Constitución Política del Perú (1993), Arts. 78, 84 y 108.</li>
+      <li>Decreto Legislativo N.º 1276 (2016). Marco de la Responsabilidad y Transparencia Fiscal del Sector Público No Financiero. <i>El Peruano</i>, 23 de diciembre de 2016. <a href="https://www.leyes.congreso.gob.pe/Documentos/DecretosLegislativos/01276.pdf">leyes.congreso.gob.pe</a>.</li>
+      <li>Decreto Legislativo N.º 1440 (2018). Decreto Legislativo del Sistema Nacional de Presupuesto Público.</li>
+      <li>Decreto Legislativo N.º 1457 (2020). Suspensión temporal y excepcional de las reglas fiscales para 2020 y 2021. <i>El Peruano</i>, 12 de abril de 2020.</li>
+      <li>Decreto Legislativo N.º 1621 (2024). Regula un retorno gradual a las reglas macrofiscales para el Sector Público No Financiero. <i>El Peruano</i>, 8 de julio de 2024.</li>
+      <li>Fondo Monetario Internacional (2015). El camino de Perú hacia el éxito económico (blog, A. Santos). <a href="https://www.imf.org/es/Blogs/Articles/2015/10/01/5958">imf.org</a>.</li>
+      <li>Fondo Monetario Internacional. <i lang="en">Fiscal Rules Dataset</i>. <a href="https://www.imf.org/en/Topics/fiscal-policies/Fiscal-Rules-Dataset">imf.org</a>.</li>
+      <li>Kumar, M. S. y Woo, J. (2010). <i lang="en">Public debt and growth</i> (WP/10/174). FMI. <a href="https://www.imf.org/en/Publications/WP/Issues/2016/12/31/Public-Debt-and-Growth-24080">imf.org</a>. Versión publicada: Woo, J. y Kumar, M. S. (2015), <i>Economica, 82</i>(328), 705–739, <a href="https://doi.org/10.1111/ecca.12138">doi.org/10.1111/ecca.12138</a>.</li>
+      <li>Kydland, F. E. y Prescott, E. C. (1977). Rules rather than discretion: The inconsistency of optimal plans. <i>Journal of Political Economy, 85</i>(3), 473–491. <a href="https://doi.org/10.1086/260580">doi.org/10.1086/260580</a>.</li>
+      <li>Martinelli, C. y Vega, M. (2019). <i lang="en">The monetary and fiscal history of Peru, 1960-2017</i> (Discussion Paper 1068). George Mason University. <a href="https://www3.gmu.edu/schools/chss/economics/icesworkingpapers.gmu.edu/pdf/1068.pdf">gmu.edu</a>. En español: BCRP, Documento de Trabajo 2018-007, <a href="https://www.bcrp.gob.pe/docs/Publicaciones/Documentos-de-Trabajo/2018/documento-de-trabajo-007-2018-esp.pdf">bcrp.gob.pe</a>.</li>
+      <li>Ministerio de Economía y Finanzas (2021). <i>Reporte fiscal trimestral: seguimiento de las reglas macrofiscales, primer trimestre 2021</i>. <a href="https://cdn.www.gob.pe/uploads/document/file/2052087/Informe_Trimestral_de_Reglas_Fiscales_I_Trim2021.pdf.pdf">gob.pe</a>.</li>
+      <li>Sargent, T. J. y Wallace, N. (1981). Some unpleasant monetarist arithmetic. <i>Federal Reserve Bank of Minneapolis Quarterly Review, 5</i>(3), 1–17. <a href="https://doi.org/10.21034/qr.531">doi.org/10.21034/qr.531</a>.</li>
+    </ol>
   </section>
 </main>
 <footer class="pagina-pie">GEP201 · Unidad II · Clase 2 · Gestión Financiera del Estado · PUCP · Juan Pablo Silva Macher</footer>
