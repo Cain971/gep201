@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El curso · GEP201</title>
-<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): sesiones, materiales y evaluación del curso.">
+<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): clases, materiales y evaluación del curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style data-bv="nucleo/tokens.css" data-version="1.3.0">
 /* base-visual · núcleo · tokens — v1.3.0 (sin cambio de valores: el ritmo de la escala de sala, en un comentario)
    El contrato: los componentes y el motor SOLO leen estas variables (PLAN §2.3).
@@ -252,7 +252,7 @@ body { font-feature-settings: "tnum" 0; }
 .envoltura { max-width: var(--ancho); margin-inline: auto; padding-inline: var(--canal); }
 
 /* Saltar al contenido: invisible hasta que llega el foco del teclado */
-.saltar { position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
+.saltar { display: inline-flex; align-items: center; min-height: var(--tap); position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
 .saltar:focus { top: var(--space-2); }
 
 /* La cabecera: una sola línea en cualquier ancho (marca a la izquierda, las tres secciones a la derecha). No es
@@ -263,6 +263,12 @@ body { font-feature-settings: "tnum" 0; }
 .barra nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
 .barra nav a:hover { border-bottom-color: var(--mark); }
 .barra nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 500; }
+/* En 320 px (iPhone SE) las tres secciones no caben con la marca grande: se achican la marca y los espacios */
+@media (max-width: 23rem) {
+  .barra { gap: var(--space-2); }
+  .marca { font-size: var(--step-0); }
+  .barra nav { gap: 0 var(--space-2); }
+}
 
 /* El pie: quién, contacto, la regla de fuentes, la fecha y el tema (se elige una vez; por eso vive aquí y no
    en la cabecera) */
@@ -275,9 +281,8 @@ body { font-feature-settings: "tnum" 0; }
 /* Utilidades de texto */
 .mono.mono { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .02em; }
 .suave { color: var(--ink-soft); }
-a.flecha { text-decoration: none; font-weight: 700; }
-a.flecha::after { content: " →"; }
-a.flecha:hover { text-decoration: underline; }
+/* Sin flecha: la navegación se dice con palabras (firma F3; puerta del 2026-12-08) */
+a.flecha { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 
 [hidden] { display: none !important; }
@@ -353,17 +358,16 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .avance { margin: 0 0 var(--space-2); }
 .avance p { margin: 0 0 var(--space-2); font-weight: 700; max-width: none; }
 .tramos { list-style: none; display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 0; padding: 0; max-width: 46rem; }
-.tramos li { margin: 0; }
-.tramos a { display: block; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
-.tramos a[data-estado="dictada"] { background: var(--ink); }
-.tramos a[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
+.tramos li { margin: 0; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.tramos li[data-estado="dictada"] { background: var(--ink); }
+.tramos li[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
 .estado { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .04em; color: var(--ink-soft); }
 [data-estado="proxima"] .estado { color: var(--accent-ink); font-weight: 500; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; max-width: none; }
 .chips li { margin: 0; }
 .chips a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-size: var(--size-meta); }
 .chips a:hover { border-color: var(--ink); }
-.chips small { font-family: var(--font-mono); color: var(--ink-soft); }
+.chips small { font-family: var(--font-mono); font-size: 1em; color: var(--ink-soft); }
 .chips .aviso { font-size: var(--size-meta); color: var(--ink-soft); align-self: center; }
 .sum-unidad { margin-top: var(--space-5); }
 .sum-unidad > h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; margin: 0; padding-bottom: var(--space-1); border-bottom: 2px solid var(--ink); }
@@ -375,7 +379,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .fila .cuerpo b { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
 .fila .cuerpo p { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: 60ch; }
 .fila[data-estado="dictada"] .num, .fila[data-estado="dictada"] .cuerpo b { color: var(--ink-soft); }
-.fila[data-estado="proxima"] { background: var(--surface); box-shadow: inset 4px 0 0 var(--accent); padding-left: var(--space-3); }
+.fila[data-estado="proxima"] { background: var(--surface); outline: 2px solid var(--ink); outline-offset: -2px; padding-inline: var(--space-3); }
 .fila.otra .num { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--accent-ink); padding-top: .2em; }
 .fila.otra .cuerpo b { font-family: inherit; font-size: 1rem; }
 .fila.sin-clase .cuerpo b { font-weight: 400; color: var(--ink-soft); }
@@ -389,10 +393,11 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .escribeme h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
 .escribeme p { margin: 0 0 var(--space-3); max-width: 40ch; }
 .acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.boton { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); text-decoration: none; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 var(--space-5); font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); text-decoration: none; }
 .boton:hover { background: var(--accent); border-color: var(--accent); }
-.boton.secundario { color: var(--ink); background: transparent; }
-.boton.secundario:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.boton.secundario { color: var(--ink); background: transparent; border-color: var(--mark); }
+.boton.secundario:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+.boton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .perfil { display: grid; gap: var(--space-5); align-items: end; }
 .perfil img { display: block; width: 100%; max-width: 20rem; height: auto; border: 2px solid var(--ink); }
 .perfil p { margin: 0 0 var(--space-3); max-width: 56ch; }
@@ -420,8 +425,10 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .cab-pagina .entrada { font-size: var(--step-1); max-width: 52ch; margin: 0; }
 .seccion { padding-top: var(--space-7); }
 .seccion > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.1; margin: var(--space-1) 0 var(--space-4); max-width: 30ch; }
-.resultados { margin: 0; padding-left: 1.4em; max-width: 60ch; }
-.resultados li { margin: 0 0 var(--space-3); }
+.resultados { list-style: none; margin: 0; padding: 0; max-width: none; counter-reset: res; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.resultados li { margin: 0; counter-increment: res; border-top: 2px solid var(--ink); padding-top: var(--space-3); display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 var(--space-3); }
+.resultados li::before { content: counter(res); grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; }
+.resultados li p { margin: 0 0 var(--space-1); }
 .resultados details { font-size: var(--size-meta); color: var(--ink-soft); }
 .resultados summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
 .barras { list-style: none; margin: 0; padding: 0; max-width: 46rem; display: grid; gap: var(--space-3); }
@@ -432,16 +439,25 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .fichas li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-3); }
 .fichas b { display: block; font-family: var(--font-display); font-size: var(--step-1); margin-bottom: var(--space-2); }
 .fichas p { margin: 0; }
-.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); margin-top: var(--space-4); }
+.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); }
 .calc .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
 .calc label { display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--size-meta); }
-.calc input { min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
+.calc input { width: 100%; min-width: 0; box-sizing: border-box; min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
 .calc output { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); }
 .calc p { margin: 0; }
 .refs { list-style: none; margin: 0; padding: 0; max-width: 66ch; }
 .refs li { margin: 0 0 var(--space-3); padding-left: 2em; text-indent: -2em; }
 .refs a, .fuente a { overflow-wrap: anywhere; }
 .lista { max-width: 66ch; }
+.unidades-curso { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.unidades-curso li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.unidades-curso a { display: flex; gap: var(--space-3); align-items: baseline; font-weight: 700; min-height: var(--tap); align-items: center; }
+.unidades-curso .rom { font-family: var(--font-display); font-weight: 800; min-width: 2.6ch; color: var(--ink); }
+.cuadros { display: flex; gap: 3px; }
+.cuadros i { display: block; width: 2.2rem; height: 14px; background: var(--ink); }
+.pasos { list-style: none; margin: 0; padding: 0; max-width: 52rem; display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); counter-reset: paso; }
+.pasos li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-2); counter-increment: paso; }
+.pasos li::before { content: counter(paso, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent-ink); margin-bottom: var(--space-1); }
 @media (min-width: 48rem) {
   .portada { grid-template-columns: 2fr 1fr; align-items: start; }
   .entradas { grid-template-columns: repeat(2, 1fr); }
@@ -449,6 +465,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   .entradas a:first-child { border-left: 0; padding-left: 0; }
   .cifra-banda { grid-template-columns: 1.3fr 1fr; }
   .fichas { grid-template-columns: repeat(2, 1fr); }
+  .unidades-curso li { grid-template-columns: minmax(0, 1fr) 13rem 9rem; align-items: center; gap: var(--space-4); }
   .fila { grid-template-columns: 3.4rem 8.5rem 1fr; grid-template-areas: "num fecha cuerpo"; align-items: baseline; }
   .fila .fecha { flex-direction: column; }
   .perfil { grid-template-columns: minmax(14rem, 20rem) 1fr; }
@@ -456,67 +473,249 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 }
 @media (min-width: 52rem) { .semana { grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-6); } }
 
+
+:root { --ancha: "Archivo", var(--font-display); }
+.titular { font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+h1.titular { font-size: clamp(1.9rem, 4.6vw, 3.4rem); max-width: 22ch; margin: 0 0 var(--space-3); }
+.titular.h2 { font-size: var(--step-3); max-width: 26ch; margin: 0 0 var(--space-4); }
+.angosta { font-family: var(--ancha); font-stretch: 75%; font-weight: 800; letter-spacing: -.01em; }
+.cornisa { max-width: none; font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 var(--space-3); }
+.fuente { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); margin-top: var(--space-4); max-width: 70ch; }
+.ilustrativo { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); border: 1px solid var(--mark); padding: 0 .5em; display: inline-block; }
+.lead { font-size: var(--step-1); max-width: var(--measure); line-height: 1.45; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.boton { cursor: pointer; }
+.boton:disabled { opacity: .4; cursor: default; }
+html.js .revela:not(.visto) { opacity: 0; transform: translateY(18px); }
+.revela { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .revela { transition: none; } html.js .revela:not(.visto) { opacity: 1; transform: none; } }
+
+.apertura { padding-block: var(--space-6) var(--space-7); }
+.atras { list-style: none; padding: 0; margin: var(--space-6) 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+.atras-t { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.atras-t .cornisa { margin-bottom: var(--space-2); }
+.puntos { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 var(--space-3); }
+.puntos i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; display: block; }
+.puntos i.si { background: var(--accent); border-color: var(--accent); transition: transform .4s var(--ease-out), background .4s; transition-delay: calc(var(--t) * 150ms + var(--k) * 70ms); }
+html.js .atras-t:not(.visto) .puntos i.si { background: transparent; border-color: var(--ink); transform: scale(.6); }
+.atras-t .cifra { margin: 0; line-height: 1.4; }
+.atras-t .cifra b { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.1; letter-spacing: -.01em; }
+html.js .atras-t { transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--t) * 150ms); }
+html.js .atras-t:not(.visto) { opacity: 0; transform: translateY(14px); }
+.bloque-leyes, .recorrido, .caso, .prueba, .seccion-final { padding-block: var(--space-7); border-top: 2px solid var(--ink); }
+.leyes-grid { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 60rem) { .leyes-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.cifra-leyes { font-size: var(--step-1); line-height: 1.45; }
+.cifra-leyes .angosta { display: block; font-size: clamp(4rem, 10vw, 6.5rem); line-height: .9; color: var(--accent); }
+.veces { margin: 0; }
+.v-fila { margin-bottom: var(--space-4); }
+.v-rot { font-family: var(--font-mono); font-size: var(--size-meta); margin: 0 0 var(--space-2); }
+.v-rot b { color: var(--accent); }
+.v-cuadros { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; max-width: 26rem; }
+.v-cuadros i { display: block; aspect-ratio: 1; background: var(--ink); }
+.v-cuadros.muchos i { background: var(--accent); transition: transform .35s var(--ease-out), opacity .35s; transition-delay: calc(var(--k) * 22ms + .3s); }
+html.js .veces:not(.visto) .v-cuadros.muchos i { transform: scale(0); opacity: 0; }
+.v-nota { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); max-width: 26rem; }
+.reparto { margin-top: var(--space-7); }
+.titulo-reparto { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.15; letter-spacing: -.01em; max-width: 34ch; margin: 0 0 var(--space-2); }
+.caja-r { border: 2px solid var(--ink); background: var(--surface); padding: var(--space-5); max-width: 48rem; margin-top: var(--space-4); }
+.queda-r { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-2); }
+.queda-r .cornisa { margin: 0; }
+.queda-r b { font-size: 3rem; line-height: 1; }
+.barra-r { height: 12px; border: 1px solid var(--ink); background: var(--paper); }
+.barra-r span { display: block; height: 100%; width: 100%; background: var(--ink); transition: width .5s var(--ease-out); }
+html:not(.js) .mesa-r, html:not(.js) .decide, html:not(.js) .otra-r { display: none; }
+.pedidos-r { list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+.pedido-r { border-top: 1px solid var(--mark); padding: var(--space-3) 0; }
+.pedido-r .cornisa { margin: 0 0 var(--space-1); }
+.pedido-r h4 { font-size: var(--step-1); line-height: 1.2; margin: 0; }
+.pedido-r .razon { margin: var(--space-1) 0 0; color: var(--ink-soft); }
+.pedido-r.ultimo h4 { color: var(--accent); }
+.decide { display: flex; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-3) 0 0; }
+.sello { font-weight: 600; color: var(--ink); }
+html.js .pedido-r { display: none; }
+html.js .pedido-r.actual { display: block; animation: entra .45s var(--ease-out); }
+html.js .pedido-r.hecha { display: block; padding-block: var(--space-2); }
+html.js .pedido-r.hecha h4 { font-size: 1rem; font-weight: 600; } html.js .pedido-r.hecha .razon, html.js .pedido-r.hecha .decide { display: none; }
+@keyframes entra { from { opacity: 0; transform: translateX(24px); } }
+.r-msg { font-weight: 600; min-height: 1.5em; margin: var(--space-4) 0 0; max-width: 60ch; }
+.resultado-r { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-5); }
+html.js .resultado-r:not(.listo) { display: none; }
+.caja-400 { position: relative; flex: 1 1 16rem; min-height: 4rem; border: 2px dashed var(--accent); display: flex; align-items: center; padding: 0 var(--space-3); }
+.caja-400 .lleno { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); opacity: .18; transition: width .9s var(--ease-out); }
+.caja-400 .rot { position: relative; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent); }
+.otra-r { margin: var(--space-4) 0 0; }
+.costo-op { font-size: var(--step-1); line-height: 1.45; max-width: 58ch; margin-top: var(--space-5); }
+.piezas { display: flex; gap: var(--space-2); }
+.piezas span { display: inline-flex; align-items: center; justify-content: center; width: 3.6rem; height: 3.6rem; border: 2px solid var(--ink); background: var(--paper); font-family: var(--font-mono); transition: transform .8s var(--ease-out); }
+.resultado-r.listo .piezas span:nth-child(4n+1), html:not(.js) .piezas span:nth-child(4n+1) { transform: translate(-4px, -10px) rotate(-4deg); }
+.resultado-r.listo .piezas span:nth-child(4n+2), html:not(.js) .piezas span:nth-child(4n+2) { transform: translate(3px, 8px) rotate(3deg); }
+.resultado-r.listo .piezas span:nth-child(4n+3), html:not(.js) .piezas span:nth-child(4n+3) { transform: translate(-2px, -6px) rotate(-2deg); }
+.resultado-r.listo .piezas span:nth-child(4n+4), html:not(.js) .piezas span:nth-child(4n+4) { transform: translate(4px, 10px) rotate(5deg); }
+.neq { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0; }
+.tesis { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.3; max-width: 38ch; margin: var(--space-7) 0 0; }
+.tesis .cornisa { display: block; }
+.partes { list-style: none; margin: 0; padding: 0; position: relative; }
+.partes::before { content: ""; position: absolute; left: .55rem; top: .5rem; bottom: .5rem; width: 2px; background: var(--line); }
+.partes .parte { position: relative; padding: 0 0 var(--space-6) var(--space-7); }
+.partes .parte::before { content: ""; position: absolute; left: 0; top: .3rem; width: 1.1rem; height: 1.1rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 50%; }
+.partes .parte.visto::before { background: var(--ink); transition: background .5s .2s; }
+.partes h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); letter-spacing: -.015em; margin: 0 0 var(--space-2); }
+.partes .resumen { margin: 0 0 var(--space-4); max-width: var(--measure); color: var(--ink-soft); }
+.clases-de-parte { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--mark); max-width: 46rem; }
+.clases-de-parte a { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; min-height: var(--tap); align-items: baseline; }
+.clases-de-parte a:hover .preg { text-decoration: underline; text-decoration-thickness: 2px; }
+.clases-de-parte .num { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.clases-de-parte .preg { font-weight: 600; }
+.grafico-anemia { margin: var(--space-5) 0; max-width: 40rem; }
+.grafico-anemia .lienzo { position: relative; }
+.grafico-anemia svg { width: 100%; height: auto; display: block; overflow: visible; }
+.grafico-anemia .base { stroke: var(--mark); stroke-width: 1; }
+.grafico-anemia .guia { stroke: var(--line); stroke-width: 1; }
+.grafico-anemia .trazo { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+html.js .grafico-anemia:not(.visto) .trazo { stroke-dashoffset: 1; }
+.grafico-anemia.visto .trazo { transition: stroke-dashoffset 1.6s var(--ease-out); }
+.grafico-anemia .puntos-g circle { fill: var(--paper); stroke: var(--accent); stroke-width: 3; }
+.grafico-anemia .valor, .grafico-anemia .anio, .grafico-anemia .eje { position: absolute; transform: translate(-50%, calc(-100% - 10px)); font-family: var(--font-mono); font-size: var(--size-meta); white-space: nowrap; }
+.grafico-anemia .valor { font-weight: 600; color: var(--ink); }
+.grafico-anemia .eje { left: 0; transform: translate(0, -50%); color: var(--ink-soft); }
+.grafico-anemia .anio { top: 90%; transform: translateX(-50%); color: var(--ink-soft); }
+.barras-dci { display: flex; align-items: flex-end; gap: var(--space-6); height: 13rem; margin: var(--space-5) 0 var(--space-7); max-width: 28rem; border-bottom: 1px solid var(--ink); }
+.barras-dci div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
+.barras-dci .b { width: 100%; background: var(--ink); height: calc(var(--v) / 30 * 100%); transform-origin: bottom; transition: transform 1s var(--ease-out); }
+html.js .barras-dci:not(.visto) .b { transform: scaleY(0); }
+.barras-dci .v { order: -1; font-family: var(--font-mono); font-weight: 600; margin-bottom: .3em; }
+.barras-dci .a { position: absolute; bottom: -1.8em; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.condiciones { margin: 0; padding-left: 1.4em; display: grid; gap: var(--space-2); max-width: 46rem; }
+.llevas, .como { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); max-width: 64rem; }
+.llevas li, .como li { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+@media (prefers-reduced-motion: reduce) {
+  .puntos i, .atras-t, .v-cuadros i, .piezas span, .barras-dci .b, .barra-r span, .caja-400 .lleno, .grafico-anemia.visto .trazo { transition: none !important; }
+  html.js .pedido-r.actual { animation: none; }
+}
+
 </style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="envoltura barra">
   <a class="marca" href="../index.html">GEP201</a>
-  <nav aria-label="Secciones"><a href="../sesiones/index.html">Sesiones</a><a href="../curso/index.html" aria-current="page">El curso</a><a href="../profesor/index.html">El profesor</a></nav>
+  <nav aria-label="Secciones"><a href="../curso/index.html" aria-current="page">El curso</a><a href="../clases/index.html">Clases</a><a href="../profesor/index.html">El profesor</a></nav>
 </header>
 <main class="envoltura" id="contenido">
-  <header class="cab-pagina">
-    <p class="mono suave">GEP201 · El curso</p>
-    <h1>Al terminar, podrás defender un programa presupuestal con evidencia, costos e indicadores</h1>
-    <p class="entrada">Curso obligatorio de la mención en Gestión Pública (Facultad de Gestión y Alta Dirección, PUCP): 2 créditos, ciclo IX; requisito: GEP310 Gestión Pública.</p>
-  </header>
 
-  <section class="seccion" aria-labelledby="t-res">
-    <p class="mono suave">Resultados de aprendizaje</p>
-    <h2 id="t-res">Qué podrás hacer al terminar</h2>
-    <ol class="resultados"><li><p>Discutir cómo las decisiones de presupuesto se vinculan con el papel del Estado y los derechos de las personas.</p><details><summary>Texto del sílabo (R1)</summary><p>Discute la aplicación de los principios, lineamientos y valores del SNPP, vinculando las decisiones de asignación presupuestal con los roles del Estado y la responsabilidad de la gestión pública en el acceso y ejercicio de derechos de los ciudadanos para el logro del bien común.</p></details></li><li><p>Sustentar decisiones con evidencia sobre la eficiencia y la efectividad de programas y proyectos.</p><details><summary>Texto del sílabo (R2)</summary><p>Sustenta sus decisiones en base a la evaluación de la eficiencia y efectividad de los programas y proyectos formulados por las entidades públicas, usando modelos y herramientas de evaluación de desempeño, lo que permite una toma de decisiones basadas en evidencia.</p></details></li><li><p>Formular un programa presupuestal a partir del diagnóstico del problema y sus causas.</p><details><summary>Texto del sílabo (R3)</summary><p>Formula un programa presupuestal, a partir del diagnóstico del problema público, el reconocimiento de sus causas directas e indirectas, las líneas de acción, así como las instituciones que tienen la competencia y responsabilidad en el diseño e implementación de las líneas de acción propuestas.</p></details></li><li><p>Costear la intervención elegida para sustentar su pedido de presupuesto.</p><details><summary>Texto del sílabo (R4)</summary><p>Determina los costos de la línea de acción elegida que permite la formulación del requerimiento presupuestal.</p></details></li><li><p>Evaluar programas presupuestales: eficiencia, efectividad y atribución de sus resultados.</p><details><summary>Texto del sílabo (R5)</summary><p>Evalúa programas presupuestales en el contexto de la gestión pública, analizando la eficiencia, efectividad y atribución de las intervenciones, haciendo uso de herramientas apropiadas a las características de la población objetivo.</p></details></li></ol>
-    <p class="fuente">Fuente: sílabo del curso (FGAD).</p>
-  </section>
+<section class="apertura" aria-labelledby="t-fila">
+  <p class="cornisa">GEP201 · Gestión Financiera del Estado</p>
+  <h1 id="t-fila" class="titular">Demasiadas decisiones del presupuesto se toman en fila. A quienes más lo necesitan rara vez les llega el turno.</h1>
+  <p class="lead">En 2027 el Perú reparte S/ 266 506 millones. Una parte se decide mirando el conjunto, y hay espacios donde las
+  prioridades se revisan juntas. Pero muchas decisiones llegan por partes, una a la vez, sin compararse con lo demás.
+  En esa fila suelen quedarse atrás:</p>
+  <ol class="atras"><li class="atras-t" data-al-ver style="--t:0"><p class="cornisa">Primera infancia</p><span class="puntos" aria-hidden="true"><i class="si" style="--k:0"></i><i></i><i></i></span><p class="cifra"><b>1 de cada 3</b> niñas y niños de 6 a 35 meses tiene anemia.</p></li><li class="atras-t" data-al-ver style="--t:1"><p class="cornisa">Escuela</p><span class="puntos" aria-hidden="true"><i class="si" style="--k:0"></i><i class="si" style="--k:1"></i><i></i></span><p class="cifra"><b>2 de cada 3</b> estudiantes de 4.º de primaria no lee al nivel esperado.</p></li><li class="atras-t" data-al-ver style="--t:2"><p class="cornisa">Primer empleo</p><span class="puntos" aria-hidden="true"><i class="si" style="--k:0"></i><i class="si" style="--k:1"></i><i class="si" style="--k:2"></i><i class="si" style="--k:3"></i><i class="si" style="--k:4"></i><i class="si" style="--k:5"></i><i class="si" style="--k:6"></i><i class="si" style="--k:7"></i><i></i><i></i></span><p class="cifra"><b>8 de cada 10</b> jóvenes de 14 a 24 años que trabajan lo hace en la informalidad.</p></li><li class="atras-t" data-al-ver style="--t:3"><p class="cornisa">Ciudades</p><span class="puntos" aria-hidden="true"><i class="si" style="--k:0"></i><i></i><i></i><i></i></span><p class="cifra"><b>Casi 1 de cada 4</b> personas de las ciudades fue víctima de un delito en el último año.</p></li><li class="atras-t" data-al-ver style="--t:4"><p class="cornisa">Costa</p><p class="cifra"><b>Niño costero</b> de magnitud extraordinaria previsto hasta febrero de 2027, y presente hasta julio.</p></li></ol>
+  <p class="lead revela">No es que no tengan voz: su voz llega dispersa a la mesa donde se reparte, y la mesa escucha a quien llega organizado.</p>
+  <p class="fuente">Fuentes: Ley 32750, art. 1; INEI, ENDES 2025 (directriz OMS 2024: 34,9 %); Minedu, ENLA 2025 (32,7 % en el nivel satisfactorio); INEI, empleo nacional, oct-2025 a set-2026 (83,4 %); INEI, seguridad ciudadana, abr-set 2026 (23,0 %); ENFEN, comunicado oficial 21-2026.</p>
+</section>
 
-  <section class="seccion" aria-labelledby="t-org">
-    <p class="mono suave">Organización · edición 2027-1</p>
-    <h2 id="t-org">7 unidades, 14 sesiones y la sustentación del trabajo final</h2>
-    <ul class="barras"><li><a href="../sesiones/index.html#u1">I · Por qué importa el presupuesto</a><span class="barra-dato" style="width: 25%"></span><span class="mono suave">1 sesión</span></li><li><a href="../sesiones/index.html#u2">II · El presupuesto de arriba hacia abajo</a><span class="barra-dato" style="width: 50%"></span><span class="mono suave">2 sesiones</span></li><li><a href="../sesiones/index.html#u3">III · Del gasto al resultado</a><span class="barra-dato" style="width: 25%"></span><span class="mono suave">1 sesión</span></li><li><a href="../sesiones/index.html#u4">IV · Diseño de programas presupuestales</a><span class="barra-dato acento" style="width: 100%"></span><span class="mono suave">4 sesiones</span></li><li><a href="../sesiones/index.html#u5">V · Seguimiento y evaluación</a><span class="barra-dato" style="width: 50%"></span><span class="mono suave">2 sesiones</span></li><li><a href="../sesiones/index.html#u6">VI · Consenso y capacidad</a><span class="barra-dato" style="width: 50%"></span><span class="mono suave">2 sesiones</span></li><li><a href="../sesiones/index.html#u7">VII · Integración</a><span class="barra-dato" style="width: 75%"></span><span class="mono suave">3 sesiones</span></li></ul>
-  </section>
-
-  <section class="seccion" aria-labelledby="t-ev">
-    <p class="mono suave">Evaluación · edición 2027-1</p>
-    <h2 id="t-ev">El trabajo final vale la mitad de la nota</h2>
-    <ul class="barras"><li><span><b>30 %</b> · Reportes parciales</span><span class="barra-dato" style="width: 60%"></span><span class="mono suave">Tres reportes en grupo, 10 % cada uno</span></li><li><span><b>10 %</b> · Participación con lecturas</span><span class="barra-dato" style="width: 20%"></span><span class="mono suave">Ronda de lectura al inicio de cada sesión; cuentan las tres mejores intervenciones</span></li><li><span><b>10 %</b> · Informe de análisis de caso</span><span class="barra-dato" style="width: 20%"></span><span class="mono suave">Individual, sobre el documental «La Señal»</span></li><li><span><b>50 %</b> · Trabajo final</span><span class="barra-dato acento" style="width: 100%"></span><span class="mono suave">Propuesta de un programa presupuestal: escrito y sustentación</span></li></ul>
-    <h3>La ronda de lectura</h3>
-    <ul class="lista"><li>Hasta 10 minutos al inicio de cada sesión.</li><li>Cuatro niveles: Domina, Leyó, En camino, Sin lectura.</li><li>Al menos tres intervenciones por alumno; cuentan las tres mejores.</li><li>Se pueden usar los apuntes a mano.</li><li>La nota se ve en PAIDEIA.</li></ul>
-    <form class="calc" id="calc" aria-labelledby="t-calc" onsubmit="return false">
-      <h3 id="t-calc">Calcula tu nota</h3>
-      <div class="campos">
-        <label>RP1<input type="number" min="0" max="20" step="0.1" name="RP1" inputmode="decimal"></label>
-        <label>RP2<input type="number" min="0" max="20" step="0.1" name="RP2" inputmode="decimal"></label>
-        <label>RP3<input type="number" min="0" max="20" step="0.1" name="RP3" inputmode="decimal"></label>
-        <label>Participación<input type="number" min="0" max="20" step="0.1" name="PL" inputmode="decimal"></label>
-        <label>Informe de caso<input type="number" min="0" max="20" step="0.1" name="IC" inputmode="decimal"></label>
-        <label>Trabajo final<input type="number" min="0" max="20" step="0.1" name="TF" inputmode="decimal"></label>
+<section class="bloque-leyes" aria-labelledby="t-leyes">
+  <p class="cornisa">La pregunta del curso</p>
+  <h2 id="t-leyes" class="titular h2 revela">Cuando se decide por partes, lo que se deja de financiar no se ve.</h2>
+  <div class="leyes-grid">
+    <div class="leyes-texto revela">
+      <p class="cifra-leyes"><span class="angosta">101</span> leyes aprobadas por insistencia desde 2021 cuestan <b>casi S/ 36 000 millones al año</b>:
+      65 veces lo que costaban las aprobadas por esa vía entre 2006 y 2021.</p>
+      <p>Es algo más de la octava parte del presupuesto de 2027. Para el Consejo Fiscal, aplicarlas «comprometería la capacidad del Estado
+      para atender prioridades sociales». De las 229 leyes con costo para el Estado promulgadas desde 2021, el MEF estimó el costo de solo 41.
+      Una ley que crea gasto rara vez dice qué se deja de financiar para pagarlo.</p>
+    </div>
+    <figure class="veces" data-al-ver><figcaption class="cornisa">Costo anual de las leyes aprobadas por insistencia</figcaption><div class="v-fila"><p class="v-rot">2006 a 2021</p><div class="v-cuadros uno"><i></i></div></div><div class="v-fila"><p class="v-rot">Desde 2021 <b>65 veces más</b></p><div class="v-cuadros muchos"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i><i style="--k:30"></i><i style="--k:31"></i><i style="--k:32"></i><i style="--k:33"></i><i style="--k:34"></i><i style="--k:35"></i><i style="--k:36"></i><i style="--k:37"></i><i style="--k:38"></i><i style="--k:39"></i><i style="--k:40"></i><i style="--k:41"></i><i style="--k:42"></i><i style="--k:43"></i><i style="--k:44"></i><i style="--k:45"></i><i style="--k:46"></i><i style="--k:47"></i><i style="--k:48"></i><i style="--k:49"></i><i style="--k:50"></i><i style="--k:51"></i><i style="--k:52"></i><i style="--k:53"></i><i style="--k:54"></i><i style="--k:55"></i><i style="--k:56"></i><i style="--k:57"></i><i style="--k:58"></i><i style="--k:59"></i><i style="--k:60"></i><i style="--k:61"></i><i style="--k:62"></i><i style="--k:63"></i><i style="--k:64"></i></div></div><p class="v-nota">Cada cuadro: lo que costaban al año las leyes aprobadas por insistencia entre 2006 y 2021.</p></figure>
+  </div>
+  
+  <div class="reparto" id="reparto" aria-labelledby="t-reparto">
+    <p class="cornisa">Pruébalo</p>
+    <h3 id="t-reparto" class="titulo-reparto">¿Cómo crees que se reparte? Hay 400 para lo nuevo, y los pedidos llegan de uno en uno.</h3>
+    <p><span class="ilustrativo">Cifras ilustrativas</span></p>
+    <div class="caja-r">
+      <div class="mesa-r"><p class="queda-r"><span class="cornisa">Queda</span> <b id="r-queda" class="angosta">400</b></p>
+        <div class="barra-r" aria-hidden="true"><span id="r-barra"></span></div></div>
+      <ol class="pedidos-r"><li class="pedido-r"><p class="cornisa">Pedido 1 · 100 · <span class="sello"></span></p><h4>Mejorar la remuneración de un grupo de servidores públicos</h4><p class="razon">Sus ingresos llevan años sin ajustarse. Llega con su gremio.</p><p class="decide"><button class="boton" type="button" data-r="si">Se aprueba</button><button class="boton secundario" type="button" data-r="no">No se aprueba</button></p></li><li class="pedido-r"><p class="cornisa">Pedido 2 · 100 · <span class="sello"></span></p><h4>Una obra nueva en una capital de región</h4><p class="razon">La ciudad la necesita. Llega con sus autoridades.</p><p class="decide"><button class="boton" type="button" data-r="si">Se aprueba</button><button class="boton secundario" type="button" data-r="no">No se aprueba</button></p></li><li class="pedido-r"><p class="cornisa">Pedido 3 · 100 · <span class="sello"></span></p><h4>Un beneficio creado por ley para un sector</h4><p class="razon">Responde a un reclamo real. Llega aprobado por el Congreso.</p><p class="decide"><button class="boton" type="button" data-r="si">Se aprueba</button><button class="boton secundario" type="button" data-r="no">No se aprueba</button></p></li><li class="pedido-r"><p class="cornisa">Pedido 4 · 100 · <span class="sello"></span></p><h4>Ampliar un programa que ya existe</h4><p class="razon">Tiene beneficiarios y equipo. Llega por inercia: nadie lo ha evaluado.</p><p class="decide"><button class="boton" type="button" data-r="si">Se aprueba</button><button class="boton secundario" type="button" data-r="no">No se aprueba</button></p></li><li class="pedido-r ultimo"><p class="cornisa">Pedido 5 · 400</p><h4>Un programa para bajar la anemia infantil</h4><p class="razon">Sus beneficiarios tienen menos de tres años: no se organizan ni llegan a la mesa. Llega último.</p></li></ol>
+      <p class="r-msg" id="r-msg" aria-live="polite"></p>
+      <div class="resultado-r" id="r-resultado" role="img" aria-label="Cuatro aprobaciones de 100 frente al programa contra la anemia, que se queda sin financiar">
+        <div class="piezas" id="r-aprob" aria-hidden="true"><span>100</span><span>100</span><span>100</span><span>100</span></div>
+        <p class="neq angosta" aria-hidden="true">≠</p>
+        <div class="caja-400" aria-hidden="true"><span class="lleno" id="r-lleno"></span><span class="rot">Programa contra la anemia · <b id="r-tiene">0</b> de 400</span></div>
       </div>
-      <p>Nota final: <output name="nota" for="calc">—</output></p>
-      <p class="mono suave">De 0 a 20; se aprueba con 11. El promedio final se redondea al entero (0,5 o más sube). La nota oficial es la de PAIDEIA; esta calculadora no guarda nada.</p>
-    </form>
-  </section>
+      <p class="otra-r"><button class="boton secundario" type="button" id="r-otra" hidden>Probar de nuevo</button></p>
+    </div>
+    <p class="costo-op revela">Cuatro decisiones de 100 suman 400 en plata, pero no en lo que se logra. Cada una se aprobó sin ponerla
+    al lado de lo que se dejaba de hacer con esos recursos: su <b>costo de oportunidad</b>. Cuando lo que se deja atrás es un programa
+    contra la anemia, ese costo vale mucho más que los 400.</p>
+  </div>
+  <p class="tesis revela"><span class="cornisa">La tesis del curso</span>
+  En una decisión que compara, la voz de quienes no llegan es la evidencia. Este curso enseña a construir esa evidencia,
+  a hacerla pesar al decidir y a que lo decidido llegue a la gente.</p>
+  <p class="fuente">Fuentes: Consejo Fiscal (2025), Comunicado 06-2025-CF; Merino y Murga (2025), Nota de Discusión 01-2025 del Consejo Fiscal, pp. 1, 6 y 8; OCDE (2023), Gestión de las finanzas públicas en el Perú, p. 61 (la cuenta 100 + 100 + 100 + 100 ≠ 400).</p>
+</section>
 
-  <section class="seccion" aria-labelledby="t-reglas">
-    <p class="mono suave">Reglas de juego</p>
-    <h2 id="t-reglas">En este curso se toma nota a mano y se declara el uso de IA</h2>
-    <ul class="fichas"><li><b>Apuntes a mano</b><p>En clase se toman apuntes a mano, sin laptops ni tablets, salvo autorización o un ajuste razonable justificado. Un estudio encontró que escribir a mano favorece un procesamiento más profundo (Mueller y Oppenheimer, 2014); una réplica posterior no halló diferencias consistentes y concluye que aún es prematuro decidir qué método es mejor (Morehead, Dunlosky y Rawson, 2019). La regla también busca evitar las distracciones de las pantallas en el aula.</p></li><li><b>Celulares en la canasta</b><p>Al inicio de cada sesión, los celulares se dejan en una canasta. Si se necesita atender una llamada, se sale del aula; una comunicación urgente se avisa al empezar.</p></li><li><b>Uso de IA declarado</b><p>La IA puede ser una herramienta de apoyo, pero no reemplaza el análisis que se evalúa. Cada entrega declara qué herramienta se usó y para qué; omitirlo es una falta a la integridad académica.</p></li><li><b>Asistencia</b><p>La asistencia puntual es obligatoria. Faltar al 30 % o más de las clases inhabilita para rendir la evaluación final.</p></li></ul>
-  </section>
+<section class="recorrido" aria-labelledby="t-recorrido">
+  <p class="cornisa">El recorrido</p>
+  <h2 id="t-recorrido" class="titular h2 revela">Primero, decidir mejor. Después, que lo decidido llegue.</h2>
+  <ol class="partes"><li class="parte revela"><p class="cornisa">La pregunta</p><h3>Por qué importa el presupuesto</h3><p class="resumen">Quién llega a la fila del presupuesto, quién no, y qué necesita una política para funcionar.</p><ol class="clases-de-parte"><li><a href="../clases/index.html#c1"><span class="num">Clase 1</span><span class="preg">¿Qué tiene que ver el presupuesto con la vida de un hogar pobre?</span></a></li></ol></li><li class="parte revela"><p class="cornisa">Parte 1</p><h3>Decidir</h3><p class="resumen">Cuánto se puede gastar, cuánto cuesta lo que ya hacemos, qué queda para lo nuevo y cómo se asigna por resultados.</p><ol class="clases-de-parte"><li><a href="../clases/index.html#c2"><span class="num">Clase 2</span><span class="preg">¿Cuánto puede gastar el Estado, y por qué no alcanza para todo?</span></a></li><li><a href="../clases/index.html#c3"><span class="num">Clase 3</span><span class="preg">¿Cómo se reparte lo que hay, y qué queda para lo nuevo?</span></a></li><li><a href="../clases/index.html#c4"><span class="num">Clase 4</span><span class="preg">¿Por qué presupuestar por resultados?</span></a></li></ol></li><li class="parte revela"><p class="cornisa">Parte 2</p><h3>Diseñar lo que funciona</h3><p class="resumen">El problema medido en personas, sus causas con evidencia, la intervención y cómo saber si avanza.</p><ol class="clases-de-parte"><li><a href="../clases/index.html#c5"><span class="num">Clase 5</span><span class="preg">¿Cuál es el problema, medido en personas?</span></a></li><li><a href="../clases/index.html#c6"><span class="num">Clase 6</span><span class="preg">¿Qué lo causa, y cómo lo sabemos?</span></a></li><li><a href="../clases/index.html#c7"><span class="num">Clase 7</span><span class="preg">¿Qué intervención lo cambia, y por qué camino?</span></a></li><li><a href="../clases/index.html#c8"><span class="num">Clase 8</span><span class="preg">¿Cómo sabremos si avanza, y cuánto cuesta cada logro?</span></a></li></ol></li><li class="parte revela"><p class="cornisa">Parte 3</p><h3>Saber si funciona</h3><p class="resumen">Cuándo un dato cambia conductas y qué pregunta responde cada evaluación.</p><ol class="clases-de-parte"><li><a href="../clases/index.html#c9"><span class="num">Clase 9</span><span class="preg">¿Cuándo un dato cambia conductas?</span></a></li><li><a href="../clases/index.html#c10"><span class="num">Clase 10</span><span class="preg">¿Funcionó? Qué pregunta responde cada evaluación.</span></a></li></ol></li><li class="parte revela"><p class="cornisa">Parte 4</p><h3>Hacerlo posible</h3><p class="resumen">Quién puede vetarlo, cómo se gana el respaldo y quién lo opera, con qué.</p><ol class="clases-de-parte"><li><a href="../clases/index.html#c11"><span class="num">Clase 11</span><span class="preg">¿Quién puede vetarlo, y cómo se gana el respaldo?</span></a></li><li><a href="../clases/index.html#c12"><span class="num">Clase 12</span><span class="preg">¿Quién lo opera, y con qué?</span></a></li></ol></li><li class="parte revela"><p class="cornisa">Cierre</p><h3>Tu propuesta</h3><p class="resumen">Lo real después de las herramientas, tu programa integrado y su sustentación.</p><ol class="clases-de-parte"><li><a href="../clases/index.html#c13"><span class="num">Clase 13</span><span class="preg">¿Cómo se ve todo esto en la realidad?</span></a></li><li><a href="../clases/index.html#c14"><span class="num">Clase 14</span><span class="preg">¿Tu propuesta resiste las preguntas?</span></a></li><li><a href="../clases/index.html#c15"><span class="num">Clase 15</span><span class="preg">Sustentación del trabajo final</span></a></li></ol></li></ol>
+</section>
 
-  <section class="seccion" aria-labelledby="t-lect">
-    <p class="mono suave">Lecturas</p>
-    <h2 id="t-lect">Las lecturas de referencia del curso</h2>
-    <ul class="refs"><li>Robinson, M. y Last, D. (2009). Un modelo básico de presupuestación por resultados. Fondo Monetario Internacional, Departamento de Finanzas Públicas. <a href="https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf">https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf</a></li><li>Robinson, M. (2007). Performance budgeting models and mechanisms. En M. Robinson (Ed.), Performance budgeting: Linking funding and results (pp. 1–18). Palgrave Macmillan. <a href="https://doi.org/10.1057/9781137001528_1">https://doi.org/10.1057/9781137001528_1</a></li><li>Mackay, K. (2007). Cómo crear sistemas de SyE que contribuyan a un buen gobierno. Banco Mundial, Grupo de Evaluación Independiente. <a href="https://documents1.worldbank.org/curated/en/644861468140940983/pdf/Como-crear-sistemas-de-SyE-que-contribuyan-a-un-buen-gobierno.pdf">https://documents1.worldbank.org/curated/en/644861468140940983/pdf/Como-crear-sistemas-de-SyE-que-contribuyan-a-un-buen-gobierno.pdf</a></li><li>Moore, M. H. (1995). Creating public value: Strategic management in government. Harvard University Press. <a href="https://www.hup.harvard.edu/books/9780674175587">https://www.hup.harvard.edu/books/9780674175587</a></li><li>Mueller, P. A. y Oppenheimer, D. M. (2014). The pen is mightier than the keyboard: Advantages of longhand over laptop note taking. Psychological Science, 25(6), 1159–1168. <a href="https://doi.org/10.1177/0956797614524581">https://doi.org/10.1177/0956797614524581</a></li><li>Morehead, K., Dunlosky, J. y Rawson, K. A. (2019). How much mightier is the pen than the keyboard for note-taking? A replication and extension of Mueller and Oppenheimer (2014). Educational Psychology Review, 31(3), 753–780. <a href="https://doi.org/10.1007/s10648-019-09468-2">https://doi.org/10.1007/s10648-019-09468-2</a></li><li>Barber, M. (2013). The good news from Pakistan: How a revolutionary new approach to education reform in Punjab shows the way forward for Pakistan and development aid everywhere. Reform. <a href="https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf">https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf</a></li></ul>
-    <p class="fuente">Las lecturas de cada sesión se publican con su sesión.</p>
-  </section>
+<section class="caso" aria-labelledby="t-caso">
+  <p class="cornisa">El caso que recorre el curso</p>
+  <h2 id="t-caso" class="titular h2 revela">Con la misma medición, la anemia infantil es más alta hoy que hace cinco años.</h2>
+  <figure class="grafico-anemia" data-al-ver><div class="lienzo"><svg viewBox="0 0 600 300" aria-hidden="true"><line class="guia" x1="40" x2="580" y1="186.7" y2="186.7"/><line class="guia" x1="40" x2="580" y1="113.3" y2="113.3"/><line class="base" x1="40" x2="580" y1="260" y2="260"/><polyline class="trazo" pathLength="1" points="60.0,204.3 180.0,151.5 300.0,141.2 420.0,132.4 540.0,136.8"/><g class="puntos-g"><circle cx="60.0" cy="204.3" r="6"/><circle cx="180.0" cy="151.5" r="6"/><circle cx="300.0" cy="141.2" r="6"/><circle cx="420.0" cy="132.4" r="6"/><circle cx="540.0" cy="136.8" r="6"/></g></svg><span class="valor" style="left:10.00%;top:68.09%">38,8 %</span><span class="anio" style="left:10.00%">2021</span><span class="valor" style="left:30.00%;top:50.49%">42,4 %</span><span class="anio" style="left:30.00%">2022</span><span class="valor" style="left:50.00%;top:47.07%">43,1 %</span><span class="anio" style="left:50.00%">2023</span><span class="valor" style="left:70.00%;top:44.13%">43,7 %</span><span class="anio" style="left:70.00%">2024</span><span class="valor" style="left:90.00%;top:45.60%">43,4 %</span><span class="anio" style="left:90.00%">2025</span><span class="eje" style="top:62.2%">40 %</span><span class="eje" style="top:37.8%">45 %</span><span class="eje" style="top:86.7%">35 %</span></div><figcaption class="visualmente-oculto">Anemia en niñas y niños de 6 a 35 meses, mismo criterio: 2021: 38,8 %, 2022: 42,4 %, 2023: 43,1 %, 2024: 43,7 %, 2025: 43,4 %</figcaption></figure>
+  <p class="lead revela">Hubo programas, presupuesto y metas. La seguimos durante el curso como ejemplo de los dos problemas a la vez:
+  no se protegió como prioridad frente a otras, y lo que se financió no movió el resultado. Es un desafío del sistema, no de un sector.</p>
+  <p class="fuente">Fuente: INEI, ENDES 2025, indicadores de los programas presupuestales, cuadro de resultados (criterio RM 363-2022-MINSA, comparable en el tiempo). Con la directriz OMS 2024, 2025 es 34,9 %.</p>
+</section>
+
+<section class="prueba" aria-labelledby="t-prueba">
+  <p class="cornisa">Lo que ya funcionó</p>
+  <h2 id="t-prueba" class="titular h2 revela">El Perú redujo la desnutrición crónica a la mitad en nueve años.</h2>
+  <div class="barras-dci" data-al-ver role="img" aria-label="Desnutrición crónica en menores de cinco años: 28,5 % en 2007, 13,1 % en 2016 y 12,1 % en 2025">
+    <div style="--v:28.5"><span class="b"></span><span class="v">28,5 %</span><span class="a">2007</span></div>
+    <div style="--v:13.1"><span class="b"></span><span class="v">13,1 %</span><span class="a">2016</span></div>
+    <div style="--v:12.1"><span class="b"></span><span class="v">12,1 %</span><span class="a">2025</span></div>
+  </div>
+  <ol class="condiciones revela">
+    <li>Un compromiso público de los candidatos: «5 por 5 en 5».</li>
+    <li>Un programa con una lógica causal clara: el Programa Articulado Nutricional.</li>
+    <li>Un presupuesto que la ley prohibía recortar.</li>
+    <li>La continuidad de cuatro gobiernos.</li>
+    <li>Un seguimiento público, cada año, con la ENDES.</li>
+  </ol>
+  <p class="lead revela">Desde 2016 la tasa está detenida: las condiciones hay que sostenerlas.</p>
+  <p class="fuente">Fuentes: INEI, ENDES (2025: 12,1 %, menores de cinco años); Marini, Rokx y Gallagher (2017), <i>Standing Tall</i>,
+  Banco Mundial, gráfico 1 (2007 y 2016, con datos de la ENDES) y pp. 12 y 22; Ley 29142, arts. 15 y 16; Mejía Acosta y Haddad (2014).</p>
+</section>
+
+<section class="seccion-final revela" aria-labelledby="t-llevas">
+  <p class="cornisa">Para tu primer empleo</p>
+  <h2 id="t-llevas" class="titular h2">Lo que aprendes aquí sirve donde se decida con recursos públicos.</h2>
+  <p class="lead">Ocho de cada diez jóvenes que trabajan lo hacen en la informalidad, y la IA ya presiona los empleos de entrada.
+  Te distingue lo que una máquina no hace por ti: saber qué preguntar, leer la evidencia y sostener una propuesta frente a otros.</p>
+  <ul class="llevas">
+    <li><b>Leer un presupuesto público</b> y encontrar el dato en la Consulta Amigable.</li>
+    <li><b>Evaluar evidencia</b> con un estándar explícito: lo que prueba causa y lo que solo muestra magnitud.</li>
+    <li><b>Usar la IA para buscar</b>, sin delegarle la lectura ni la decisión.</li>
+    <li><b>Diseñar, costear y defender</b> una propuesta de programa presupuestal.</li>
+  </ul>
+  <p class="fuente">Fuente: INEI, empleo nacional, oct-2025 a set-2026 (informalidad de 14 a 24 años: 83,4 %). Sobre la IA: basado en razonamiento.</p>
+</section>
+<section class="seccion-final revela" aria-labelledby="t-como">
+  <p class="cornisa">Cómo funciona</p>
+  <h2 id="t-como" class="titular h2">Quince clases, una propuesta de programa y una sustentación.</h2>
+  <ul class="como">
+    <li><b>Cada clase empieza con la ronda de lectura</b>: se conversa lo leído, con tus apuntes a mano.</li>
+    <li><b>Trabajas en grupo</b> tres reportes parciales que construyen, pieza por pieza, tu propuesta.</li>
+    <li><b>Analizas un caso real</b>: el documental «La Señal».</li>
+    <li><b>Terminas sustentando</b> una propuesta de programa presupuestal, con su presupuesto y su evidencia.</li>
+  </ul>
+  <p class="acciones"><a class="boton" href="../clases/index.html">Míralo clase por clase</a>
+  <a class="boton secundario" href="../profesor/index.html">Quién lo enseña</a></p>
+</section>
+
 </main>
 <footer class="envoltura pie">
   <p>Gestión Financiera del Estado · Facultad de Gestión y Alta Dirección · PUCP</p>
@@ -670,25 +869,56 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   });
 })();
 
+document.documentElement.classList.add('js');
+var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function () {
-  'use strict';
-  var f = document.getElementById('calc');
-  if (!f) return;
-  var pesos = { RP1: 10, RP2: 10, RP3: 10, PL: 10, IC: 10, TF: 50 };
-  function calcular() {
-    var suma = 0, completo = true;
-    Object.keys(pesos).forEach(function (k) {
-      var v = parseFloat(String(f.elements[k].value).replace(',', '.'));
-      if (isNaN(v) || v < 0 || v > 20) { completo = false; return; }
-      suma += v * pesos[k] / 100;
-    });
-    var out = f.elements.nota;
-    if (!completo) { out.value = '—'; return; }
-    var trunc = Math.floor(suma * 100 + 1e-9) / 100;
-    var final = Math.floor(trunc + 0.5);
-    out.value = final + ' (' + trunc.toFixed(2).replace('.', ',') + ')' + (final >= 11 ? ' · aprueba' : ' · no aprueba');
+  var els = document.querySelectorAll('.revela, [data-al-ver]');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visto'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+  }, { threshold: .25 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+(function () {
+  var r = document.getElementById('reparto'); if (!r) return;
+  var cards = Array.prototype.slice.call(r.querySelectorAll('.pedido-r'));
+  var qEl = document.getElementById('r-queda'), barra = document.getElementById('r-barra'), msg = document.getElementById('r-msg');
+  var res = document.getElementById('r-resultado'), aprobEl = document.getElementById('r-aprob'), lleno = document.getElementById('r-lleno');
+  var tiene = document.getElementById('r-tiene'), otra = document.getElementById('r-otra'), neq = res.querySelector('.neq');
+  var queda, aprob, i, timer;
+  function pinta() { qEl.textContent = queda; barra.style.width = (queda / 4) + '%'; }
+  function inicia() {
+    clearTimeout(timer); queda = 400; aprob = 0; i = 0;
+    cards.forEach(function (c) { c.classList.remove('actual', 'hecha'); var s = c.querySelector('.sello'); if (s) s.textContent = ''; });
+    res.classList.remove('listo'); lleno.style.width = '0'; otra.hidden = true; msg.textContent = ''; pinta(); muestra(false);
   }
-  f.addEventListener('input', calcular);
+  function muestra(foco) {
+    cards.forEach(function (c, k) { c.classList.toggle('actual', k === i); });
+    if (i === cards.length - 1) {
+      msg.textContent = 'Llega el programa contra la anemia. Necesita 400 y quedan ' + queda + '.';
+      timer = setTimeout(fin, quieto ? 0 : 1400);
+    } else if (foco) { cards[i].querySelector('button').focus({ preventScroll: true }); }
+  }
+  r.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-r]'); if (!b) return;
+    var si = b.dataset.r === 'si', c = cards[i];
+    if (si) { queda -= 100; aprob++; }
+    c.querySelector('.sello').textContent = si ? 'Se aprueba' : 'No se aprueba';
+    c.classList.remove('actual'); c.classList.add('hecha'); pinta(); i++; muestra(true);
+  });
+  function fin() {
+    aprobEl.innerHTML = new Array(aprob + 1).join('<span>100</span>');
+    aprobEl.hidden = neq.hidden = aprob === 0;
+    tiene.textContent = queda; res.classList.add('listo');
+    requestAnimationFrame(function () { lleno.style.width = (queda / 4) + '%'; });
+    msg.textContent = queda < 400
+      ? 'Al programa contra la anemia le llegó el turno con ' + queda + ' de 400: no alcanza. Cada pedido aprobado tenía buenas razones visto solo; ninguno se comparó con lo que venía detrás.'
+      : 'Llegaste con los 400, pero rechazaste cuatro pedidos con buenas razones sin saber que venía la anemia. En la fila nadie ve lo que viene después: por eso hay que poner todo sobre la mesa y comparar.';
+    otra.hidden = false;
+  }
+  otra.addEventListener('click', inicia);
+  inicia();
 })();
 </script>
 </body>

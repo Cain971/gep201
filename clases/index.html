@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es" data-identidad="grilla-modular" data-theme="light" class="fase-antes" data-inicio="2027-03-18" data-fin="2027-07-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clases 2027-1 · GEP201</title>
+<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): clases, materiales y evaluación del curso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style data-bv="nucleo/tokens.css" data-version="1.3.0">
+/* base-visual · núcleo · tokens — v1.3.0 (sin cambio de valores: el ritmo de la escala de sala, en un comentario)
+   El contrato: los componentes y el motor SOLO leen estas variables (PLAN §2.3).
+   Cada identidad (identidades/*.css) redefine los colores, las fuentes, el radio
+   y la sombra; la escala de texto, espacio y movimiento es común.
+   Los valores de color de aquí son un respaldo neutro por si falta la identidad.
+   Papeles del acento (revisión del 2026-09-30, C1):
+   - --accent: lo que no es texto (marcas, rellenos, filetes, foco); basta 3:1.
+   - --accent-ink: el acento como texto. En las identidades que se proyectan
+     llega a 7:1 sobre --surface.
+   Extensiones opcionales (una identidad las define solo si las necesita):
+   - --font-figure: letra de la cifra protagonista (si falta, --font-display).
+   - --action, --on-action, --action-hover: el botón principal (si faltan, tinta
+     sobre papel y el acento al pasar el mouse).
+   - --phase y --slide-edge: borde de color en las diapositivas con la clase .fase.
+   v0.2.0 (exploraciones/2026-10-01-tipografia-escala/): una sola escala de página
+   ×1,25, cuyos pasos son también los pisos del celular en la diapositiva, y
+   --measure de 52ch (65 caracteres medidos a 16 px; los 68ch de antes daban 85).
+   v0.3.0 (exploraciones/2026-10-05-color-contraste/): los estados de la casa son
+   «solo lo que falla lleva color». --good puede ser la tinta sobre un gris neutro
+   (Grilla y Cuentas Claras); --warn avisa y --critical falla, siempre fuera de la
+   familia del acento. --ink-faint puede valer lo mismo que --ink-soft (un solo
+   gris). Muévete conserva su semáforo hasta la Etapa 4. Los respaldos de abajo no
+   cambian: solo rigen si falta la identidad.
+   v0.4.0 (exploraciones/2026-10-09-semaforo-y-acento/): colores de señal, cada
+   color dice una sola cosa. El acento es «mira esto» y «lo que sigue»; el semáforo,
+   verde «cumple», amarillo «en riesgo» y rojo «no cumple». Cada estado tiene el
+   mismo vocabulario que el acento:
+   - --good: la señal plena, lo que no es texto (barras, marcas); basta 3:1;
+   - --good-ink: el estado como texto; en las identidades que se proyectan, 7:1
+     sobre --surface, --paper y su fondo;
+   - --good-soft: el fondo de la etiqueta.
+   Igual para --warn y --critical. Ningún texto va sobre la señal plena.
+   v0.5.0 (exploraciones/2026-10-09-espaciado-ritmo/): el marco de la diapositiva,
+   «un eje y dos ritmos». Los tokens --slide-* NO se definen aquí: los define y los
+   redefine deck.css en .slide .pad (en cqw, así escalan con la diapositiva) y
+   las composiciones los leen. Son parte del contrato:
+   - --slide-line: la unidad del ritmo, una línea del cuerpo (desde la v1.3.0, 20 px × 1,4 = 28 px;
+     en la escala grande, 25 × 1,4 = 35 px);
+   - --slide-gap: entre bloques de evidencia (una línea; media en la .densa);
+   - --slide-gap-head: kicker → título (el título va pegado a su kicker);
+   - --slide-gap-title: título → evidencia (una línea; dos tercios en la .densa);
+   - --slide-gutter: el canal entre columnas (una línea);
+   - --slide-source-gap: relleno sobre la fuente (0: la fuente es solo la fuente);
+     desde la v0.6.0 solo rige donde la fuente sigue en el flujo (el celular);
+   - --slide-pad-top, --slide-pad-x, --slide-pad-bottom: el margen al borde, que fija
+     el eje donde empieza el kicker (7, 8 y 8 cqw; abajo, 5,5 en la .densa).
+   v0.6.0 (exploraciones/2026-10-11-componentes/): sin tokens nuevos. La ficha usa los
+   que ya hay (--surface, --mark, --radius, --shadow y los -soft de los estados).
+   v0.7.0 (exploraciones/2026-10-11-extraccion/): --qr-ink y --qr-paper, el QR del cierre. Son fijos,
+   negro sobre blanco en todas las identidades y en los dos temas (varios lectores no leen un QR
+   invertido): ninguna identidad los redefine.
+   v1.0.0 (formalizar): el contrato queda congelado en nucleo/contrato.json, que lista cada token en su grupo
+   (identidad, común, opcionales, marco, parámetros del autor e internas). Desde aquí, en 1.x esas listas solo
+   crecen: quitar o renombrar un token es de la 2.0. Sus valores sí se pueden afinar. Este archivo no cambia
+   de valores respecto de la v0.7.0. `python herramientas/ensamblar.py contrato` lo comprueba. */
+:root {
+  /* color */
+  --paper: #FAFAF8;        /* fondo de la página */
+  --surface: #FFFFFF;      /* tarjetas, bloques elevados y la diapositiva */
+  --ink: #16181A;          /* texto principal */
+  --ink-soft: #4A4F54;     /* texto secundario */
+  --ink-faint: #5E636A;    /* metadatos, fuentes, pies */
+  --line: #D9DCDF;         /* filetes y bordes finos (decorativos) */
+  --mark: #878C94;         /* marcas secundarias de los gráficos: 3:1 sobre --surface */
+  --accent: #1F4E79;       /* acento racionado: una decisión por bloque */
+  --accent-soft: #E3ECF5;  /* fondo de resaltado */
+  --accent-ink: #163A5C;   /* el acento como texto */
+  --on-accent: #FFFFFF;    /* texto sobre --accent */
+  --good: #1D6B4F;  --good-ink: #1D6B4F;  --good-soft: #E1F0E9;              /* «cumple» */
+  --warn: #8A5A00;  --warn-ink: #8A5A00;  --warn-soft: #F7ECD6;              /* «en riesgo» */
+  --critical: #A8322A;  --critical-ink: #A8322A;  --critical-soft: #F6E1DE;  /* «no cumple» */
+  --backdrop: #000000;     /* alrededor de la diapositiva al proyectar */
+  --qr-ink: #000000;  --qr-paper: #FFFFFF;  /* el QR: fijos, no los redefine ninguna identidad (v0.7.0) */
+
+  /* tipografía */
+  --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-text);
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: .8125rem;     /* 13 px: etiquetas y pies; nada baja de 12 px. La escala no
+                              cambia en v0.2.0: sus pasos son los pisos del celular */
+  --step-0: 1rem;          /* cuerpo */
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: 3.052rem;      /* escala 1,25 */
+  --leading: 1.55;
+  --leading-tight: 1.15;
+  --measure: 52ch;         /* largo de línea: 65 caracteres medidos (45–75) */
+
+  /* tamaños por contexto: los componentes los leen y .slide los redefine en cqw
+     (así cada componente se define una sola vez; revisión, D1) */
+  --size-meta: var(--step--1);      /* kicker, fuente, etiquetas, botones, pie */
+  --size-body: var(--step-0);
+  --size-title: var(--step-3);
+  --size-title-xl: var(--step-4);
+  --size-figure: var(--step-5);
+  --measure-title: 30ch;
+
+  /* espacio y forma */
+  --space-1: .25rem;  --space-2: .5rem;  --space-3: .75rem;  --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2rem;   --space-7: 3rem;    --space-8: 4.5rem;
+  --radius: 4px;
+  --shadow: none;
+  --tap: 44px;             /* objetivo táctil (meta AAA de la casa) */
+
+  /* movimiento */
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; }
+}
+</style>
+<style data-bv="identidades/grilla-modular.css" data-version="1.0.0">
+/* base-visual · identidad · Grilla modular — v1.0.0 (la 1.0; sin cambios desde la v0.4.0)
+   Fuente: decks de la Unidad III de GEP201 (tokens de diapositiva --s*) y app de
+   evaluación (mismos valores). Exploración: exploraciones/2026-09-22-direcciones-suizas/.
+   Un solo rojo, racionado: significa "mira esto", no "malo" (ficha del 2026-09-22;
+   decisión de JP del 2026-09-30). Por eso --critical ya no repite el acento.
+   Modo oscuro [derivado]: los decks de GEP201 no tienen modo oscuro (sus colores
+   son fijos); se parte del marco oscuro de las páginas de exploración (#16140F…).
+   Los decks se ven claros por defecto (deck.js); el oscuro es para quien lo elige.
+   Ajustados al extraer (2026-09-30): --good #12805F → #027A59 y --warn #B45309 →
+   #AD4D00 (los de la app no llegaban a 4,5:1 sobre sus fondos suaves).
+   v0.1.1, valores provisionales hasta la exploración de color (revisión, C1–C4):
+   --ink-faint a 7:1 (#5A574E → #56534A); --accent-ink, el rojo del texto, ya da
+   7,2:1 (#A32218, el registro del #B01008 de Quarto); --critical, un vino
+   (#8B2241) distinto del bermellón; --mark para las barras secundarias (3:1).
+   --surface es la diapositiva (#FAFAF8) y --paper el marco (#F7F5F0), como en los
+   decks: la superficie es la más clara, igual que en Cuentas Claras.
+   v0.3.0 (exploraciones/2026-10-05-color-contraste/, decisión de JP del 2026-10-05):
+   - Los dos rojos se quedan: el vivo (--accent) para barras y foco, que solo pide
+     3:1, y el oscuro para el texto, afinado a #A12016 para llegar a 7:1 también
+     sobre el papel (antes #A32218, 6,89:1; ΔE 0,006, no se ve).
+   - Estados, «solo lo que falla lleva color»: «cumple» en tinta sobre un gris
+     neutro, «en riesgo» en ámbar y «no cumple» en morado, fuera de la familia del
+     rojo (el rojo significa "mira esto"). Los tres a 7:1 sobre su fondo.
+   - Un solo gris secundario: --ink-faint = --ink-soft. La letra (mono, mayúsculas)
+     ya separa el kicker de la fuente; el token se conserva por contrato.
+   v0.4.0 (exploraciones/2026-10-09-semaforo-y-acento/, decisión de JP del 2026-10-09):
+   colores de señal, cada color dice una sola cosa, como en la señalética de seguridad.
+   - Azul ultramar, «mira esto» y «lo que sigue»: la cifra, la barra destacada, los
+     enlaces y el foco. Reemplaza al rojo como acento.
+   - El semáforo: rojo, «no cumple» (el vivo de antes es su señal, y el de texto se
+     oscurece a #9C150C para llegar a 7:1 sobre su fondo); amarillo dorado, «en
+     riesgo»; verde azulado (h 164), «cumple» y «hecho», que con deuteranopía se
+     separa del rojo (ΔE 0,094; uno amarillento quedaba a 0,036).
+   - Cada estado en tres tokens: la señal plena (--good, para gráficos), su texto
+     (--good-ink, a 7:1 sobre la diapositiva, el papel y su fondo) y su fondo
+     (--good-soft). El amarillo pleno no llega a 3:1 sobre el papel: en un gráfico
+     va con borde o etiqueta.
+   - Papel, tinta, el gris único, filetes y marcas: sin cambios. */
+[data-identidad="grilla-modular"] {
+  --paper: #F7F5F0;  --surface: #FAFAF8;
+  --ink: #0A0A08;  --ink-soft: #3F3D37;  --ink-faint: #3F3D37;
+  --line: #D8D5C9;  --mark: #8C897F;
+  --accent: #2B4CAD;  --accent-soft: #E6EDFC;  --accent-ink: #2B4CAD;  --on-accent: #FFFFFF;
+  --good: #007754;  --good-ink: #005B3F;  --good-soft: #D9F5E7;
+  --warn: #FCC100;  --warn-ink: #654C00;  --warn-soft: #FFEDC5;
+  --critical: #C0281C;  --critical-ink: #9C150C;  --critical-soft: #FDE7E3;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 0px;
+  --shadow: none;
+}
+[data-identidad="grilla-modular"][data-theme="dark"] {
+  --paper: #16140F;  --surface: #1E1B15;
+  --ink: #EFEAE0;  --ink-soft: #CFC7B7;  --ink-faint: #CFC7B7;
+  --line: #332E24;  --mark: #726A59;
+  --accent: #5B85F2;  --accent-soft: #232D45;  --accent-ink: #80A4F8;  --on-accent: #16140F;
+  --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
+  --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
+  --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+}
+@media (prefers-color-scheme: dark) {
+  [data-identidad="grilla-modular"]:not([data-theme="light"]) {
+    --paper: #16140F;  --surface: #1E1B15;
+    --ink: #EFEAE0;  --ink-soft: #CFC7B7;  --ink-faint: #CFC7B7;
+    --line: #332E24;  --mark: #726A59;
+    --accent: #5B85F2;  --accent-soft: #232D45;  --accent-ink: #80A4F8;  --on-accent: #16140F;
+    --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
+    --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
+    --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+  }
+}
+</style>
+<style data-bv="nucleo/base.css" data-version="1.0.0">
+/* base-visual · núcleo · base — v1.0.0 (la 1.0; sin cambios desde la v0.2.0)
+   Lo mínimo común a todo producto: documento, texto, enlaces, foco y movimiento.
+   Solo lee tokens. Recoge lo aprendido al corregir docencia (2026-09-30): enlaces
+   subrayados, foco visible, movimiento reducido y contenido visible sin JS.
+   v0.1.1: los enlaces usan el acento de texto, y la numeración y las viñetas van
+   en mono y en tinta (el rojo racionado: la estructura la marca la mono).
+   v0.1.2: body declara su color, su letra y su interlineado, no solo el fondo.
+   Si los hereda de html, cualquier estilo previo sobre body los pisa: el
+   esqueleto de un Artifact pone un color casi negro y 14 px de sistema, y el
+   texto quedaba oscuro sobre fondo oscuro, en otra letra y apretado.
+   v0.2.0 (dimensión 1): la numeración de las listas va en mono, al tamaño de los
+   metadatos (--size-meta) y sin punto: marca la estructura sin competir con el
+   texto (F3; decisión de JP, 2026-10-01). Sin ceros a la izquierda: esos quedan
+   para secuencias reales, como la agenda y el pie («06 / 23»). */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  font-family: var(--font-text); color: var(--ink); background: var(--paper);
+  line-height: var(--leading);
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); font-size: 1rem; line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; margin: 0 0 var(--space-3); }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+img, svg, video { max-width: 100%; height: auto; }
+code, kbd, samp { font-family: var(--font-mono); font-size: max(12px, .92em); }
+li::marker { font-family: var(--font-mono); color: var(--ink-soft); }
+@counter-style bv-numero { system: extends decimal; suffix: "\2002"; }  /* «1 », sin punto */
+ol { list-style-type: bv-numero; }
+ol > li::marker { font-size: var(--size-meta); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* enlaces: se distinguen por algo más que el color (WCAG 1.4.1) */
+a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* movimiento reducido: sin animaciones ni desplazamiento suave */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* para lectores de pantalla: presente en el documento, invisible en pantalla */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+<style>
+/* El marco común del sitio GEP201 (etapa C, paso 1; registro en sitio/revision-diseno.md): lo que comparten todas
+   las páginas — el ancho, la cabecera, el salto al contenido y el pie. Solo tokens de grilla-modular.
+   Viene de exploraciones/comun.css (las maquetas del 4-dic); construir.py lo pone en el <style> de cada página. */
+:root { --ancho: 80rem; --canal: clamp(1rem, 4vw, 2.5rem); }
+body { font-feature-settings: "tnum" 0; }
+.envoltura { max-width: var(--ancho); margin-inline: auto; padding-inline: var(--canal); }
+
+/* Saltar al contenido: invisible hasta que llega el foco del teclado */
+.saltar { display: inline-flex; align-items: center; min-height: var(--tap); position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
+.saltar:focus { top: var(--space-2); }
+
+/* La cabecera: una sola línea en cualquier ancho (marca a la izquierda, las tres secciones a la derecha). No es
+   fija: en el celular no le quita pantalla a la lectura. */
+.barra { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--line); }
+.marca { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); letter-spacing: -.02em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.barra nav { display: flex; gap: 0 clamp(var(--space-3), 3vw, var(--space-5)); font-family: var(--font-mono); font-size: var(--size-meta); }
+.barra nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.barra nav a:hover { border-bottom-color: var(--mark); }
+.barra nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 500; }
+/* En 320 px (iPhone SE) las tres secciones no caben con la marca grande: se achican la marca y los espacios */
+@media (max-width: 23rem) {
+  .barra { gap: var(--space-2); }
+  .marca { font-size: var(--step-0); }
+  .barra nav { gap: 0 var(--space-2); }
+}
+
+/* El pie: quién, contacto, la regla de fuentes, la fecha y el tema (se elige una vez; por eso vive aquí y no
+   en la cabecera) */
+.pie { margin-top: var(--space-8); padding-block: var(--space-6); border-top: 2px solid var(--ink); font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); display: grid; gap: var(--space-2); }
+.pie p { margin: 0; max-width: 80ch; }
+.pie .pie-fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
+.boton-tema { min-height: var(--tap); padding: 0 var(--space-4); font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--mark); cursor: pointer; }
+.boton-tema:hover { border-color: var(--ink); }
+
+/* Utilidades de texto */
+.mono.mono { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .02em; }
+.suave { color: var(--ink-soft); }
+/* Sin flecha: la navegación se dice con palabras (firma F3; puerta del 2026-12-08) */
+a.flecha { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+
+[hidden] { display: none !important; }
+[data-solo] { display: none !important; }
+html.fase-antes [data-solo~="antes"], html.fase-ciclo [data-solo~="ciclo"], html.fase-despues [data-solo~="despues"] { display: revert !important; }
+.cabecera { padding-block: var(--space-6) var(--space-4); border-bottom: 3px solid var(--ink); }
+.cabecera .nombre-pub { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 9vw, 6.5rem); line-height: .92; letter-spacing: -.035em; margin: 0; max-width: none; }
+html.fase-ciclo .cabecera { padding-block: var(--space-4) var(--space-3); }
+html.fase-ciclo .cabecera .nombre-pub { font-size: clamp(1.7rem, 5vw, 3.2rem); }
+.fechario { max-width: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--ink); }
+.franja { padding-block: var(--space-5) var(--space-6); border-bottom: 1px solid var(--line); }
+.franja-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.franja-cab h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0; }
+.franja-cab p { margin: 0; }
+.semana { display: grid; gap: var(--space-5); }
+.sesion-viene { background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); }
+.sesion-viene .cuando { font-family: var(--font-mono); font-size: var(--size-meta); margin: 0 0 var(--space-2); max-width: none; }
+.sesion-viene h3, .sesion-viene h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 4.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 var(--space-2); max-width: 22ch; }
+.sesion-viene .que { margin: 0 0 var(--space-4); color: var(--ink-soft); max-width: 48ch; }
+.mats { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: var(--space-2); }
+.mats li { margin: 0; }
+.mats a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-3); min-height: calc(var(--tap) + var(--space-3)); padding: var(--space-2) var(--space-4); background: var(--paper); border: 1px solid var(--mark); color: var(--ink); text-decoration: none; }
+.mats a:hover { border-color: var(--ink); }
+.mats b { display: block; font-weight: 700; }
+.mats small { display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.mats .ir { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent-ink); }
+.mats .principal a { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.mats .principal small, .mats .principal .ir { color: var(--paper); }
+.sin-material { color: var(--ink-soft); font-size: var(--size-meta); margin: 0; }
+.mats + .sin-material { margin-top: var(--space-2); }
+.entregas { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.entregas h3, .entregas h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.entregas ol { list-style: none; margin: 0; padding: 0; max-width: none; }
+.entrega { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--space-3); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.entrega .dia { grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; min-width: 3ch; }
+.entrega .dia small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: var(--size-meta); letter-spacing: .04em; }
+.entrega b { display: block; }
+.entrega .det { color: var(--ink-soft); font-size: var(--size-meta); }
+.entregas .nota-paideia { margin: var(--space-3) 0 0; font-size: var(--size-meta); color: var(--ink-soft); }
+.portada { display: grid; gap: var(--space-6); padding-block: var(--space-6); border-bottom: 1px solid var(--line); }
+.portada h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 var(--space-4); max-width: 22ch; }
+html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
+.portada .entrada { font-size: var(--step-1); line-height: 1.45; max-width: 46ch; margin: 0; }
+.columna { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.columna h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; margin: var(--space-2) 0; }
+.columna p { margin: 0 0 var(--space-3); max-width: none; }
+.fuente { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.entradas { display: grid; border-bottom: 1px solid var(--line); }
+.entradas a { display: block; padding: var(--space-4) 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.entradas a:first-child { border-top: 0; }
+.entradas b { display: block; font-size: var(--step-1); font-family: var(--font-display); }
+.entradas a:hover b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.entradas span { color: var(--ink-soft); }
+.cifra-banda { display: grid; gap: var(--space-3) var(--space-6); padding-block: var(--space-7); border-bottom: 1px solid var(--line); align-items: end; }
+.cifra-banda .numero { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.6rem, 15vw, 10rem); line-height: .85; letter-spacing: -.045em; margin: 0; font-variant-numeric: tabular-nums; }
+.cifra-banda .numero small { display: block; font-size: var(--step-1); letter-spacing: 0; font-weight: 700; margin-top: var(--space-2); }
+.cifra-banda h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; margin: 0 0 var(--space-3); max-width: 24ch; }
+.cifra-banda p { margin: 0 0 var(--space-2); }
+.cifra-banda .numero.largo { font-size: clamp(3rem, 12vw, 7.5rem); }
+.rota-mando { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; max-width: none; }
+.rota-mando[hidden] { display: none; }
+.boton-otra { min-height: var(--tap); padding: 0 var(--space-4); font: inherit; font-weight: 700; color: var(--ink); background: transparent; border: 2px solid var(--ink); cursor: pointer; }
+.boton-otra:hover { background: var(--ink); color: var(--paper); }
+.boton-otra:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.columna .rota-mando { margin-top: var(--space-2); }
+.bloque-titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-7); margin-bottom: var(--space-4); }
+.bloque-titulo h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); letter-spacing: -.02em; line-height: 1.05; margin: 0; max-width: 26ch; }
+.bloque-titulo p { margin: 0; }
+.hoy { padding-block: var(--space-5) var(--space-4); }
+.hoy p { margin: 0; max-width: none; }
+.todas { margin-top: var(--space-7); }
+.todas > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.avance { margin: 0 0 var(--space-2); }
+.avance p { margin: 0 0 var(--space-2); font-weight: 700; max-width: none; }
+.tramos { list-style: none; display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 0; padding: 0; max-width: 46rem; }
+.tramos li { margin: 0; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.tramos li[data-estado="dictada"] { background: var(--ink); }
+.tramos li[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
+.estado { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .04em; color: var(--ink-soft); }
+[data-estado="proxima"] .estado { color: var(--accent-ink); font-weight: 500; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; max-width: none; }
+.chips li { margin: 0; }
+.chips a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-size: var(--size-meta); }
+.chips a:hover { border-color: var(--ink); }
+.chips small { font-family: var(--font-mono); font-size: 1em; color: var(--ink-soft); }
+.chips .aviso { font-size: var(--size-meta); color: var(--ink-soft); align-self: center; }
+.sum-unidad { margin-top: var(--space-5); }
+.sum-unidad > h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; margin: 0; padding-bottom: var(--space-1); border-bottom: 2px solid var(--ink); }
+.sum-lista { list-style: none; margin: 0; padding: 0; max-width: none; }
+.fila { display: grid; grid-template-columns: 3rem 1fr; grid-template-areas: "num fecha" "num cuerpo"; gap: var(--space-1) var(--space-3); margin: 0; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-5); }
+.fila .num { grid-area: num; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
+.fila .fecha { grid-area: fecha; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.fila .cuerpo { grid-area: cuerpo; }
+.fila .cuerpo b { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
+.fila .cuerpo p { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: 60ch; }
+.fila[data-estado="dictada"] .num, .fila[data-estado="dictada"] .cuerpo b { color: var(--ink-soft); }
+.fila[data-estado="proxima"] { background: var(--surface); outline: 2px solid var(--ink); outline-offset: -2px; padding-inline: var(--space-3); }
+.fila.otra .num { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--accent-ink); padding-top: .2em; }
+.fila.otra .cuerpo b { font-family: inherit; font-size: 1rem; }
+.fila.sin-clase .cuerpo b { font-weight: 400; color: var(--ink-soft); }
+.semana.pareja { align-items: stretch; }
+.semana + .leyenda { margin-top: var(--space-3); }
+.semana.pareja > div:first-child { display: grid; }
+.lateral { display: flex; flex-direction: column; gap: var(--space-5); border: 2px solid var(--ink); padding: var(--space-5); }
+.lateral .entregas { border-top: 0; padding-top: 0; }
+.lateral .entrega:last-child { border-bottom: 0; }
+.escribeme { margin-top: auto; border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.escribeme h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.escribeme p { margin: 0 0 var(--space-3); max-width: 40ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 var(--space-5); font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); text-decoration: none; }
+.boton:hover { background: var(--accent); border-color: var(--accent); }
+.boton.secundario { color: var(--ink); background: transparent; border-color: var(--mark); }
+.boton.secundario:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+.boton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.perfil { display: grid; gap: var(--space-5); align-items: end; }
+.perfil img { display: block; width: 100%; max-width: 20rem; height: auto; border: 2px solid var(--ink); }
+.perfil p { margin: 0 0 var(--space-3); max-width: 56ch; }
+.perfil .entrada { margin-bottom: var(--space-4); }
+.perfil img { max-width: 16rem; }
+.seccion > h3 { font-family: var(--font-display); font-size: var(--step-1); margin: var(--space-6) 0 var(--space-2); }
+.trayecto { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+.trayecto li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.trayecto .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .15em; }
+.trayecto b { display: block; }
+.trayecto span:last-child span { color: var(--ink-soft); }
+.fichas .fuente { margin-top: var(--space-2); }
+.proy-lista { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.proy-lista li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.proy-lista .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .3em; }
+.proy-lista h3 { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; margin: 0 0 var(--space-1); }
+.proy-lista p { margin: 0 0 var(--space-1); max-width: 60ch; }
+.proy-lista .rol { font-size: var(--size-meta); color: var(--ink-soft); }
+.proy-lista .dato { font-weight: 700; }
+.proy-lista .dato b { color: var(--accent-ink); }
+.trayecto { border-top: 3px solid var(--ink); }
+@media (max-width: 30rem) { .proy-lista li, .trayecto li { grid-template-columns: 1fr; gap: var(--space-1); } }
+.cab-pagina { padding-block: var(--space-6) var(--space-5); border-bottom: 3px solid var(--ink); }
+.cab-pagina h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; margin: var(--space-2) 0 var(--space-3); max-width: 24ch; }
+.cab-pagina .entrada { font-size: var(--step-1); max-width: 52ch; margin: 0; }
+.seccion { padding-top: var(--space-7); }
+.seccion > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.1; margin: var(--space-1) 0 var(--space-4); max-width: 30ch; }
+.resultados { list-style: none; margin: 0; padding: 0; max-width: none; counter-reset: res; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.resultados li { margin: 0; counter-increment: res; border-top: 2px solid var(--ink); padding-top: var(--space-3); display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 var(--space-3); }
+.resultados li::before { content: counter(res); grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; }
+.resultados li p { margin: 0 0 var(--space-1); }
+.resultados details { font-size: var(--size-meta); color: var(--ink-soft); }
+.resultados summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
+.barras { list-style: none; margin: 0; padding: 0; max-width: 46rem; display: grid; gap: var(--space-3); }
+.barras li { margin: 0; display: grid; gap: var(--space-1); }
+.barras .barra-dato { height: var(--space-4); background: var(--ink); }
+.barras .barra-dato.acento { background: var(--accent); }
+.fichas { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; max-width: none; }
+.fichas li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.fichas b { display: block; font-family: var(--font-display); font-size: var(--step-1); margin-bottom: var(--space-2); }
+.fichas p { margin: 0; }
+.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); }
+.calc .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
+.calc label { display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--size-meta); }
+.calc input { width: 100%; min-width: 0; box-sizing: border-box; min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
+.calc output { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); }
+.calc p { margin: 0; }
+.refs { list-style: none; margin: 0; padding: 0; max-width: 66ch; }
+.refs li { margin: 0 0 var(--space-3); padding-left: 2em; text-indent: -2em; }
+.refs a, .fuente a { overflow-wrap: anywhere; }
+.lista { max-width: 66ch; }
+.unidades-curso { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.unidades-curso li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.unidades-curso a { display: flex; gap: var(--space-3); align-items: baseline; font-weight: 700; min-height: var(--tap); align-items: center; }
+.unidades-curso .rom { font-family: var(--font-display); font-weight: 800; min-width: 2.6ch; color: var(--ink); }
+.cuadros { display: flex; gap: 3px; }
+.cuadros i { display: block; width: 2.2rem; height: 14px; background: var(--ink); }
+.pasos { list-style: none; margin: 0; padding: 0; max-width: 52rem; display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); counter-reset: paso; }
+.pasos li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-2); counter-increment: paso; }
+.pasos li::before { content: counter(paso, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent-ink); margin-bottom: var(--space-1); }
+@media (min-width: 48rem) {
+  .portada { grid-template-columns: 2fr 1fr; align-items: start; }
+  .entradas { grid-template-columns: repeat(2, 1fr); }
+  .entradas a { border-top: 0; border-left: 1px solid var(--line); padding-inline: var(--space-4); }
+  .entradas a:first-child { border-left: 0; padding-left: 0; }
+  .cifra-banda { grid-template-columns: 1.3fr 1fr; }
+  .fichas { grid-template-columns: repeat(2, 1fr); }
+  .unidades-curso li { grid-template-columns: minmax(0, 1fr) 13rem 9rem; align-items: center; gap: var(--space-4); }
+  .fila { grid-template-columns: 3.4rem 8.5rem 1fr; grid-template-areas: "num fecha cuerpo"; align-items: baseline; }
+  .fila .fecha { flex-direction: column; }
+  .perfil { grid-template-columns: minmax(14rem, 20rem) 1fr; }
+  .perfil img { max-width: 20rem; }
+}
+@media (min-width: 52rem) { .semana { grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-6); } }
+
+
+:root { --ancha: "Archivo", var(--font-display); }
+.titular { font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+h1.titular { font-size: clamp(1.9rem, 4.6vw, 3.4rem); max-width: 22ch; margin: 0 0 var(--space-3); }
+.titular.h2 { font-size: var(--step-3); max-width: 26ch; margin: 0 0 var(--space-4); }
+.angosta { font-family: var(--ancha); font-stretch: 75%; font-weight: 800; letter-spacing: -.01em; }
+.cornisa { max-width: none; font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 var(--space-3); }
+.fuente { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); margin-top: var(--space-4); max-width: 70ch; }
+.ilustrativo { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); border: 1px solid var(--mark); padding: 0 .5em; display: inline-block; }
+.lead { font-size: var(--step-1); max-width: var(--measure); line-height: 1.45; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.boton { cursor: pointer; }
+.boton:disabled { opacity: .4; cursor: default; }
+html.js .revela:not(.visto) { opacity: 0; transform: translateY(18px); }
+.revela { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .revela { transition: none; } html.js .revela:not(.visto) { opacity: 1; transform: none; } }
+
+.cab-clases { padding-block: var(--space-6) var(--space-5); }
+.semana-c, .hitos, .calendario, .las-clases, .evaluacion, .reglas-c { padding-block: var(--space-6); border-top: 2px solid var(--ink); }
+.hitos { border-top: 0; padding-top: 0; }
+/* Esta semana: dos cajas equivalentes */
+.semana-par { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) { .semana-par { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; } }
+.caja-s { border: 2px solid var(--ink); background: var(--surface); padding: var(--space-5); }
+.lado { display: flex; flex-direction: column; gap: var(--space-5); }
+.viene-c .cuando { font-family: var(--font-mono); font-size: var(--size-meta); margin: 0 0 var(--space-3); }
+.viene-c .cuando b { color: var(--accent); }
+.viene-c h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 var(--space-2); max-width: 26ch; }
+.viene-c .tema { margin: 0; color: var(--ink-soft); }
+.viene-c .haces { margin: var(--space-3) 0 0; }
+.viene-c .haces .cornisa, .secuencia .haces .cornisa { display: inline; margin-right: .4em; }
+.mats { display: flex; gap: var(--space-2); flex-wrap: wrap; margin: var(--space-4) 0 0; }
+.chip { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5em; min-height: var(--tap); padding: var(--space-2) var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; align-content: center; }
+.chip small { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 400; color: var(--ink-soft); }
+.chip:hover { border-color: var(--ink); }
+.chip.toca { border: 2px solid var(--accent); color: var(--accent); }
+.chip.toca small { color: var(--accent); }
+.chip.toca:hover { background: var(--accent); color: var(--paper); } .chip.toca:hover small { color: var(--paper); }
+.lado .cornisa { margin-bottom: var(--space-2); }
+.prox-ent { list-style: none; padding: 0; margin: 0; }
+.prox-ent li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+.prox-ent .e-dia { text-align: center; color: var(--accent); }
+.prox-ent .e-dia b { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--step-4, 3rem); line-height: 1; }
+.prox-ent .e-dia small { font-family: var(--font-mono); font-size: var(--size-meta); text-transform: uppercase; letter-spacing: .06em; }
+.prox-ent .e-que b { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); }
+.prox-ent .e-que small { display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.prox-ent .e-que .faltan { color: var(--accent); font-weight: 600; }
+.nota-p { font-size: var(--size-meta); color: var(--ink-soft); margin: var(--space-3) 0 0; }
+.escribeme-c { margin-top: auto; border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.escribeme-c h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.escribeme-c p { margin: 0 0 var(--space-3); }
+/* Todas las entregas */
+.lista-hitos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+.lista-hitos li { border: 1px solid var(--mark); background: var(--paper); padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-1); align-content: start; }
+.lista-hitos .h-id { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
+.lista-hitos .h-f { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 600; }
+.lista-hitos .h-que { font-size: var(--size-meta); color: var(--ink-soft); }
+.lista-hitos .faltan { font-family: var(--font-mono); font-size: var(--size-meta); }
+.lista-hitos li.toca { border: 2px solid var(--accent); } .lista-hitos li.toca .h-id, .lista-hitos li.toca .faltan { color: var(--accent); }
+.lista-hitos li.pasada { opacity: .55; }
+/* Calendario */
+.cal-cab { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); }
+.cal-nav { display: flex; gap: var(--space-2); margin: 0; }
+html:not(.js) .cal-nav { display: none; }
+.meses { display: grid; gap: var(--space-6); }
+html.js .mes:not(.activo) { display: none; }
+html.js .mes.activo { animation: aparece .35s var(--ease-out); }
+@keyframes aparece { from { opacity: 0; transform: translateX(16px); } }
+.mes h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-3); }
+.semana-cab, .dias { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.dias { gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.semana-cab li { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding: 0 var(--space-3) var(--space-2); text-transform: uppercase; letter-spacing: .06em; }
+.dias li { background: var(--paper); min-height: 6.5rem; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.dia .n { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); align-self: flex-start; }
+.dia.finde { background: var(--surface); }
+.dia.clase { background: var(--ink); }
+.dia.clase .n { color: var(--paper); }
+.dia.clase.toca { background: var(--accent); }
+.c-clase { display: grid; gap: var(--space-1); color: var(--paper); text-decoration: none; margin-top: auto; }
+.c-clase .c-num { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; }
+.c-clase .c-tit { font-family: var(--font-display); font-weight: 700; font-size: .95rem; line-height: 1.2; }
+.c-clase:hover .c-tit { text-decoration: underline; }
+.c-clase:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+.cal-nav .boton:disabled { opacity: 1; color: var(--ink-soft); border-style: dashed; }
+.c-ent { align-self: flex-start; font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 700; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); padding: 0 .4em; }
+.c-ent.toca { color: var(--accent); border-color: var(--accent); }
+.c-sin { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); margin-top: auto; }
+.dia.hoy .n { background: var(--ink); color: var(--paper); padding: 0 .35em; font-weight: 600; }
+.dia.clase.hoy .n { background: var(--paper); color: var(--ink); }
+@media (max-width: 40rem) {
+  .dias li { min-height: 3.4rem; padding: var(--space-1); gap: 2px; }
+  .semana-cab li { padding: 0 2px var(--space-1); }
+  .c-clase .c-tit, .c-sin { display: none; }
+  .c-clase .c-num { font-size: 12px; letter-spacing: 0; }
+  .c-clase { min-height: var(--tap); align-content: end; }
+  .c-ent { font-size: 12px; border-width: 1.5px; padding: 0 2px; }
+}
+.leyenda { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); display: flex; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-3); }
+.leyenda i { display: inline-block; min-width: 12px; height: 12px; vertical-align: -1px; margin-right: .3em; font-style: normal; }
+.leyenda .m-clase { background: var(--ink); } .leyenda .m-toca { background: var(--accent); } .leyenda .m-ent { border: 2px solid var(--ink); }
+.leyenda .m-hoy { background: var(--ink); color: var(--paper); height: auto; padding: 0 .3em; font-size: 12px; line-height: 1.2; }
+/* Clase por clase: la línea fija y la secuencia por partes */
+.linea-c { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); margin-bottom: var(--space-2); }
+.linea-txt { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-family: var(--font-mono); font-size: var(--size-meta); margin: 0 0 var(--space-2); max-width: none; }
+.toca-txt { color: var(--accent); font-weight: 600; }
+.viendo-txt { color: var(--ink-soft); }
+.cuadros-c { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; max-width: 40rem; }
+.cuadros-c li { position: relative; }
+.cuadros-c a { display: block; height: 24px; position: relative; }
+.cuadros-c a::before { content: ""; position: absolute; inset: 4px 0; border: 1px solid var(--ink); background: var(--paper); transition: transform .25s var(--ease-out); }
+.cuadros-c li[data-estado="dictada"] a::before { background: var(--ink); }
+.cuadros-c li[data-estado="toca"] a::before { background: var(--accent); border-color: var(--accent); }
+.cuadros-c li.viendo a::before { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.parte-c { margin-top: var(--space-6); display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60rem) { .parte-c { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-6); } .parte-cab { position: sticky; top: calc(var(--alto-linea, 5rem) + var(--space-4)); align-self: start; } }
+.parte-c h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.parte-c .resumen { color: var(--ink-soft); margin: 0; }
+.secuencia { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+.secuencia > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) var(--space-3); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--alto-linea, 5rem) + var(--space-4)); }
+.secuencia .f { margin: 0; text-align: center; }
+.secuencia .f b { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
+.secuencia .f small { font-family: var(--font-mono); font-size: var(--size-meta); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.secuencia .meta { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); margin: 0; }
+.secuencia h4 { font-size: var(--step-1); line-height: 1.25; margin: var(--space-1) 0 0; }
+.secuencia .haces { margin: var(--space-2) 0 0; max-width: 60ch; color: var(--ink-soft); }
+.estado { font-weight: 600; color: var(--ink); }
+.fila-c[data-estado="toca"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.fila-c[data-estado="toca"] .estado, .fila-c[data-estado="toca"] .f b { color: var(--accent); }
+.fila-e .meta { color: var(--ink); font-weight: 600; } .fila-e h4 { font-size: 1rem; }
+.fila-s { color: var(--ink-soft); } .fila-s h4 { font-size: 1rem; font-weight: 500; }
+/* Evaluación y reglas */
+.barra-ev { display: flex; gap: 2px; margin-bottom: var(--space-5); }
+.barra-ev .r { background: var(--ink); color: var(--paper); padding: var(--space-3); font-size: var(--size-meta); font-family: var(--font-mono); min-width: 0; overflow-wrap: anywhere; }
+.barra-ev .r b { display: block; font-family: var(--font-display); font-size: var(--step-2); }
+@media (max-width: 40rem) { .barra-ev { flex-direction: column; } .barra-ev .r { flex: none !important; } }
+.detalle-ev, .ronda { max-width: 60ch; padding-left: 1.2em; display: grid; gap: var(--space-2); }
+.detalle-ev b { margin-right: .3em; }
+.sub-ev { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: var(--space-6) 0 var(--space-3); }
+.calc-c .campos { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); max-width: 56rem; }
+.calc-c label { display: grid; gap: var(--space-1); font-weight: 600; }
+.calc-c small { font-family: var(--font-mono); font-weight: 400; color: var(--ink-soft); }
+.calc-c input { min-height: var(--tap); width: 100%; min-width: 0; font: inherit; padding: 0 var(--space-3); border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+.resultado { font-size: var(--step-1); } .resultado b { font-family: var(--font-display); font-size: var(--step-3); }
+.lista-reglas { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.lista-reglas li { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.lista-reglas b { font-family: var(--font-display); font-size: var(--step-1); }
+.lista-reglas p { margin: var(--space-2) 0 0; }
+@media (prefers-reduced-motion: reduce) { html.js .mes.activo { animation: none; } .cuadros-c a::before { transition: none; } }
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="envoltura barra">
+  <a class="marca" href="../index.html">GEP201</a>
+  <nav aria-label="Secciones"><a href="../curso/index.html">El curso</a><a href="../clases/index.html" aria-current="page">Clases</a><a href="../profesor/index.html">El profesor</a></nav>
+</header>
+<main class="envoltura" id="contenido">
+
+<header class="cab-clases">
+  <p class="cornisa">GEP201 · Edición 2027-1 · Miércoles, 5 a 7 p. m.</p>
+  <h1 class="titular">Clases</h1>
+  <p class="lead">Qué pasa cada semana, qué tienes que tener listo y cómo se evalúa. Si buscas por qué llevar el curso, está en <a href="../curso/index.html">El curso</a>.</p>
+  <p class="acciones"><a class="boton secundario" href="#calendario">Calendario</a> <a class="boton secundario" href="#clase-por-clase">Clase por clase</a> <a class="boton secundario" href="#evaluacion">Evaluación</a></p>
+</header>
+
+<section class="semana-c" aria-labelledby="t-semana">
+  <h2 id="t-semana" class="titular h2">Esta semana</h2>
+  <div class="semana-par">
+    <div class="caja-s viene"><article class="viene-c" data-desde="0000-01-01" data-hasta="2027-03-24"><p class="cuando"><b>Primera clase</b> · miércoles 24 de marzo, 5 p. m. · Clase 1 de 15</p><h3>¿Qué tiene que ver el presupuesto con la vida de un hogar pobre?</h3><p class="tema">Por qué importa el presupuesto</p><p class="haces"><span class="cornisa">En clase</span> Analizas un caso con el triángulo estratégico y decides qué vértice falla.</p><p class="mats"><a class="chip toca" href="../triangulo-estrategico/triangulo-estrategico.html"><small>Repasa la guía</small> Una buena idea pública necesita apoyo y capacidad</a></p></article><article class="viene-c" data-desde="2027-03-25" data-hasta="2027-03-31" hidden><p class="cuando"><b>Te toca</b> · miércoles 31 de marzo, 5 p. m. · Clase 2 de 15</p><h3>¿Cuánto puede gastar el Estado, y por qué no alcanza para todo?</h3><p class="tema">Cuánto puede gastar el Estado</p><p class="haces"><span class="cornisa">En clase</span> Haces de Consejo Fiscal y opinas si una propuesta de gasto cabe en las reglas.</p><p class="mats"><a class="chip toca" href="../reglas-fiscales/1990-y-las-reglas-fiscales.html"><small>Repasa la guía</small> 1990 y las reglas fiscales</a></p></article><article class="viene-c" data-desde="2027-04-01" data-hasta="2027-04-07" hidden><p class="cuando"><b>Te toca</b> · miércoles 7 de abril, 5 p. m. · Clase 3 de 15</p><h3>¿Cómo se reparte lo que hay, y qué queda para lo nuevo?</h3><p class="tema">Cómo se reparte el presupuesto</p><p class="haces"><span class="cornisa">En clase</span> Buscas en la Consulta Amigable cuánto cuesta continuar un servicio y cuánto queda para una prioridad.</p></article><article class="viene-c" data-desde="2027-04-08" data-hasta="2027-04-14" hidden><p class="cuando"><b>Te toca</b> · miércoles 14 de abril, 5 p. m. · Clase 4 de 15</p><h3>¿Por qué presupuestar por resultados?</h3><p class="tema">Del gasto al resultado</p><p class="haces"><span class="cornisa">En clase</span> Comparas modelos de presupuesto por resultados y reconoces un programa presupuestal por dentro.</p><p class="mats"><a class="chip toca" href="../presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html"><small>Repasa la guía</small> Qué es y de dónde viene el PPR</a></p></article><article class="viene-c" data-desde="2027-04-15" data-hasta="2027-04-21" hidden><p class="cuando"><b>Te toca</b> · miércoles 21 de abril, 5 p. m. · Clase 5 de 15</p><h3>¿Cuál es el problema, medido en personas?</h3><p class="tema">La condición de interés</p><p class="haces"><span class="cornisa">En clase</span> Defines la condición de interés del caso de la anemia y separas magnitud de causa.</p><p class="mats"><a class="chip toca" href="../condicion-de-interes/condicion-de-interes.html"><small>Repasa la guía</small> Todo programa empieza por un problema bien medido</a></p></article><article class="viene-c" data-desde="2027-04-22" data-hasta="2027-04-28" hidden><p class="cuando"><b>Te toca</b> · miércoles 28 de abril, 5 p. m. · Clase 6 de 15</p><h3>¿Qué lo causa, y cómo lo sabemos?</h3><p class="tema">El modelo explicativo</p><p class="haces"><span class="cornisa">En clase</span> Valoras el respaldo de cada relación causal y usas la IA para buscar evidencia, sin delegarle la lectura.</p><p class="mats"><a class="chip toca" href="../modelo-explicativo/cadena-desde-la-solucion.html"><small>Repasa la guía</small> La cadena parte del problema, no de la solución</a><a class="chip toca" href="../modelo-explicativo/revision-de-evidencia-con-ia.html"><small>Repasa la guía</small> La IA busca la evidencia; leerla y pesarla es tuyo</a></p></article><article class="viene-c" data-desde="2027-04-29" data-hasta="2027-05-05" hidden><p class="cuando"><b>Te toca</b> · miércoles 5 de mayo, 5 p. m. · Clase 7 de 15</p><h3>¿Qué intervención lo cambia, y por qué camino?</h3><p class="tema">Modelo prescriptivo y teoría de cambio</p><p class="haces"><span class="cornisa">En clase</span> En tríos, eliges la intervención y escribes su teoría de cambio, distinguiendo producto de resultado.</p></article><article class="viene-c" data-desde="2027-05-06" data-hasta="2027-05-12" hidden><p class="cuando"><b>Te toca</b> · miércoles 12 de mayo, 5 p. m. · Clase 8 de 15</p><h3>¿Cómo sabremos si avanza, y cuánto cuesta cada logro?</h3><p class="tema">Indicadores y costo-efectividad</p><p class="haces"><span class="cornisa">En clase</span> Construyes indicadores con línea de base y meta, y comparas costo-efectividad.</p></article><article class="viene-c" data-desde="2027-05-13" data-hasta="2027-05-26" hidden><p class="cuando"><b>Te toca</b> · miércoles 26 de mayo, 5 p. m. · Clase 9 de 15</p><h3>¿Cuándo un dato cambia conductas?</h3><p class="tema">El seguimiento</p><p class="haces"><span class="cornisa">En clase</span> Con los casos de Punjab y Semáforo Escuela, decides qué dato, en manos de quién, cambiaría lo que pasa.</p><p class="mats"><a class="chip toca" href="../seguimiento/lectura-barber-punjab.html"><small>Repasa la guía</small> Barber con lupa</a></p></article><article class="viene-c" data-desde="2027-05-27" data-hasta="2027-06-02" hidden><p class="cuando"><b>Te toca</b> · miércoles 2 de junio, 5 p. m. · Clase 10 de 15</p><h3>¿Funcionó? Qué pregunta responde cada evaluación.</h3><p class="tema">La evaluación</p><p class="haces"><span class="cornisa">En clase</span> Eliges la evaluación que responde cada pregunta de política y lees cómo se usan en el Perú.</p><p class="mats"><a class="chip toca" href="../evaluacion/evaluacion-de-impacto.html"><small>Repasa la guía</small> Evaluación de impacto</a></p></article><article class="viene-c" data-desde="2027-06-03" data-hasta="2027-06-09" hidden><p class="cuando"><b>Te toca</b> · miércoles 9 de junio, 5 p. m. · Clase 11 de 15</p><h3>¿Quién puede vetarlo, y cómo se gana el respaldo?</h3><p class="tema">Legitimidad y apoyo</p><p class="haces"><span class="cornisa">En clase</span> Mapeas actores y vetos con la Ley 30288 y preparas cómo comunicar tu propuesta.</p></article><article class="viene-c" data-desde="2027-06-10" data-hasta="2027-06-16" hidden><p class="cuando"><b>Te toca</b> · miércoles 16 de junio, 5 p. m. · Clase 12 de 15</p><h3>¿Quién lo opera, y con qué?</h3><p class="tema">Capacidad operativa</p><p class="haces"><span class="cornisa">En clase</span> Revisas la capacidad operativa de Cuna Más y la de tu propuesta.</p></article><article class="viene-c" data-desde="2027-06-17" data-hasta="2027-06-23" hidden><p class="cuando"><b>Te toca</b> · miércoles 23 de junio, 5 p. m. · Clase 13 de 15</p><h3>¿Cómo se ve todo esto en la realidad?</h3><p class="tema">Documental «La Señal»</p><p class="haces"><span class="cornisa">En clase</span> Ves el documental «La Señal» y lo analizas con las herramientas del curso (informe individual).</p></article><article class="viene-c" data-desde="2027-06-24" data-hasta="2027-06-30" hidden><p class="cuando"><b>Te toca</b> · miércoles 30 de junio, 5 p. m. · Clase 14 de 15</p><h3>¿Tu propuesta resiste las preguntas?</h3><p class="tema">Cierre y taller del trabajo final</p><p class="haces"><span class="cornisa">En clase</span> Integras tu programa en taller y lo pruebas con preguntas de otros grupos.</p></article><article class="viene-c" data-desde="2027-07-01" data-hasta="2027-07-07" hidden><p class="cuando"><b>Te toca</b> · miércoles 7 de julio, 5 p. m. · Sustentación del trabajo final</p><h3>Sustentación del trabajo final</h3><p class="tema">Sustentación del trabajo final</p><p class="haces"><span class="cornisa">En clase</span> Presentas y defiendes la propuesta de tu grupo.</p><p class="mats"><a class="chip" href="../trabajo-final/trabajo-final-pautas-generales.pdf"><small>Pautas · PDF</small> Pautas del trabajo final</a></p></article><article class="viene-c" data-desde="2027-07-08" data-hasta="9999-12-31" hidden><p class="cuando">Edición 2027-1 · terminó</p><h3>Las 15 clases ya se dictaron.</h3><p class="tema">Las notas finales están en PAIDEIA.</p></article></div>
+    <div class="caja-s lado">
+      <section aria-labelledby="t-prox-ent"><h3 id="t-prox-ent" class="cornisa">Próxima entrega</h3>
+        <ol class="prox-ent"><li data-fecha="2027-05-05"><span class="e-dia"><b>5</b><small>may</small></span><span class="e-que"><b>Reporte parcial 1</b><small>Miércoles · en grupo</small><small class="faltan"></small></span></li><li data-fecha="2027-05-19" hidden><span class="e-dia"><b>19</b><small>may</small></span><span class="e-que"><b>Reporte parcial 2</b><small>Miércoles · en grupo</small><small class="faltan"></small></span></li><li data-fecha="2027-06-02" hidden><span class="e-dia"><b>2</b><small>jun</small></span><span class="e-que"><b>Reporte parcial 3</b><small>Miércoles · en grupo</small><small class="faltan"></small></span></li><li data-fecha="2027-06-28" hidden><span class="e-dia"><b>28</b><small>jun</small></span><span class="e-que"><b>Informe de análisis de caso: «La Señal»</b><small>Lunes · individual</small><small class="faltan"></small></span></li><li data-fecha="2027-07-07" hidden><span class="e-dia"><b>7</b><small>jul</small></span><span class="e-que"><b>Trabajo final</b><small>Miércoles · en grupo</small><small class="faltan"></small></span></li><li class="sin-ent" hidden>No quedan entregas en esta edición.</li></ol>
+        <p class="nota-p">Se entrega en PAIDEIA, donde también están las notas y los avisos. <a href="#entregas">Todas las entregas</a></p></section>
+      <section class="escribeme-c" aria-labelledby="t-escribeme"><h3 id="t-escribeme">¿Una duda, una idea o una sugerencia?</h3>
+        <p>Escríbeme: tus preguntas e ideas ayudan a mejorar el curso.</p>
+        <p><a class="boton" href="mailto:jpsilva@pucp.edu.pe?subject=GEP201%20%E2%80%94%20">Escríbeme</a></p></section>
+    </div>
+  </div>
+</section>
+
+<section class="hitos" id="entregas" aria-labelledby="t-hitos">
+  <h2 id="t-hitos" class="cornisa">Todas las entregas del ciclo</h2>
+  <ol class="lista-hitos"><li data-fecha="2027-05-05" class="toca"><span class="h-id">RP1</span><span class="h-f">mié 5 may</span><span class="h-que">Reporte parcial 1</span><span class="faltan"></span></li><li data-fecha="2027-05-19" class=""><span class="h-id">RP2</span><span class="h-f">mié 19 may</span><span class="h-que">Reporte parcial 2</span><span class="faltan"></span></li><li data-fecha="2027-06-02" class=""><span class="h-id">RP3</span><span class="h-f">mié 2 jun</span><span class="h-que">Reporte parcial 3</span><span class="faltan"></span></li><li data-fecha="2027-06-28" class=""><span class="h-id">IC</span><span class="h-f">lun 28 jun</span><span class="h-que">Informe de análisis de caso: «La Señal»</span><span class="faltan"></span></li><li data-fecha="2027-07-07" class=""><span class="h-id">TF</span><span class="h-f">mié 7 jul</span><span class="h-que">Trabajo final</span><span class="faltan"></span></li></ol>
+</section>
+
+<section class="calendario" id="calendario" aria-labelledby="t-cal">
+  <div class="cal-cab"><h2 id="t-cal" class="titular h2">Calendario</h2>
+    <p class="cal-nav"><button class="boton secundario" type="button" id="mes-ant">Mes anterior</button>
+    <button class="boton secundario" type="button" id="mes-sig">Mes siguiente</button></p></div>
+  <div class="meses"><section class="mes" data-mes="3" aria-labelledby="m3"><h3 id="m3">Marzo 2027</h3><ol class="semana-cab" aria-hidden="true"><li>Lun</li><li>Mar</li><li>Mié</li><li>Jue</li><li>Vie</li><li>Sáb</li><li>Dom</li></ol><ol class="dias"><li class="dia " data-fecha="2027-03-01"><span class="n">1</span></li><li class="dia " data-fecha="2027-03-02"><span class="n">2</span></li><li class="dia " data-fecha="2027-03-03"><span class="n">3</span></li><li class="dia " data-fecha="2027-03-04"><span class="n">4</span></li><li class="dia " data-fecha="2027-03-05"><span class="n">5</span></li><li class="dia finde" data-fecha="2027-03-06"><span class="n">6</span></li><li class="dia finde" data-fecha="2027-03-07"><span class="n">7</span></li><li class="dia " data-fecha="2027-03-08"><span class="n">8</span></li><li class="dia " data-fecha="2027-03-09"><span class="n">9</span></li><li class="dia " data-fecha="2027-03-10"><span class="n">10</span></li><li class="dia " data-fecha="2027-03-11"><span class="n">11</span></li><li class="dia " data-fecha="2027-03-12"><span class="n">12</span></li><li class="dia finde" data-fecha="2027-03-13"><span class="n">13</span></li><li class="dia finde" data-fecha="2027-03-14"><span class="n">14</span></li><li class="dia " data-fecha="2027-03-15"><span class="n">15</span></li><li class="dia " data-fecha="2027-03-16"><span class="n">16</span></li><li class="dia " data-fecha="2027-03-17"><span class="n">17</span></li><li class="dia " data-fecha="2027-03-18"><span class="n">18</span></li><li class="dia " data-fecha="2027-03-19"><span class="n">19</span></li><li class="dia finde" data-fecha="2027-03-20"><span class="n">20</span></li><li class="dia finde" data-fecha="2027-03-21"><span class="n">21</span></li><li class="dia " data-fecha="2027-03-22"><span class="n">22</span><span class="c-sin">Empieza el ciclo</span></li><li class="dia " data-fecha="2027-03-23"><span class="n">23</span></li><li class="dia clase" data-fecha="2027-03-24"><span class="n">24</span><a class="c-clase" href="#c1"><span class="c-num">Clase 1</span><span class="c-tit">Por qué importa el presupuesto</span></a></li><li class="dia " data-fecha="2027-03-25"><span class="n">25</span></li><li class="dia " data-fecha="2027-03-26"><span class="n">26</span></li><li class="dia finde" data-fecha="2027-03-27"><span class="n">27</span></li><li class="dia finde" data-fecha="2027-03-28"><span class="n">28</span></li><li class="dia " data-fecha="2027-03-29"><span class="n">29</span></li><li class="dia " data-fecha="2027-03-30"><span class="n">30</span></li><li class="dia clase" data-fecha="2027-03-31"><span class="n">31</span><a class="c-clase" href="#c2"><span class="c-num">Clase 2</span><span class="c-tit">Cuánto puede gastar el Estado</span></a></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li></ol></section><section class="mes" data-mes="4" aria-labelledby="m4"><h3 id="m4">Abril 2027</h3><ol class="semana-cab" aria-hidden="true"><li>Lun</li><li>Mar</li><li>Mié</li><li>Jue</li><li>Vie</li><li>Sáb</li><li>Dom</li></ol><ol class="dias"><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="dia " data-fecha="2027-04-01"><span class="n">1</span></li><li class="dia " data-fecha="2027-04-02"><span class="n">2</span></li><li class="dia finde" data-fecha="2027-04-03"><span class="n">3</span></li><li class="dia finde" data-fecha="2027-04-04"><span class="n">4</span></li><li class="dia " data-fecha="2027-04-05"><span class="n">5</span></li><li class="dia " data-fecha="2027-04-06"><span class="n">6</span></li><li class="dia clase" data-fecha="2027-04-07"><span class="n">7</span><a class="c-clase" href="#c3"><span class="c-num">Clase 3</span><span class="c-tit">Cómo se reparte el presupuesto</span></a></li><li class="dia " data-fecha="2027-04-08"><span class="n">8</span></li><li class="dia " data-fecha="2027-04-09"><span class="n">9</span></li><li class="dia finde" data-fecha="2027-04-10"><span class="n">10</span></li><li class="dia finde" data-fecha="2027-04-11"><span class="n">11</span></li><li class="dia " data-fecha="2027-04-12"><span class="n">12</span></li><li class="dia " data-fecha="2027-04-13"><span class="n">13</span></li><li class="dia clase" data-fecha="2027-04-14"><span class="n">14</span><a class="c-clase" href="#c4"><span class="c-num">Clase 4</span><span class="c-tit">Del gasto al resultado</span></a></li><li class="dia " data-fecha="2027-04-15"><span class="n">15</span></li><li class="dia " data-fecha="2027-04-16"><span class="n">16</span></li><li class="dia finde" data-fecha="2027-04-17"><span class="n">17</span></li><li class="dia finde" data-fecha="2027-04-18"><span class="n">18</span></li><li class="dia " data-fecha="2027-04-19"><span class="n">19</span></li><li class="dia " data-fecha="2027-04-20"><span class="n">20</span></li><li class="dia clase" data-fecha="2027-04-21"><span class="n">21</span><a class="c-clase" href="#c5"><span class="c-num">Clase 5</span><span class="c-tit">La condición de interés</span></a></li><li class="dia " data-fecha="2027-04-22"><span class="n">22</span></li><li class="dia " data-fecha="2027-04-23"><span class="n">23</span></li><li class="dia finde" data-fecha="2027-04-24"><span class="n">24</span></li><li class="dia finde" data-fecha="2027-04-25"><span class="n">25</span></li><li class="dia " data-fecha="2027-04-26"><span class="n">26</span></li><li class="dia " data-fecha="2027-04-27"><span class="n">27</span></li><li class="dia clase" data-fecha="2027-04-28"><span class="n">28</span><a class="c-clase" href="#c6"><span class="c-num">Clase 6</span><span class="c-tit">El modelo explicativo</span></a></li><li class="dia " data-fecha="2027-04-29"><span class="n">29</span></li><li class="dia " data-fecha="2027-04-30"><span class="n">30</span></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li></ol></section><section class="mes" data-mes="5" aria-labelledby="m5"><h3 id="m5">Mayo 2027</h3><ol class="semana-cab" aria-hidden="true"><li>Lun</li><li>Mar</li><li>Mié</li><li>Jue</li><li>Vie</li><li>Sáb</li><li>Dom</li></ol><ol class="dias"><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="dia finde" data-fecha="2027-05-01"><span class="n">1</span></li><li class="dia finde" data-fecha="2027-05-02"><span class="n">2</span></li><li class="dia " data-fecha="2027-05-03"><span class="n">3</span></li><li class="dia " data-fecha="2027-05-04"><span class="n">4</span></li><li class="dia clase entrega" data-fecha="2027-05-05"><span class="n">5</span><a class="c-clase" href="#c7"><span class="c-num">Clase 7</span><span class="c-tit">Modelo prescriptivo y teoría de cambio</span></a><span class="c-ent" data-fecha="2027-05-05">RP1</span></li><li class="dia " data-fecha="2027-05-06"><span class="n">6</span></li><li class="dia " data-fecha="2027-05-07"><span class="n">7</span></li><li class="dia finde" data-fecha="2027-05-08"><span class="n">8</span></li><li class="dia finde" data-fecha="2027-05-09"><span class="n">9</span></li><li class="dia " data-fecha="2027-05-10"><span class="n">10</span></li><li class="dia " data-fecha="2027-05-11"><span class="n">11</span></li><li class="dia clase" data-fecha="2027-05-12"><span class="n">12</span><a class="c-clase" href="#c8"><span class="c-num">Clase 8</span><span class="c-tit">Indicadores y costo-efectividad</span></a></li><li class="dia " data-fecha="2027-05-13"><span class="n">13</span></li><li class="dia " data-fecha="2027-05-14"><span class="n">14</span></li><li class="dia finde" data-fecha="2027-05-15"><span class="n">15</span></li><li class="dia finde" data-fecha="2027-05-16"><span class="n">16</span></li><li class="dia " data-fecha="2027-05-17"><span class="n">17</span></li><li class="dia " data-fecha="2027-05-18"><span class="n">18</span></li><li class="dia entrega" data-fecha="2027-05-19"><span class="n">19</span><span class="c-ent" data-fecha="2027-05-19">RP2</span><span class="c-sin">Semana de exámenes parciales: sin clase</span></li><li class="dia " data-fecha="2027-05-20"><span class="n">20</span></li><li class="dia " data-fecha="2027-05-21"><span class="n">21</span></li><li class="dia finde" data-fecha="2027-05-22"><span class="n">22</span></li><li class="dia finde" data-fecha="2027-05-23"><span class="n">23</span></li><li class="dia " data-fecha="2027-05-24"><span class="n">24</span></li><li class="dia " data-fecha="2027-05-25"><span class="n">25</span></li><li class="dia clase" data-fecha="2027-05-26"><span class="n">26</span><a class="c-clase" href="#c9"><span class="c-num">Clase 9</span><span class="c-tit">El seguimiento</span></a></li><li class="dia " data-fecha="2027-05-27"><span class="n">27</span></li><li class="dia " data-fecha="2027-05-28"><span class="n">28</span></li><li class="dia finde" data-fecha="2027-05-29"><span class="n">29</span></li><li class="dia finde" data-fecha="2027-05-30"><span class="n">30</span></li><li class="dia " data-fecha="2027-05-31"><span class="n">31</span></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li></ol></section><section class="mes" data-mes="6" aria-labelledby="m6"><h3 id="m6">Junio 2027</h3><ol class="semana-cab" aria-hidden="true"><li>Lun</li><li>Mar</li><li>Mié</li><li>Jue</li><li>Vie</li><li>Sáb</li><li>Dom</li></ol><ol class="dias"><li class="vacio" aria-hidden="true"></li><li class="dia " data-fecha="2027-06-01"><span class="n">1</span></li><li class="dia clase entrega" data-fecha="2027-06-02"><span class="n">2</span><a class="c-clase" href="#c10"><span class="c-num">Clase 10</span><span class="c-tit">La evaluación</span></a><span class="c-ent" data-fecha="2027-06-02">RP3</span></li><li class="dia " data-fecha="2027-06-03"><span class="n">3</span></li><li class="dia " data-fecha="2027-06-04"><span class="n">4</span></li><li class="dia finde" data-fecha="2027-06-05"><span class="n">5</span></li><li class="dia finde" data-fecha="2027-06-06"><span class="n">6</span></li><li class="dia " data-fecha="2027-06-07"><span class="n">7</span></li><li class="dia " data-fecha="2027-06-08"><span class="n">8</span></li><li class="dia clase" data-fecha="2027-06-09"><span class="n">9</span><a class="c-clase" href="#c11"><span class="c-num">Clase 11</span><span class="c-tit">Legitimidad y apoyo</span></a></li><li class="dia " data-fecha="2027-06-10"><span class="n">10</span></li><li class="dia " data-fecha="2027-06-11"><span class="n">11</span></li><li class="dia finde" data-fecha="2027-06-12"><span class="n">12</span></li><li class="dia finde" data-fecha="2027-06-13"><span class="n">13</span></li><li class="dia " data-fecha="2027-06-14"><span class="n">14</span></li><li class="dia " data-fecha="2027-06-15"><span class="n">15</span></li><li class="dia clase" data-fecha="2027-06-16"><span class="n">16</span><a class="c-clase" href="#c12"><span class="c-num">Clase 12</span><span class="c-tit">Capacidad operativa</span></a></li><li class="dia " data-fecha="2027-06-17"><span class="n">17</span></li><li class="dia " data-fecha="2027-06-18"><span class="n">18</span></li><li class="dia finde" data-fecha="2027-06-19"><span class="n">19</span></li><li class="dia finde" data-fecha="2027-06-20"><span class="n">20</span></li><li class="dia " data-fecha="2027-06-21"><span class="n">21</span></li><li class="dia " data-fecha="2027-06-22"><span class="n">22</span></li><li class="dia clase" data-fecha="2027-06-23"><span class="n">23</span><a class="c-clase" href="#c13"><span class="c-num">Clase 13</span><span class="c-tit">Documental «La Señal»</span></a></li><li class="dia " data-fecha="2027-06-24"><span class="n">24</span></li><li class="dia " data-fecha="2027-06-25"><span class="n">25</span></li><li class="dia finde" data-fecha="2027-06-26"><span class="n">26</span></li><li class="dia finde" data-fecha="2027-06-27"><span class="n">27</span></li><li class="dia entrega" data-fecha="2027-06-28"><span class="n">28</span><span class="c-ent" data-fecha="2027-06-28">IC</span></li><li class="dia " data-fecha="2027-06-29"><span class="n">29</span></li><li class="dia clase" data-fecha="2027-06-30"><span class="n">30</span><a class="c-clase" href="#c14"><span class="c-num">Clase 14</span><span class="c-tit">Cierre y taller del trabajo final</span></a></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li></ol></section><section class="mes" data-mes="7" aria-labelledby="m7"><h3 id="m7">Julio 2027</h3><ol class="semana-cab" aria-hidden="true"><li>Lun</li><li>Mar</li><li>Mié</li><li>Jue</li><li>Vie</li><li>Sáb</li><li>Dom</li></ol><ol class="dias"><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="vacio" aria-hidden="true"></li><li class="dia " data-fecha="2027-07-01"><span class="n">1</span></li><li class="dia " data-fecha="2027-07-02"><span class="n">2</span></li><li class="dia finde" data-fecha="2027-07-03"><span class="n">3</span></li><li class="dia finde" data-fecha="2027-07-04"><span class="n">4</span></li><li class="dia " data-fecha="2027-07-05"><span class="n">5</span></li><li class="dia " data-fecha="2027-07-06"><span class="n">6</span></li><li class="dia clase entrega" data-fecha="2027-07-07"><span class="n">7</span><a class="c-clase" href="#c15"><span class="c-num">Sustentación</span><span class="c-tit">Sustentación del trabajo final</span></a><span class="c-ent" data-fecha="2027-07-07">TF</span></li><li class="dia " data-fecha="2027-07-08"><span class="n">8</span></li><li class="dia " data-fecha="2027-07-09"><span class="n">9</span></li><li class="dia finde" data-fecha="2027-07-10"><span class="n">10</span></li><li class="dia finde" data-fecha="2027-07-11"><span class="n">11</span></li><li class="dia " data-fecha="2027-07-12"><span class="n">12</span></li><li class="dia " data-fecha="2027-07-13"><span class="n">13</span></li><li class="dia " data-fecha="2027-07-14"><span class="n">14</span></li><li class="dia " data-fecha="2027-07-15"><span class="n">15</span></li><li class="dia " data-fecha="2027-07-16"><span class="n">16</span></li><li class="dia finde" data-fecha="2027-07-17"><span class="n">17</span></li><li class="dia finde" data-fecha="2027-07-18"><span class="n">18</span></li><li class="dia " data-fecha="2027-07-19"><span class="n">19</span></li><li class="dia " data-fecha="2027-07-20"><span class="n">20</span></li><li class="dia " data-fecha="2027-07-21"><span class="n">21</span></li><li class="dia " data-fecha="2027-07-22"><span class="n">22</span></li><li class="dia " data-fecha="2027-07-23"><span class="n">23</span></li><li class="dia finde" data-fecha="2027-07-24"><span class="n">24</span></li><li class="dia finde" data-fecha="2027-07-25"><span class="n">25</span></li><li class="dia " data-fecha="2027-07-26"><span class="n">26</span></li><li class="dia " data-fecha="2027-07-27"><span class="n">27</span></li><li class="dia " data-fecha="2027-07-28"><span class="n">28</span></li><li class="dia " data-fecha="2027-07-29"><span class="n">29</span></li><li class="dia " data-fecha="2027-07-30"><span class="n">30</span></li><li class="dia finde" data-fecha="2027-07-31"><span class="n">31</span></li><li class="vacio" aria-hidden="true"></li></ol></section></div>
+  <p class="leyenda"><span><i class="m-clase"></i> clase</span><span><i class="m-toca"></i> lo que te toca</span><span><i class="m-ent"></i> entrega</span><span><i class="m-hoy">12</i> hoy</span></p>
+  <p class="fuente">Calendario tentativo: sigue el patrón del calendario académico FGAD 2026-1 (ciclo desde la semana del 22 de marzo; semana 9 de parciales; semana 16 de finales). Se confirma cuando la PUCP publique el calendario 2027-1. Basado en razonamiento: ningún feriado cae en miércoles (Jueves y Viernes Santo 25-26 mar; 1-may sábado; 7-jun lunes; 29-jun martes).</p>
+</section>
+
+<section class="las-clases" id="clase-por-clase" aria-labelledby="t-lc">
+  <h2 id="t-lc" class="titular h2">Clase por clase</h2>
+  <div class="linea-c">
+    <p class="linea-txt"><span class="toca-txt">Empieza el miércoles 24 de marzo</span><span class="viendo-txt" aria-hidden="true"></span></p>
+    <ol class="cuadros-c" aria-label="Las 15 clases"><li data-n="1" data-dia="2027-03-24" data-estado="toca"><a href="#c1" aria-label="Ir a la clase 1"></a></li><li data-n="2" data-dia="2027-03-31" data-estado="viene"><a href="#c2" aria-label="Ir a la clase 2"></a></li><li data-n="3" data-dia="2027-04-07" data-estado="viene"><a href="#c3" aria-label="Ir a la clase 3"></a></li><li data-n="4" data-dia="2027-04-14" data-estado="viene"><a href="#c4" aria-label="Ir a la clase 4"></a></li><li data-n="5" data-dia="2027-04-21" data-estado="viene"><a href="#c5" aria-label="Ir a la clase 5"></a></li><li data-n="6" data-dia="2027-04-28" data-estado="viene"><a href="#c6" aria-label="Ir a la clase 6"></a></li><li data-n="7" data-dia="2027-05-05" data-estado="viene"><a href="#c7" aria-label="Ir a la clase 7"></a></li><li data-n="8" data-dia="2027-05-12" data-estado="viene"><a href="#c8" aria-label="Ir a la clase 8"></a></li><li data-n="9" data-dia="2027-05-26" data-estado="viene"><a href="#c9" aria-label="Ir a la clase 9"></a></li><li data-n="10" data-dia="2027-06-02" data-estado="viene"><a href="#c10" aria-label="Ir a la clase 10"></a></li><li data-n="11" data-dia="2027-06-09" data-estado="viene"><a href="#c11" aria-label="Ir a la clase 11"></a></li><li data-n="12" data-dia="2027-06-16" data-estado="viene"><a href="#c12" aria-label="Ir a la clase 12"></a></li><li data-n="13" data-dia="2027-06-23" data-estado="viene"><a href="#c13" aria-label="Ir a la clase 13"></a></li><li data-n="14" data-dia="2027-06-30" data-estado="viene"><a href="#c14" aria-label="Ir a la clase 14"></a></li><li data-n="15" data-dia="2027-07-07" data-estado="viene"><a href="#c15" aria-label="Ir a la sustentación"></a></li></ol>
+  </div>
+  <section class="parte-c" aria-labelledby="pt-pregunta"><div class="parte-cab"><p class="cornisa">La pregunta</p><h3 id="pt-pregunta">Por qué importa el presupuesto</h3><p class="resumen">Quién llega a la fila del presupuesto, quién no, y qué necesita una política para funcionar.</p></div><ol class="secuencia"><li class="fila-c" id="c1" data-n="1" data-dia="2027-03-24" data-estado="toca"><p class="f"><b>24</b><small>mar</small></p><div class="cuerpo"><p class="meta"><span class="estado">Te toca · </span>Clase 1 · Por qué importa el presupuesto</p><h4>¿Qué tiene que ver el presupuesto con la vida de un hogar pobre?</h4><p class="haces">Analizas un caso con el triángulo estratégico y decides qué vértice falla.</p><p class="mats"><a class="chip" href="../triangulo-estrategico/triangulo-estrategico.html"><small>Guía</small> Una buena idea pública necesita apoyo y capacidad</a></p></div></li></ol></section><section class="parte-c" aria-labelledby="pt-decidir"><div class="parte-cab"><p class="cornisa">Parte 1</p><h3 id="pt-decidir">Decidir</h3><p class="resumen">Cuánto se puede gastar, cuánto cuesta lo que ya hacemos, qué queda para lo nuevo y cómo se asigna por resultados.</p></div><ol class="secuencia"><li class="fila-c" id="c2" data-n="2" data-dia="2027-03-31" data-estado="viene"><p class="f"><b>31</b><small>mar</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 2 · Cuánto puede gastar el Estado</p><h4>¿Cuánto puede gastar el Estado, y por qué no alcanza para todo?</h4><p class="haces">Haces de Consejo Fiscal y opinas si una propuesta de gasto cabe en las reglas.</p><p class="mats"><a class="chip" href="../reglas-fiscales/1990-y-las-reglas-fiscales.html"><small>Guía</small> 1990 y las reglas fiscales</a></p></div></li><li class="fila-c" id="c3" data-n="3" data-dia="2027-04-07" data-estado="viene"><p class="f"><b>7</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 3 · Cómo se reparte el presupuesto</p><h4>¿Cómo se reparte lo que hay, y qué queda para lo nuevo?</h4><p class="haces">Buscas en la Consulta Amigable cuánto cuesta continuar un servicio y cuánto queda para una prioridad.</p></div></li><li class="fila-c" id="c4" data-n="4" data-dia="2027-04-14" data-estado="viene"><p class="f"><b>14</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 4 · Del gasto al resultado</p><h4>¿Por qué presupuestar por resultados?</h4><p class="haces">Comparas modelos de presupuesto por resultados y reconoces un programa presupuestal por dentro.</p><p class="mats"><a class="chip" href="../presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html"><small>Guía</small> Qué es y de dónde viene el PPR</a></p></div></li></ol></section><section class="parte-c" aria-labelledby="pt-disenar"><div class="parte-cab"><p class="cornisa">Parte 2</p><h3 id="pt-disenar">Diseñar lo que funciona</h3><p class="resumen">El problema medido en personas, sus causas con evidencia, la intervención y cómo saber si avanza.</p></div><ol class="secuencia"><li class="fila-c" id="c5" data-n="5" data-dia="2027-04-21" data-estado="viene"><p class="f"><b>21</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 5 · La condición de interés</p><h4>¿Cuál es el problema, medido en personas?</h4><p class="haces">Defines la condición de interés del caso de la anemia y separas magnitud de causa.</p><p class="mats"><a class="chip" href="../condicion-de-interes/condicion-de-interes.html"><small>Guía</small> Todo programa empieza por un problema bien medido</a></p></div></li><li class="fila-c" id="c6" data-n="6" data-dia="2027-04-28" data-estado="viene"><p class="f"><b>28</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 6 · El modelo explicativo</p><h4>¿Qué lo causa, y cómo lo sabemos?</h4><p class="haces">Valoras el respaldo de cada relación causal y usas la IA para buscar evidencia, sin delegarle la lectura.</p><p class="mats"><a class="chip" href="../modelo-explicativo/cadena-desde-la-solucion.html"><small>Guía</small> La cadena parte del problema, no de la solución</a><a class="chip" href="../modelo-explicativo/revision-de-evidencia-con-ia.html"><small>Guía</small> La IA busca la evidencia; leerla y pesarla es tuyo</a></p></div></li><li class="fila-c" id="c7" data-n="7" data-dia="2027-05-05" data-estado="viene"><p class="f"><b>5</b><small>may</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 7 · Modelo prescriptivo y teoría de cambio</p><h4>¿Qué intervención lo cambia, y por qué camino?</h4><p class="haces">En tríos, eliges la intervención y escribes su teoría de cambio, distinguiendo producto de resultado.</p></div></li><li class="fila-e" data-dia="2027-05-05"><p class="f"><b>5</b><small>may</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Reporte parcial 1</h4></div></li><li class="fila-c" id="c8" data-n="8" data-dia="2027-05-12" data-estado="viene"><p class="f"><b>12</b><small>may</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 8 · Indicadores y costo-efectividad</p><h4>¿Cómo sabremos si avanza, y cuánto cuesta cada logro?</h4><p class="haces">Construyes indicadores con línea de base y meta, y comparas costo-efectividad.</p></div></li><li class="fila-s" data-dia="2027-05-19"><p class="f"><b>19</b><small>may</small></p><div class="cuerpo"><p class="meta">Semana de exámenes parciales</p><h4>No hay clase</h4></div></li><li class="fila-e" data-dia="2027-05-19"><p class="f"><b>19</b><small>may</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Reporte parcial 2</h4></div></li></ol></section><section class="parte-c" aria-labelledby="pt-saber"><div class="parte-cab"><p class="cornisa">Parte 3</p><h3 id="pt-saber">Saber si funciona</h3><p class="resumen">Cuándo un dato cambia conductas y qué pregunta responde cada evaluación.</p></div><ol class="secuencia"><li class="fila-c" id="c9" data-n="9" data-dia="2027-05-26" data-estado="viene"><p class="f"><b>26</b><small>may</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 9 · El seguimiento</p><h4>¿Cuándo un dato cambia conductas?</h4><p class="haces">Con los casos de Punjab y Semáforo Escuela, decides qué dato, en manos de quién, cambiaría lo que pasa.</p><p class="mats"><a class="chip" href="../seguimiento/lectura-barber-punjab.html"><small>Guía</small> Barber con lupa</a></p></div></li><li class="fila-c" id="c10" data-n="10" data-dia="2027-06-02" data-estado="viene"><p class="f"><b>2</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 10 · La evaluación</p><h4>¿Funcionó? Qué pregunta responde cada evaluación.</h4><p class="haces">Eliges la evaluación que responde cada pregunta de política y lees cómo se usan en el Perú.</p><p class="mats"><a class="chip" href="../evaluacion/evaluacion-de-impacto.html"><small>Guía</small> Evaluación de impacto</a></p></div></li><li class="fila-e" data-dia="2027-06-02"><p class="f"><b>2</b><small>jun</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Reporte parcial 3</h4></div></li></ol></section><section class="parte-c" aria-labelledby="pt-posible"><div class="parte-cab"><p class="cornisa">Parte 4</p><h3 id="pt-posible">Hacerlo posible</h3><p class="resumen">Quién puede vetarlo, cómo se gana el respaldo y quién lo opera, con qué.</p></div><ol class="secuencia"><li class="fila-c" id="c11" data-n="11" data-dia="2027-06-09" data-estado="viene"><p class="f"><b>9</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 11 · Legitimidad y apoyo</p><h4>¿Quién puede vetarlo, y cómo se gana el respaldo?</h4><p class="haces">Mapeas actores y vetos con la Ley 30288 y preparas cómo comunicar tu propuesta.</p></div></li><li class="fila-c" id="c12" data-n="12" data-dia="2027-06-16" data-estado="viene"><p class="f"><b>16</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 12 · Capacidad operativa</p><h4>¿Quién lo opera, y con qué?</h4><p class="haces">Revisas la capacidad operativa de Cuna Más y la de tu propuesta.</p></div></li></ol></section><section class="parte-c" aria-labelledby="pt-cierre"><div class="parte-cab"><p class="cornisa">Cierre</p><h3 id="pt-cierre">Tu propuesta</h3><p class="resumen">Lo real después de las herramientas, tu programa integrado y su sustentación.</p></div><ol class="secuencia"><li class="fila-c" id="c13" data-n="13" data-dia="2027-06-23" data-estado="viene"><p class="f"><b>23</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 13 · Documental «La Señal»</p><h4>¿Cómo se ve todo esto en la realidad?</h4><p class="haces">Ves el documental «La Señal» y lo analizas con las herramientas del curso (informe individual).</p></div></li><li class="fila-e" data-dia="2027-06-28"><p class="f"><b>28</b><small>jun</small></p><div class="cuerpo"><p class="meta">Entrega · individual</p><h4>Informe de análisis de caso: «La Señal»</h4></div></li><li class="fila-c" id="c14" data-n="14" data-dia="2027-06-30" data-estado="viene"><p class="f"><b>30</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 14 · Cierre y taller del trabajo final</p><h4>¿Tu propuesta resiste las preguntas?</h4><p class="haces">Integras tu programa en taller y lo pruebas con preguntas de otros grupos.</p></div></li><li class="fila-c" id="c15" data-n="15" data-dia="2027-07-07" data-estado="viene"><p class="f"><b>7</b><small>jul</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Sustentación · Sustentación del trabajo final</p><h4>Sustentación del trabajo final</h4><p class="haces">Presentas y defiendes la propuesta de tu grupo.</p><p class="mats"><a class="chip" href="../trabajo-final/trabajo-final-pautas-generales.pdf"><small>Pautas · PDF</small> Pautas del trabajo final</a></p></div></li><li class="fila-e" data-dia="2027-07-07"><p class="f"><b>7</b><small>jul</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Trabajo final</h4></div></li></ol></section>
+</section>
+
+<section class="evaluacion" id="evaluacion" aria-labelledby="t-ev">
+  <h2 id="t-ev" class="titular h2">Cómo se evalúa</h2>
+  <div class="barra-ev"><span class="r r-rp" style="flex:30"><b>30 %</b> Reportes parciales</span><span class="r r-pl" style="flex:10"><b>10 %</b> Participación con lecturas</span><span class="r r-ic" style="flex:10"><b>10 %</b> Informe de análisis de caso</span><span class="r r-tf" style="flex:50"><b>50 %</b> Trabajo final</span></div>
+  <ul class="detalle-ev"><li><b>Reportes parciales · 30 %</b> Tres reportes en grupo, 10 % cada uno</li><li><b>Participación con lecturas · 10 %</b> Ronda de lectura al inicio de cada clase; cuentan las tres mejores intervenciones</li><li><b>Informe de análisis de caso · 10 %</b> Individual, sobre el documental «La Señal»</li><li><b>Trabajo final · 50 %</b> Propuesta de un programa presupuestal: escrito y sustentación</li></ul>
+  <h3 class="sub-ev">La ronda de lectura</h3><ul class="ronda"><li>Hasta 10 minutos al inicio de cada clase.</li><li>Cuatro niveles: Domina, Leyó, En camino, Sin lectura.</li><li>Al menos tres intervenciones por alumno; cuentan las tres mejores.</li><li>Se pueden usar los apuntes a mano.</li><li>La nota se ve en PAIDEIA.</li></ul>
+  <form class="calc-c" id="calc" onsubmit="return false"><h3 class="sub-ev">Calcula tu nota</h3><div class="campos"><label>Reportes parciales <small>30 %</small><input type="text" inputmode="decimal" name="RP" autocomplete="off"></label><label>Participación con lecturas <small>10 %</small><input type="text" inputmode="decimal" name="PL" autocomplete="off"></label><label>Informe de análisis de caso <small>10 %</small><input type="text" inputmode="decimal" name="IC" autocomplete="off"></label><label>Trabajo final <small>50 %</small><input type="text" inputmode="decimal" name="TF" autocomplete="off"></label></div>
+  <p class="resultado" aria-live="polite">Promedio: <b id="prom">—</b></p><p class="fuente">La nota oficial es la del registro del curso, en PAIDEIA. De 0 a 20; se aprueba con 11.</p></form>
+</section>
+<section class="reglas-c" aria-labelledby="t-reglas">
+  <h2 id="t-reglas" class="titular h2">Reglas de clase</h2>
+  <ul class="lista-reglas"><li><b>Apuntes a mano</b><p>En clase se toman apuntes a mano, sin laptops ni tablets, salvo autorización o un ajuste razonable justificado. Un estudio encontró que escribir a mano favorece un procesamiento más profundo (Mueller y Oppenheimer, 2014); una réplica posterior no halló diferencias consistentes y concluye que aún es prematuro decidir qué método es mejor (Morehead, Dunlosky y Rawson, 2019). La regla también busca evitar las distracciones de las pantallas en el aula.</p></li><li><b>Celulares en la canasta</b><p>Al inicio de cada clase, los celulares se dejan en una canasta. Si se necesita atender una llamada, se sale del aula; una comunicación urgente se avisa al empezar.</p></li><li><b>Uso de IA declarado</b><p>La IA puede ser una herramienta de apoyo, pero no reemplaza el análisis que se evalúa. Cada entrega declara qué herramienta se usó y para qué; omitirlo es una falta a la integridad académica.</p></li><li><b>Asistencia</b><p>La asistencia puntual es obligatoria. Faltar al 30 % o más de las clases inhabilita para rendir la evaluación final.</p></li></ul>
+</section>
+
+</main>
+<footer class="envoltura pie">
+  <p>Gestión Financiera del Estado · Facultad de Gestión y Alta Dirección · PUCP</p>
+  <p>Contacto: <a href="mailto:jpsilva@pucp.edu.pe">jpsilva@pucp.edu.pe</a></p>
+  <p>Fuentes: organismos multilaterales, revistas indexadas y fuentes oficiales peruanas; lo que no tiene fuente verificada se marca «basado en razonamiento».</p>
+  <div class="pie-fin">
+    <p>Actualizado: 8 de diciembre de 2026.</p>
+    <button id="theme-btn" class="boton-tema" type="button">Tema</button>
+  </div>
+</footer>
+<script data-bv="nucleo/pagina.js" data-version="1.6.0">
+/* base-visual · núcleo · página (JS) — v1.6.0 (Etapa 4: suma Copiar; v1.4.0, el marco de un recurso y de una app)
+   Lo que hace una página del núcleo (un recurso o una app; skill recurso-interactivo). Cada parte no hace
+   nada si su pieza no está, y sin JS todo se ve y se usa igual (solo no se guarda nada):
+   - el botón «Tema» (#theme-btn): claro por defecto y el oscuro si la persona lo elige, recordado con la
+     misma clave que el deck (bv-tema), así que vale para todo lo publicado en el mismo sitio;
+   - la lista de control (.lista-control[data-lista]): guarda en el navegador lo marcado, con el nombre de
+     data-lista (único en la página), cuenta el avance en [data-avance] y --hecho, y lo desmarca todo con
+     un botón [data-desmarcar] (no data-reiniciar: ese es el de la pregunta);
+   - las pestañas de una app ([role="tablist"] con [role="tab"][aria-controls]): muestran el panel de la
+     elegida y ocultan los demás (sin JS se ven todos);
+   - (v1.6.0) copiar (.copiar con un botón [data-copiar], el id de su <pre>): copia el texto al portapapeles y lo
+     dice en .hecho («Copiado»); si el navegador no deja, lo selecciona y lo dice. Antes, cada recurso traía este
+     script en su plantilla. */
+(function () {
+  'use strict';
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+  function leer(clave) { try { return localStorage.getItem(clave); } catch (e) { return null; } }
+  function guardar(clave, valor) {
+    try { if (valor === null) localStorage.removeItem(clave); else localStorage.setItem(clave, valor); } catch (e) {}
+  }
+  function todos(sel, dentro) { return Array.prototype.slice.call((dentro || document).querySelectorAll(sel)); }
+
+  // el tema
+  raiz.setAttribute('data-theme', leer('bv-tema') === 'dark' ? 'dark' : 'light');
+  var botonTema = document.getElementById('theme-btn');
+  function rotularTema() {
+    botonTema.textContent = raiz.getAttribute('data-theme') === 'dark' ? 'Tema claro' : 'Tema oscuro';
+  }
+  if (botonTema) {
+    botonTema.addEventListener('click', function () {
+      var t = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      raiz.setAttribute('data-theme', t);
+      guardar('bv-tema', t);
+      rotularTema();
+    });
+    rotularTema();
+  }
+
+  // la lista de control
+  todos('.lista-control[data-lista]').forEach(function (lista) {
+    var clave = 'bv-lista:' + location.pathname + ':' + lista.getAttribute('data-lista');
+    var casillas = todos('input[type="checkbox"]', lista);
+    var avance = lista.querySelector('[data-avance]');
+    var marcadas = [];
+    try { marcadas = JSON.parse(leer(clave) || '[]'); } catch (e) {}
+    casillas.forEach(function (c, i) { if (marcadas.indexOf(i) !== -1) c.checked = true; });
+    function contar(guardando) {
+      var hechas = casillas.filter(function (c) { return c.checked; }).length;
+      if (avance) avance.textContent = hechas + ' de ' + casillas.length;
+      lista.style.setProperty('--hecho', casillas.length ? hechas / casillas.length : 0);
+      if (guardando) {
+        var lo = [];
+        casillas.forEach(function (c, i) { if (c.checked) lo.push(i); });
+        guardar(clave, lo.length ? JSON.stringify(lo) : null);
+      }
+    }
+    casillas.forEach(function (c) { c.addEventListener('change', function () { contar(true); }); });
+    todos('[data-desmarcar]', lista).forEach(function (b) {
+      b.addEventListener('click', function () {
+        casillas.forEach(function (c) { c.checked = false; });
+        contar(true);
+      });
+    });
+    contar(false);
+  });
+
+  // las pestañas
+  todos('[role="tablist"]').forEach(function (grupo) {
+    var pestanas = todos('[role="tab"][aria-controls]', grupo);
+    function elegir(p) {
+      pestanas.forEach(function (o) {
+        var si = o === p;
+        o.setAttribute('aria-selected', si ? 'true' : 'false');
+        o.tabIndex = si ? 0 : -1;
+        var panel = document.getElementById(o.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !si;
+      });
+    }
+    pestanas.forEach(function (p, i) {
+      p.addEventListener('click', function () { elegir(p); });
+      p.addEventListener('keydown', function (ev) {
+        var paso = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (!paso) return;
+        var otra = pestanas[(i + paso + pestanas.length) % pestanas.length];
+        elegir(otra);
+        otra.focus();
+      });
+    });
+    var elegida = pestanas.filter(function (p) { return p.getAttribute('aria-selected') === 'true'; })[0] || pestanas[0];
+    if (elegida) elegir(elegida);
+  });
+
+  // copiar
+  todos('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = document.getElementById(b.getAttribute('data-copiar'));
+      if (!pre) return;
+      var hecho = b.parentNode.querySelector('.hecho');
+      function dijo(t) { if (hecho) hecho.textContent = t; }
+      function seleccionar() {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        dijo('Seleccionado: cópialo con Ctrl+C');
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { dijo('Copiado'); }, seleccionar);
+      } else { seleccionar(); }
+    });
+  });
+})();
+</script>
+<script>
+/* El estado según la fecha: antes del ciclo, en ciclo o después; la sesión que viene, las próximas entregas y
+   la unidad abierta. Sin JS queda el estado de la fecha de construcción. ?fecha=AAAA-MM-DD para revisar. */
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search).get('fecha');
+  var d = new Date();
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  var hoy = q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+  var raiz = document.documentElement;
+  var inicio = raiz.getAttribute('data-inicio'), fin = raiz.getAttribute('data-fin');
+  var fase = hoy < inicio ? 'antes' : (hoy > fin ? 'despues' : 'ciclo');
+  raiz.classList.remove('fase-antes', 'fase-ciclo', 'fase-despues');
+  raiz.classList.add('fase-' + fase);
+  var vigente = null;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-desde]'), function (s) {
+    var es = s.getAttribute('data-desde') <= hoy && hoy <= s.getAttribute('data-hasta');
+    s.hidden = !es;
+    if (es) vigente = s;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tope]'), function (bloque) {
+    var n = 0, tope = +bloque.getAttribute('data-tope');
+    Array.prototype.forEach.call(bloque.querySelectorAll('[data-entrega]'), function (e) {
+      var mostrar = e.getAttribute('data-entrega') >= hoy && n < tope;
+      if (mostrar) n++;
+      e.hidden = !mostrar;
+    });
+  });
+})();
+
+document.documentElement.classList.add('js');
+var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  var els = document.querySelectorAll('.revela, [data-al-ver]');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visto'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+  }, { threshold: .25 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+(function () {
+  var p = new URLSearchParams(location.search).get('fecha');
+  var hoy = p ? new Date(p + 'T12:00:00') : new Date();
+  var iso = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+  var TOTAL = 15;
+  var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+  var DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function larga(s) { var d = new Date(s + 'T12:00:00'); return DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()]; }
+  function quien(n) { return n === TOTAL ? 'la sustentación' : 'la clase ' + n; }
+  function faltan(f) { var d = Math.round((new Date(f + 'T12:00:00') - hoy) / 864e5); return d > 1 ? 'faltan ' + d + ' días' : d === 1 ? 'mañana' : d === 0 ? 'hoy' : 'ya pasó'; }
+  /* qué toca: la próxima clase y la próxima entrega */
+  var filas = Array.prototype.slice.call(document.querySelectorAll('.fila-c'));
+  var toca = filas.find(function (li) { return li.dataset.dia >= iso; });
+  var tocaN = toca ? +toca.dataset.n : 0;
+  filas.forEach(function (li) {
+    var e = li.dataset.dia < iso ? 'dictada' : (li === toca ? 'toca' : 'viene');
+    li.dataset.estado = e; li.querySelector('.estado').textContent = e === 'dictada' ? 'Dictada · ' : e === 'toca' ? 'Te toca · ' : '';
+  });
+  var cuadros = Array.prototype.slice.call(document.querySelectorAll('.cuadros-c li'));
+  cuadros.forEach(function (c) { c.dataset.estado = c.dataset.dia < iso ? 'dictada' : (+c.dataset.n === tocaN ? 'toca' : 'viene'); });
+  var primera = filas.length ? filas[0].dataset.dia : '';
+  var lunes = new Date(primera + 'T12:00:00'); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+  var tt = document.querySelector('.toca-txt');
+  if (tt) tt.textContent = !toca ? 'Las ' + TOTAL + ' clases ya se dictaron' : (hoy >= lunes ? 'Te toca ' + quien(tocaN) + ', el ' + larga(toca.dataset.dia) : 'Empieza el ' + larga(primera));
+  document.querySelectorAll('.viene-c').forEach(function (a) { a.hidden = !(a.dataset.desde <= iso && iso <= a.dataset.hasta); });
+  var proxE = null;
+  document.querySelectorAll('.prox-ent li[data-fecha]').forEach(function (li) {
+    var es = !proxE && li.dataset.fecha >= iso; if (es) proxE = li.dataset.fecha;
+    li.hidden = !es; if (es) li.querySelector('.faltan').textContent = faltan(li.dataset.fecha);
+  });
+  var sinEnt = document.querySelector('.prox-ent .sin-ent'); if (sinEnt) sinEnt.hidden = !!proxE;
+  document.querySelectorAll('.lista-hitos li').forEach(function (li) {
+    li.classList.toggle('toca', li.dataset.fecha === proxE); li.classList.toggle('pasada', li.dataset.fecha < iso);
+    li.querySelector('.faltan').textContent = faltan(li.dataset.fecha);
+  });
+  /* calendario */
+  var dia = document.querySelector('.dia[data-fecha="' + iso + '"]'); if (dia) dia.classList.add('hoy');
+  document.querySelectorAll('.dia.clase').forEach(function (d) { d.classList.toggle('toca', !!toca && d.dataset.fecha === toca.dataset.dia); });
+  document.querySelectorAll('.c-ent').forEach(function (c) { c.classList.toggle('toca', c.dataset.fecha === proxE); });
+  var meses = Array.prototype.slice.call(document.querySelectorAll('.mes'));
+  var ver = toca ? new Date(toca.dataset.dia + 'T12:00:00') : hoy;
+  var k = meses.findIndex(function (m) { return +m.dataset.mes === ver.getMonth() + 1; });
+  if (k < 0) k = toca ? 0 : meses.length - 1;
+  var ant = document.getElementById('mes-ant'), sig = document.getElementById('mes-sig');
+  function ir(n) { k = Math.max(0, Math.min(meses.length - 1, n)); meses.forEach(function (m, j) { m.classList.toggle('activo', j === k); }); ant.disabled = k === 0; sig.disabled = k === meses.length - 1; }
+  ant.addEventListener('click', function () { ir(k - 1); }); sig.addEventListener('click', function () { ir(k + 1); });
+  ir(k);
+  /* la línea de 15: el marco sigue la clase que estás viendo */
+  var linea = document.querySelector('.linea-c'), vt = document.querySelector('.viendo-txt'), sec = document.querySelector('.las-clases');
+  function alto() { if (linea) document.documentElement.style.setProperty('--alto-linea', linea.offsetHeight + 'px'); }
+  alto(); window.addEventListener('resize', alto);
+  var actual = 0, pendiente = false;
+  function mira() {
+    pendiente = false;
+    var tope = (linea ? linea.getBoundingClientRect().bottom : 0) + window.innerHeight * 0.2, n = 0;
+    var r = sec.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) filas.forEach(function (li) { if (li.getBoundingClientRect().top <= tope) n = +li.dataset.n; });
+    if (n === actual) return; actual = n;
+    cuadros.forEach(function (c) { c.classList.toggle('viendo', +c.dataset.n === n); });
+    vt.textContent = n ? 'Estás viendo ' + quien(n) : '';
+  }
+  window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(mira); } }, { passive: true });
+  mira();
+  cuadros.forEach(function (c) {
+    c.querySelector('a').addEventListener('click', function (e) {
+      var f = document.getElementById('c' + c.dataset.n); if (!f) return;
+      e.preventDefault(); f.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', '#c' + c.dataset.n);
+    });
+  });
+  /* calculadora */
+  var calc = document.getElementById('calc');
+  if (calc) calc.addEventListener('input', function () {
+    var s = 0, w = 0;
+    calc.querySelectorAll('input').forEach(function (i) {
+      var v = parseFloat(i.value.replace(',', '.')), peso = parseFloat(i.parentNode.querySelector('small').textContent);
+      if (!isNaN(v) && v >= 0 && v <= 20) { s += v * peso; w += peso; }
+    });
+    document.getElementById('prom').textContent = w ? (s / w).toFixed(2).replace('.', ',') + (w < 100 ? ' (con ' + w + ' % ingresado)' : '') : '—';
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El profesor · GEP201</title>
-<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): sesiones, materiales y evaluación del curso.">
+<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): clases, materiales y evaluación del curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style data-bv="nucleo/tokens.css" data-version="1.3.0">
 /* base-visual · núcleo · tokens — v1.3.0 (sin cambio de valores: el ritmo de la escala de sala, en un comentario)
    El contrato: los componentes y el motor SOLO leen estas variables (PLAN §2.3).
@@ -252,7 +252,7 @@ body { font-feature-settings: "tnum" 0; }
 .envoltura { max-width: var(--ancho); margin-inline: auto; padding-inline: var(--canal); }
 
 /* Saltar al contenido: invisible hasta que llega el foco del teclado */
-.saltar { position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
+.saltar { display: inline-flex; align-items: center; min-height: var(--tap); position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
 .saltar:focus { top: var(--space-2); }
 
 /* La cabecera: una sola línea en cualquier ancho (marca a la izquierda, las tres secciones a la derecha). No es
@@ -263,6 +263,12 @@ body { font-feature-settings: "tnum" 0; }
 .barra nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
 .barra nav a:hover { border-bottom-color: var(--mark); }
 .barra nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 500; }
+/* En 320 px (iPhone SE) las tres secciones no caben con la marca grande: se achican la marca y los espacios */
+@media (max-width: 23rem) {
+  .barra { gap: var(--space-2); }
+  .marca { font-size: var(--step-0); }
+  .barra nav { gap: 0 var(--space-2); }
+}
 
 /* El pie: quién, contacto, la regla de fuentes, la fecha y el tema (se elige una vez; por eso vive aquí y no
    en la cabecera) */
@@ -275,9 +281,8 @@ body { font-feature-settings: "tnum" 0; }
 /* Utilidades de texto */
 .mono.mono { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .02em; }
 .suave { color: var(--ink-soft); }
-a.flecha { text-decoration: none; font-weight: 700; }
-a.flecha::after { content: " →"; }
-a.flecha:hover { text-decoration: underline; }
+/* Sin flecha: la navegación se dice con palabras (firma F3; puerta del 2026-12-08) */
+a.flecha { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 
 [hidden] { display: none !important; }
@@ -353,17 +358,16 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .avance { margin: 0 0 var(--space-2); }
 .avance p { margin: 0 0 var(--space-2); font-weight: 700; max-width: none; }
 .tramos { list-style: none; display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 0; padding: 0; max-width: 46rem; }
-.tramos li { margin: 0; }
-.tramos a { display: block; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
-.tramos a[data-estado="dictada"] { background: var(--ink); }
-.tramos a[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
+.tramos li { margin: 0; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.tramos li[data-estado="dictada"] { background: var(--ink); }
+.tramos li[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
 .estado { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .04em; color: var(--ink-soft); }
 [data-estado="proxima"] .estado { color: var(--accent-ink); font-weight: 500; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; max-width: none; }
 .chips li { margin: 0; }
 .chips a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-size: var(--size-meta); }
 .chips a:hover { border-color: var(--ink); }
-.chips small { font-family: var(--font-mono); color: var(--ink-soft); }
+.chips small { font-family: var(--font-mono); font-size: 1em; color: var(--ink-soft); }
 .chips .aviso { font-size: var(--size-meta); color: var(--ink-soft); align-self: center; }
 .sum-unidad { margin-top: var(--space-5); }
 .sum-unidad > h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; margin: 0; padding-bottom: var(--space-1); border-bottom: 2px solid var(--ink); }
@@ -375,7 +379,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .fila .cuerpo b { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
 .fila .cuerpo p { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: 60ch; }
 .fila[data-estado="dictada"] .num, .fila[data-estado="dictada"] .cuerpo b { color: var(--ink-soft); }
-.fila[data-estado="proxima"] { background: var(--surface); box-shadow: inset 4px 0 0 var(--accent); padding-left: var(--space-3); }
+.fila[data-estado="proxima"] { background: var(--surface); outline: 2px solid var(--ink); outline-offset: -2px; padding-inline: var(--space-3); }
 .fila.otra .num { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--accent-ink); padding-top: .2em; }
 .fila.otra .cuerpo b { font-family: inherit; font-size: 1rem; }
 .fila.sin-clase .cuerpo b { font-weight: 400; color: var(--ink-soft); }
@@ -389,10 +393,11 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .escribeme h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
 .escribeme p { margin: 0 0 var(--space-3); max-width: 40ch; }
 .acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.boton { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); text-decoration: none; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 var(--space-5); font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); text-decoration: none; }
 .boton:hover { background: var(--accent); border-color: var(--accent); }
-.boton.secundario { color: var(--ink); background: transparent; }
-.boton.secundario:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.boton.secundario { color: var(--ink); background: transparent; border-color: var(--mark); }
+.boton.secundario:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+.boton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .perfil { display: grid; gap: var(--space-5); align-items: end; }
 .perfil img { display: block; width: 100%; max-width: 20rem; height: auto; border: 2px solid var(--ink); }
 .perfil p { margin: 0 0 var(--space-3); max-width: 56ch; }
@@ -420,8 +425,10 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .cab-pagina .entrada { font-size: var(--step-1); max-width: 52ch; margin: 0; }
 .seccion { padding-top: var(--space-7); }
 .seccion > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.1; margin: var(--space-1) 0 var(--space-4); max-width: 30ch; }
-.resultados { margin: 0; padding-left: 1.4em; max-width: 60ch; }
-.resultados li { margin: 0 0 var(--space-3); }
+.resultados { list-style: none; margin: 0; padding: 0; max-width: none; counter-reset: res; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.resultados li { margin: 0; counter-increment: res; border-top: 2px solid var(--ink); padding-top: var(--space-3); display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 var(--space-3); }
+.resultados li::before { content: counter(res); grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; }
+.resultados li p { margin: 0 0 var(--space-1); }
 .resultados details { font-size: var(--size-meta); color: var(--ink-soft); }
 .resultados summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
 .barras { list-style: none; margin: 0; padding: 0; max-width: 46rem; display: grid; gap: var(--space-3); }
@@ -432,16 +439,25 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .fichas li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-3); }
 .fichas b { display: block; font-family: var(--font-display); font-size: var(--step-1); margin-bottom: var(--space-2); }
 .fichas p { margin: 0; }
-.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); margin-top: var(--space-4); }
+.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); }
 .calc .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
 .calc label { display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--size-meta); }
-.calc input { min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
+.calc input { width: 100%; min-width: 0; box-sizing: border-box; min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
 .calc output { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); }
 .calc p { margin: 0; }
 .refs { list-style: none; margin: 0; padding: 0; max-width: 66ch; }
 .refs li { margin: 0 0 var(--space-3); padding-left: 2em; text-indent: -2em; }
 .refs a, .fuente a { overflow-wrap: anywhere; }
 .lista { max-width: 66ch; }
+.unidades-curso { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.unidades-curso li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.unidades-curso a { display: flex; gap: var(--space-3); align-items: baseline; font-weight: 700; min-height: var(--tap); align-items: center; }
+.unidades-curso .rom { font-family: var(--font-display); font-weight: 800; min-width: 2.6ch; color: var(--ink); }
+.cuadros { display: flex; gap: 3px; }
+.cuadros i { display: block; width: 2.2rem; height: 14px; background: var(--ink); }
+.pasos { list-style: none; margin: 0; padding: 0; max-width: 52rem; display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); counter-reset: paso; }
+.pasos li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-2); counter-increment: paso; }
+.pasos li::before { content: counter(paso, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent-ink); margin-bottom: var(--space-1); }
 @media (min-width: 48rem) {
   .portada { grid-template-columns: 2fr 1fr; align-items: start; }
   .entradas { grid-template-columns: repeat(2, 1fr); }
@@ -449,6 +465,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   .entradas a:first-child { border-left: 0; padding-left: 0; }
   .cifra-banda { grid-template-columns: 1.3fr 1fr; }
   .fichas { grid-template-columns: repeat(2, 1fr); }
+  .unidades-curso li { grid-template-columns: minmax(0, 1fr) 13rem 9rem; align-items: center; gap: var(--space-4); }
   .fila { grid-template-columns: 3.4rem 8.5rem 1fr; grid-template-areas: "num fecha cuerpo"; align-items: baseline; }
   .fila .fecha { flex-direction: column; }
   .perfil { grid-template-columns: minmax(14rem, 20rem) 1fr; }
@@ -456,13 +473,14 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 }
 @media (min-width: 52rem) { .semana { grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-6); } }
 
+
 </style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="envoltura barra">
   <a class="marca" href="../index.html">GEP201</a>
-  <nav aria-label="Secciones"><a href="../sesiones/index.html">Sesiones</a><a href="../curso/index.html">El curso</a><a href="../profesor/index.html" aria-current="page">El profesor</a></nav>
+  <nav aria-label="Secciones"><a href="../curso/index.html">El curso</a><a href="../clases/index.html">Clases</a><a href="../profesor/index.html" aria-current="page">El profesor</a></nav>
 </header>
 <main class="envoltura" id="contenido">
   <header class="cab-pagina perfil">
@@ -479,13 +497,13 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   <section class="seccion" aria-labelledby="t-proy">
     <p class="mono suave">Lo que diseñó, creó o condujo</p>
     <h2 id="t-proy">Proyectos seleccionados</h2>
-    <ol class="proy-lista"><li><span class="cuando">2010–2011</span><div><h3>Dirección de Calidad del Gasto</h3><p class="rol">La instaló y la dirigió · Ministerio de Economía y Finanzas</p><p class="dato"><b>1.ª</b> unidad del MEF dedicada al desempeño presupuestal</p><p>Desarrolló las metodologías de evaluación de programas presupuestales e impulsó el Presupuesto por Resultados como criterio para planificar y financiar.</p><p class="fuente">Se estudia en las sesiones <a href="../sesiones/index.html#s4">4</a> y <a href="../sesiones/index.html#s10">10</a>.</p></div></li><li><span class="cuando">2010–2011</span><div><h3>Plan de Incentivos a la Mejora de la Gestión Municipal</h3><p class="rol">Coordinó su diseño · Ministerio de Economía y Finanzas</p><p class="dato"><b>S/ 2 600 millones</b> transferidos a los 1 834 municipios del país</p><p>Cada municipio recibía los recursos al cumplir metas de gestión.</p><p class="fuente">Se estudia en la sesión <a href="../sesiones/index.html#s9">9</a>.</p></div></li><li><span class="cuando">2011–2013</span><div><h3>Creación del MIDIS e «Incluir para Crecer»</h3><p class="rol">Parte del equipo fundador; viceministro de Políticas y Evaluación Social · Ministerio de Desarrollo e Inclusión Social</p><p>La estrategia «Incluir para Crecer» orientó la política social por ciclo de vida.</p></div></li><li><span class="cuando">2011–2013</span><div><h3>Fondo de Estímulo al Desempeño (FED)</h3><p class="rol">Lo lanzó como viceministro · Ministerio de Desarrollo e Inclusión Social</p><p class="dato"><b>S/ 100 millones</b> en nueve regiones</p><p>Fondo para mejorar la gestión del desarrollo infantil en las regiones.</p><p class="fuente">Se estudia en la sesión <a href="../sesiones/index.html#s9">9</a>.</p></div></li><li><span class="cuando">2011–2013</span><div><h3>Comisión Quipu</h3><p class="rol">La creó, con IPA y J-PAL · Ministerio de Desarrollo e Inclusión Social</p><p>Para incorporar evaluación rigurosa y evidencia al diseño de las políticas sociales.</p><p class="fuente">Se estudia en la sesión <a href="../sesiones/index.html#s10">10</a>.</p></div></li><li><span class="cuando">2013–2014</span><div><h3>Semáforo Escuela y Compromisos de Desempeño</h3><p class="rol">Los implementó · Ministerio de Educación</p><p class="dato"><b>5 000</b> escuelas monitoreadas</p><p>Monitoreo de escuelas y recursos condicionados a metas (S/ 154 millones; 3 113 docentes de inicial para 63 000 niños).</p><p class="fuente">Se estudia en la sesión <a href="../sesiones/index.html#s9">9</a>.</p></div></li><li><span class="cuando">2014–2016</span><div><h3>Expansión de PRONABEC</h3><p class="rol">Viceministro de Gestión Institucional · Ministerio de Educación</p><p class="dato"><b>61 000</b> becarios</p><p>Becas con presencia en el 100 % de las provincias y el 89 % de los distritos.</p></div></li><li><span class="cuando">2020</span><div><h3>Índice nacional de tala ilegal</h3><p class="rol">Lo implementó como director país del Programa Forest · USAID / Servicio Forestal de los Estados Unidos</p><p class="dato"><b>37 %</b> de la madera, de origen ilegal</p><p>Insumo para nuevas políticas públicas. El programa reactivó además 686 000 ha de concesiones forestales en Loreto y Ucayali.</p></div></li><li><span class="cuando">2024–2025</span><div><h3>Programa Presupuestal de Fiscalización Ambiental</h3><p class="rol">Lo diseñó · OEFA</p><p class="dato"><b>25</b> entidades diagnosticadas</p><p>Con el Ministerio del Ambiente, el MEF y un diagnóstico de las entidades de fiscalización regionales y municipales; el ministro del Ambiente anunció su creación.</p><p class="fuente">Se estudia en las sesiones <a href="../sesiones/index.html#s5">5</a>, <a href="../sesiones/index.html#s6">6</a>, <a href="../sesiones/index.html#s7">7</a> y <a href="../sesiones/index.html#s8">8</a>.</p></div></li><li><span class="cuando">2025–hoy</span><div><h3>Laboratorios de Innovación para la Empleabilidad</h3><p class="rol">Los conduce · PUCP, Vicerrectorado Académico</p><p class="dato"><b>951</b> matrículas en el Summer School 2026</p><p>Regla de asignación de vacantes por mérito y gestión por resultados con 12 indicadores. Matrículas del Summer School 2026, frente a 405 en 2025.</p></div></li></ol>
+    <ol class="proy-lista"><li><span class="cuando">2010–2011</span><div><h3>Dirección de Calidad del Gasto</h3><p class="rol">La instaló y la dirigió · Ministerio de Economía y Finanzas</p><p class="dato"><b>1.ª</b> unidad del MEF dedicada al desempeño presupuestal</p><p>Desarrolló las metodologías de evaluación de programas presupuestales e impulsó el Presupuesto por Resultados como criterio para planificar y financiar.</p><p class="fuente">Se estudia en las clases <a href="../clases/index.html#c4">4</a> y <a href="../clases/index.html#c10">10</a>.</p></div></li><li><span class="cuando">2010–2011</span><div><h3>Plan de Incentivos a la Mejora de la Gestión Municipal</h3><p class="rol">Coordinó su diseño · Ministerio de Economía y Finanzas</p><p class="dato"><b>S/ 2 600 millones</b> transferidos a los 1 834 municipios del país</p><p>Cada municipio recibía los recursos al cumplir metas de gestión.</p><p class="fuente">Se estudia en la clase <a href="../clases/index.html#c9">9</a>.</p></div></li><li><span class="cuando">2011–2013</span><div><h3>Creación del MIDIS e «Incluir para Crecer»</h3><p class="rol">Parte del equipo fundador; viceministro de Políticas y Evaluación Social · Ministerio de Desarrollo e Inclusión Social</p><p>La estrategia «Incluir para Crecer» orientó la política social por ciclo de vida.</p></div></li><li><span class="cuando">2011–2013</span><div><h3>Fondo de Estímulo al Desempeño (FED)</h3><p class="rol">Lo lanzó como viceministro · Ministerio de Desarrollo e Inclusión Social</p><p class="dato"><b>S/ 100 millones</b> en nueve regiones</p><p>Fondo para mejorar la gestión del desarrollo infantil en las regiones.</p><p class="fuente">Se estudia en la clase <a href="../clases/index.html#c9">9</a>.</p></div></li><li><span class="cuando">2011–2013</span><div><h3>Comisión Quipu</h3><p class="rol">La creó, con IPA y J-PAL · Ministerio de Desarrollo e Inclusión Social</p><p>Para incorporar evaluación rigurosa y evidencia al diseño de las políticas sociales.</p><p class="fuente">Se estudia en la clase <a href="../clases/index.html#c10">10</a>.</p></div></li><li><span class="cuando">2013–2014</span><div><h3>Semáforo Escuela y Compromisos de Desempeño</h3><p class="rol">Los implementó · Ministerio de Educación</p><p class="dato"><b>5 000</b> escuelas monitoreadas</p><p>Monitoreo de escuelas y recursos condicionados a metas (S/ 154 millones; 3 113 docentes de inicial para 63 000 niños).</p><p class="fuente">Se estudia en la clase <a href="../clases/index.html#c9">9</a>.</p></div></li><li><span class="cuando">2014–2016</span><div><h3>Expansión de PRONABEC</h3><p class="rol">Viceministro de Gestión Institucional · Ministerio de Educación</p><p class="dato"><b>61 000</b> becarios</p><p>Becas con presencia en el 100 % de las provincias y el 89 % de los distritos.</p></div></li><li><span class="cuando">2020</span><div><h3>Índice nacional de tala ilegal</h3><p class="rol">Lo implementó como director país del Programa Forest · USAID / Servicio Forestal de los Estados Unidos</p><p class="dato"><b>37 %</b> de la madera, de origen ilegal</p><p>Insumo para nuevas políticas públicas. El programa reactivó además 686 000 ha de concesiones forestales en Loreto y Ucayali.</p></div></li><li><span class="cuando">2025–hoy</span><div><h3>Laboratorios de Innovación para la Empleabilidad</h3><p class="rol">Los conduce · PUCP, Vicerrectorado Académico</p><p class="dato"><b>951</b> matrículas en el Summer School 2026</p><p>Regla de asignación de vacantes por mérito y gestión por resultados con 12 indicadores. Matrículas del Summer School 2026, frente a 405 en 2025.</p></div></li></ol>
   </section>
 
   <section class="seccion" aria-labelledby="t-tray">
     <p class="mono suave">Trayectoria</p>
     <h2 id="t-tray">Cargos principales</h2>
-    <ol class="trayecto"><li><span class="cuando">2025–hoy</span><span><b>Jefe del Proyecto de Laboratorios de Innovación para la Empleabilidad</b><span>PUCP, Vicerrectorado Académico</span></span></li><li><span class="cuando">2022–2025</span><span><b>Gerente de Proyectos</b><span>PUCP, vicerrectorados Administrativo y Académico</span></span></li><li><span class="cuando">2024–2025</span><span><b>Consultor: diseño del Programa Presupuestal de Fiscalización Ambiental</b><span>OEFA</span></span></li><li><span class="cuando">2019–2022</span><span><b>Director país del Programa Forest</b><span>USAID / Servicio Forestal de los Estados Unidos</span></span></li><li><span class="cuando">2017–2018</span><span><b>Gerente de Proyecto de Sostenibilidad y Desarrollo</b><span>Hortifrut-Tal</span></span></li><li><span class="cuando">2014–2016</span><span><b>Viceministro de Gestión Institucional</b><span>Ministerio de Educación</span></span></li><li><span class="cuando">2013–2014</span><span><b>Secretario de Planificación Estratégica</b><span>Ministerio de Educación</span></span></li><li><span class="cuando">2011–2013</span><span><b>Viceministro de Políticas y Evaluación Social; parte del equipo fundador</b><span>Ministerio de Desarrollo e Inclusión Social</span></span></li><li><span class="cuando">2010–2011</span><span><b>Director de Calidad del Gasto</b><span>Ministerio de Economía y Finanzas</span></span></li><li><span class="cuando">2003–2010</span><span><b>Coordinador técnico (DGPP y DGPM)</b><span>Ministerio de Economía y Finanzas</span></span></li></ol>
+    <ol class="trayecto"><li><span class="cuando">2025–hoy</span><span><b>Jefe del Proyecto de Laboratorios de Innovación para la Empleabilidad</b><span>PUCP, Vicerrectorado Académico</span></span></li><li><span class="cuando">2022–2025</span><span><b>Gerente de Proyectos</b><span>PUCP, vicerrectorados Administrativo y Académico</span></span></li><li><span class="cuando">2019–2022</span><span><b>Director país del Programa Forest</b><span>USAID / Servicio Forestal de los Estados Unidos</span></span></li><li><span class="cuando">2017–2018</span><span><b>Gerente de Proyecto de Sostenibilidad y Desarrollo</b><span>Hortifrut-Tal</span></span></li><li><span class="cuando">2014–2016</span><span><b>Viceministro de Gestión Institucional</b><span>Ministerio de Educación</span></span></li><li><span class="cuando">2013–2014</span><span><b>Secretario de Planificación Estratégica</b><span>Ministerio de Educación</span></span></li><li><span class="cuando">2011–2013</span><span><b>Viceministro de Políticas y Evaluación Social; parte del equipo fundador</b><span>Ministerio de Desarrollo e Inclusión Social</span></span></li><li><span class="cuando">2010–2011</span><span><b>Director de Calidad del Gasto</b><span>Ministerio de Economía y Finanzas</span></span></li><li><span class="cuando">2003–2010</span><span><b>Coordinador técnico (DGPP y DGPM)</b><span>Ministerio de Economía y Finanzas</span></span></li></ol>
     <h3>Formación</h3>
     <ul class="lista"><li>Master of Public Policy, Columbia University (SIPA), 2002.</li><li>Economista, Pontificia Universidad Católica del Perú.</li></ul>
   </section>

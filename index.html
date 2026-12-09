@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GEP201 · Gestión Financiera del Estado · PUCP</title>
-<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): sesiones, materiales y evaluación del curso.">
+<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): clases, materiales y evaluación del curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style data-bv="nucleo/tokens.css" data-version="1.3.0">
 /* base-visual · núcleo · tokens — v1.3.0 (sin cambio de valores: el ritmo de la escala de sala, en un comentario)
    El contrato: los componentes y el motor SOLO leen estas variables (PLAN §2.3).
@@ -252,7 +252,7 @@ body { font-feature-settings: "tnum" 0; }
 .envoltura { max-width: var(--ancho); margin-inline: auto; padding-inline: var(--canal); }
 
 /* Saltar al contenido: invisible hasta que llega el foco del teclado */
-.saltar { position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
+.saltar { display: inline-flex; align-items: center; min-height: var(--tap); position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
 .saltar:focus { top: var(--space-2); }
 
 /* La cabecera: una sola línea en cualquier ancho (marca a la izquierda, las tres secciones a la derecha). No es
@@ -263,6 +263,12 @@ body { font-feature-settings: "tnum" 0; }
 .barra nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
 .barra nav a:hover { border-bottom-color: var(--mark); }
 .barra nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 500; }
+/* En 320 px (iPhone SE) las tres secciones no caben con la marca grande: se achican la marca y los espacios */
+@media (max-width: 23rem) {
+  .barra { gap: var(--space-2); }
+  .marca { font-size: var(--step-0); }
+  .barra nav { gap: 0 var(--space-2); }
+}
 
 /* El pie: quién, contacto, la regla de fuentes, la fecha y el tema (se elige una vez; por eso vive aquí y no
    en la cabecera) */
@@ -275,9 +281,8 @@ body { font-feature-settings: "tnum" 0; }
 /* Utilidades de texto */
 .mono.mono { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .02em; }
 .suave { color: var(--ink-soft); }
-a.flecha { text-decoration: none; font-weight: 700; }
-a.flecha::after { content: " →"; }
-a.flecha:hover { text-decoration: underline; }
+/* Sin flecha: la navegación se dice con palabras (firma F3; puerta del 2026-12-08) */
+a.flecha { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 
 [hidden] { display: none !important; }
@@ -353,17 +358,16 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .avance { margin: 0 0 var(--space-2); }
 .avance p { margin: 0 0 var(--space-2); font-weight: 700; max-width: none; }
 .tramos { list-style: none; display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 0; padding: 0; max-width: 46rem; }
-.tramos li { margin: 0; }
-.tramos a { display: block; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
-.tramos a[data-estado="dictada"] { background: var(--ink); }
-.tramos a[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
+.tramos li { margin: 0; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.tramos li[data-estado="dictada"] { background: var(--ink); }
+.tramos li[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
 .estado { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .04em; color: var(--ink-soft); }
 [data-estado="proxima"] .estado { color: var(--accent-ink); font-weight: 500; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; max-width: none; }
 .chips li { margin: 0; }
 .chips a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-size: var(--size-meta); }
 .chips a:hover { border-color: var(--ink); }
-.chips small { font-family: var(--font-mono); color: var(--ink-soft); }
+.chips small { font-family: var(--font-mono); font-size: 1em; color: var(--ink-soft); }
 .chips .aviso { font-size: var(--size-meta); color: var(--ink-soft); align-self: center; }
 .sum-unidad { margin-top: var(--space-5); }
 .sum-unidad > h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; margin: 0; padding-bottom: var(--space-1); border-bottom: 2px solid var(--ink); }
@@ -375,7 +379,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .fila .cuerpo b { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
 .fila .cuerpo p { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: 60ch; }
 .fila[data-estado="dictada"] .num, .fila[data-estado="dictada"] .cuerpo b { color: var(--ink-soft); }
-.fila[data-estado="proxima"] { background: var(--surface); box-shadow: inset 4px 0 0 var(--accent); padding-left: var(--space-3); }
+.fila[data-estado="proxima"] { background: var(--surface); outline: 2px solid var(--ink); outline-offset: -2px; padding-inline: var(--space-3); }
 .fila.otra .num { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--accent-ink); padding-top: .2em; }
 .fila.otra .cuerpo b { font-family: inherit; font-size: 1rem; }
 .fila.sin-clase .cuerpo b { font-weight: 400; color: var(--ink-soft); }
@@ -389,10 +393,11 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .escribeme h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
 .escribeme p { margin: 0 0 var(--space-3); max-width: 40ch; }
 .acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.boton { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); text-decoration: none; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 var(--space-5); font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); text-decoration: none; }
 .boton:hover { background: var(--accent); border-color: var(--accent); }
-.boton.secundario { color: var(--ink); background: transparent; }
-.boton.secundario:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.boton.secundario { color: var(--ink); background: transparent; border-color: var(--mark); }
+.boton.secundario:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+.boton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .perfil { display: grid; gap: var(--space-5); align-items: end; }
 .perfil img { display: block; width: 100%; max-width: 20rem; height: auto; border: 2px solid var(--ink); }
 .perfil p { margin: 0 0 var(--space-3); max-width: 56ch; }
@@ -420,8 +425,10 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .cab-pagina .entrada { font-size: var(--step-1); max-width: 52ch; margin: 0; }
 .seccion { padding-top: var(--space-7); }
 .seccion > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.1; margin: var(--space-1) 0 var(--space-4); max-width: 30ch; }
-.resultados { margin: 0; padding-left: 1.4em; max-width: 60ch; }
-.resultados li { margin: 0 0 var(--space-3); }
+.resultados { list-style: none; margin: 0; padding: 0; max-width: none; counter-reset: res; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.resultados li { margin: 0; counter-increment: res; border-top: 2px solid var(--ink); padding-top: var(--space-3); display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 var(--space-3); }
+.resultados li::before { content: counter(res); grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; }
+.resultados li p { margin: 0 0 var(--space-1); }
 .resultados details { font-size: var(--size-meta); color: var(--ink-soft); }
 .resultados summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
 .barras { list-style: none; margin: 0; padding: 0; max-width: 46rem; display: grid; gap: var(--space-3); }
@@ -432,16 +439,25 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .fichas li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-3); }
 .fichas b { display: block; font-family: var(--font-display); font-size: var(--step-1); margin-bottom: var(--space-2); }
 .fichas p { margin: 0; }
-.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); margin-top: var(--space-4); }
+.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); }
 .calc .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
 .calc label { display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--size-meta); }
-.calc input { min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
+.calc input { width: 100%; min-width: 0; box-sizing: border-box; min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
 .calc output { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); }
 .calc p { margin: 0; }
 .refs { list-style: none; margin: 0; padding: 0; max-width: 66ch; }
 .refs li { margin: 0 0 var(--space-3); padding-left: 2em; text-indent: -2em; }
 .refs a, .fuente a { overflow-wrap: anywhere; }
 .lista { max-width: 66ch; }
+.unidades-curso { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.unidades-curso li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.unidades-curso a { display: flex; gap: var(--space-3); align-items: baseline; font-weight: 700; min-height: var(--tap); align-items: center; }
+.unidades-curso .rom { font-family: var(--font-display); font-weight: 800; min-width: 2.6ch; color: var(--ink); }
+.cuadros { display: flex; gap: 3px; }
+.cuadros i { display: block; width: 2.2rem; height: 14px; background: var(--ink); }
+.pasos { list-style: none; margin: 0; padding: 0; max-width: 52rem; display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); counter-reset: paso; }
+.pasos li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-2); counter-increment: paso; }
+.pasos li::before { content: counter(paso, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent-ink); margin-bottom: var(--space-1); }
 @media (min-width: 48rem) {
   .portada { grid-template-columns: 2fr 1fr; align-items: start; }
   .entradas { grid-template-columns: repeat(2, 1fr); }
@@ -449,6 +465,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   .entradas a:first-child { border-left: 0; padding-left: 0; }
   .cifra-banda { grid-template-columns: 1.3fr 1fr; }
   .fichas { grid-template-columns: repeat(2, 1fr); }
+  .unidades-curso li { grid-template-columns: minmax(0, 1fr) 13rem 9rem; align-items: center; gap: var(--space-4); }
   .fila { grid-template-columns: 3.4rem 8.5rem 1fr; grid-template-areas: "num fecha cuerpo"; align-items: baseline; }
   .fila .fecha { flex-direction: column; }
   .perfil { grid-template-columns: minmax(14rem, 20rem) 1fr; }
@@ -456,13 +473,14 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 }
 @media (min-width: 52rem) { .semana { grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-6); } }
 
+
 </style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="envoltura barra">
   <a class="marca" href="index.html" aria-current="page">GEP201</a>
-  <nav aria-label="Secciones"><a href="sesiones/index.html">Sesiones</a><a href="curso/index.html">El curso</a><a href="profesor/index.html">El profesor</a></nav>
+  <nav aria-label="Secciones"><a href="curso/index.html">El curso</a><a href="clases/index.html">Clases</a><a href="profesor/index.html">El profesor</a></nav>
 </header>
 <main class="envoltura" id="contenido">
   <header class="cabecera">
@@ -473,25 +491,25 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
   <section class="franja" id="esta-semana" aria-labelledby="t-semana" data-solo="ciclo">
     <div class="franja-cab"><h2 id="t-semana">Esta semana en el curso</h2><p class="mono suave">Lo demás está en PAIDEIA</p></div>
     <div class="semana"><div>
-<article class="sesion-viene" data-sesion="1" data-desde="2027-03-18" data-hasta="2027-03-24" hidden><p class="cuando">Primera clase · miércoles 24 de marzo, 5 p. m. · sesión 1 · Unidad I</p><h3>Por qué importa el presupuesto</h3><p class="que">¿Qué tiene que ver el presupuesto con la vida de un hogar pobre? El triángulo estratégico como marco.</p><ul class="mats"><li class="principal"><a href="triangulo-estrategico/triangulo-estrategico.html"><span><b>Una buena idea pública necesita apoyo y capacidad</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul></article>
-<article class="sesion-viene" data-sesion="2" data-desde="2027-03-25" data-hasta="2027-03-31" hidden><p class="cuando">Próxima clase · miércoles 31 de marzo, 5 p. m. · sesión 2 · Unidad II</p><h3>Cuánto puede gastar el Estado</h3><p class="que">¿Cuánto puede gastar el Estado y por qué no alcanza para todo? Reglas fiscales, techo, espacio fiscal; el SAFI en el mapa.</p><ul class="mats"><li class="principal"><a href="reglas-fiscales/1990-y-las-reglas-fiscales.html"><span><b>1990 y las reglas fiscales</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
-<article class="sesion-viene" data-sesion="3" data-desde="2027-04-01" data-hasta="2027-04-07" hidden><p class="cuando">Próxima clase · miércoles 7 de abril, 5 p. m. · sesión 3 · Unidad II</p><h3>Cómo se reparte el presupuesto</h3><p class="que">¿Cómo se reparte? Línea de base (costo de continuidad), costo incremental, asignación, nuevas políticas; laboratorio de Consulta Amigable.</p><p class="sin-material">Esta sesión aún no tiene material publicado.</p></article>
-<article class="sesion-viene" data-sesion="4" data-desde="2027-04-08" data-hasta="2027-04-14" hidden><p class="cuando">Próxima clase · miércoles 14 de abril, 5 p. m. · sesión 4 · Unidad III</p><h3>Del gasto al resultado</h3><p class="que">¿Por qué presupuestar por resultados? Modelos, mecanismos, programas presupuestales.</p><ul class="mats"><li class="principal"><a href="presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html"><span><b>Qué es y de dónde viene el PPR</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
-<article class="sesion-viene" data-sesion="5" data-desde="2027-04-15" data-hasta="2027-04-21" hidden><p class="cuando">Próxima clase · miércoles 21 de abril, 5 p. m. · sesión 5 · Unidad IV</p><h3>La condición de interés</h3><p class="que">Condición de interés; magnitud frente a causa.</p><ul class="mats"><li class="principal"><a href="condicion-de-interes/condicion-de-interes.html"><span><b>Todo programa empieza por un problema bien medido</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul></article>
-<article class="sesion-viene" data-sesion="6" data-desde="2027-04-22" data-hasta="2027-04-28" hidden><p class="cuando">Próxima clase · miércoles 28 de abril, 5 p. m. · sesión 6 · Unidad IV</p><h3>El modelo explicativo</h3><p class="que">Modelo explicativo; causas y evidencia.</p><ul class="mats"><li class="principal"><a href="modelo-explicativo/cadena-desde-la-solucion.html"><span><b>La cadena parte del problema, no de la solución</b><small>Guía</small></span><span class="ir">Abrir</span></a></li><li><a href="modelo-explicativo/revision-de-evidencia-con-ia.html"><span><b>La IA busca la evidencia; leerla y pesarla es tuyo</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul></article>
-<article class="sesion-viene" data-sesion="7" data-desde="2027-04-29" data-hasta="2027-05-05" hidden><p class="cuando">Próxima clase · miércoles 5 de mayo, 5 p. m. · sesión 7 · Unidad IV</p><h3>Modelo prescriptivo y teoría de cambio</h3><p class="que">Modelo prescriptivo y teoría de cambio; producto frente a resultado.</p><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
-<article class="sesion-viene" data-sesion="8" data-desde="2027-05-06" data-hasta="2027-05-12" hidden><p class="cuando">Próxima clase · miércoles 12 de mayo, 5 p. m. · sesión 8 · Unidad IV</p><h3>Indicadores y costo-efectividad</h3><p class="que">Indicadores (tipo, dimensión, línea de base, meta); costo-efectividad.</p><p class="sin-material">Esta sesión aún no tiene material publicado.</p></article>
-<article class="sesion-viene" data-sesion="9" data-desde="2027-05-13" data-hasta="2027-05-26" hidden><p class="cuando">Próxima clase · miércoles 26 de mayo, 5 p. m. · sesión 9 · Unidad V</p><h3>El seguimiento</h3><p class="que">¿Cuándo un dato cambia conductas? Dato + poder + consecuencias (Punjab, Semáforo Escuela, Incentivos Municipales).</p><ul class="mats"><li class="principal"><a href="seguimiento/lectura-barber-punjab.html"><span><b>Barber con lupa</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
-<article class="sesion-viene" data-sesion="10" data-desde="2027-05-27" data-hasta="2027-06-02" hidden><p class="cuando">Próxima clase · miércoles 2 de junio, 5 p. m. · sesión 10 · Unidad V</p><h3>La evaluación</h3><p class="que">¿Qué pregunta responde cada evaluación? Uso en el Perú (conceptual; lo cuantitativo, en el recurso).</p><ul class="mats"><li class="principal"><a href="evaluacion/evaluacion-de-impacto.html"><span><b>Evaluación de impacto</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
-<article class="sesion-viene" data-sesion="11" data-desde="2027-06-03" data-hasta="2027-06-09" hidden><p class="cuando">Próxima clase · miércoles 9 de junio, 5 p. m. · sesión 11 · Unidad VI</p><h3>Legitimidad y apoyo</h3><p class="que">La Ley 30288; actores, veto, comunicación con producto.</p><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
-<article class="sesion-viene" data-sesion="12" data-desde="2027-06-10" data-hasta="2027-06-16" hidden><p class="cuando">Próxima clase · miércoles 16 de junio, 5 p. m. · sesión 12 · Unidad VI</p><h3>Capacidad operativa</h3><p class="que">Capacidad operativa; ¿quién lo opera y con qué? (Cuna Más)</p><p class="sin-material">Esta sesión aún no tiene material publicado.</p></article>
-<article class="sesion-viene" data-sesion="13" data-desde="2027-06-17" data-hasta="2027-06-23" hidden><p class="cuando">Próxima clase · miércoles 23 de junio, 5 p. m. · sesión 13 · Unidad VII</p><h3>Documental «La Señal»</h3><p class="que">El documental; lo real, después de las herramientas.</p><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
-<article class="sesion-viene" data-sesion="14" data-desde="2027-06-24" data-hasta="2027-06-30" hidden><p class="cuando">Próxima clase · miércoles 30 de junio, 5 p. m. · sesión 14 · Unidad VII</p><h3>Cierre y taller del trabajo final</h3><p class="que">Integración, taller del TF y cierre del curso; sesión amortiguable.</p><p class="sin-material">Esta sesión aún no tiene material publicado.</p></article>
-<article class="sesion-viene" data-sesion="15" data-desde="2027-07-01" data-hasta="2027-07-07" hidden><p class="cuando">Próxima clase · miércoles 7 de julio, 5 p. m. · sesión 15 · Unidad VII</p><h3>Sustentación del trabajo final</h3><p class="que">Sustentación del trabajo final (semana 16).</p><ul class="mats"><li class="principal"><a href="trabajo-final/trabajo-final-pautas-generales.pdf"><span><b>Pautas del trabajo final</b><small>Pautas · PDF</small></span><span class="ir">Abrir</span></a></li></ul></article>
+<article class="sesion-viene" data-sesion="1" data-desde="2027-03-18" data-hasta="2027-03-24" hidden><p class="cuando">Primera clase · miércoles 24 de marzo, 5 p. m. · clase 1</p><h3>Por qué importa el presupuesto</h3><p class="que">¿Qué tiene que ver el presupuesto con la vida de un hogar pobre? El triángulo estratégico como marco.</p><ul class="mats"><li class="principal"><a href="triangulo-estrategico/triangulo-estrategico.html"><span><b>Una buena idea pública necesita apoyo y capacidad</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul></article>
+<article class="sesion-viene" data-sesion="2" data-desde="2027-03-25" data-hasta="2027-03-31" hidden><p class="cuando">Próxima clase · miércoles 31 de marzo, 5 p. m. · clase 2</p><h3>Cuánto puede gastar el Estado</h3><p class="que">¿Cuánto puede gastar el Estado y por qué no alcanza para todo? Reglas fiscales, techo, espacio fiscal; el SAFI en el mapa.</p><ul class="mats"><li class="principal"><a href="reglas-fiscales/1990-y-las-reglas-fiscales.html"><span><b>1990 y las reglas fiscales</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
+<article class="sesion-viene" data-sesion="3" data-desde="2027-04-01" data-hasta="2027-04-07" hidden><p class="cuando">Próxima clase · miércoles 7 de abril, 5 p. m. · clase 3</p><h3>Cómo se reparte el presupuesto</h3><p class="que">¿Cómo se reparte? Línea de base (costo de continuidad), costo incremental, asignación, nuevas políticas; laboratorio de Consulta Amigable.</p><p class="sin-material">Esta clase aún no tiene material publicado.</p></article>
+<article class="sesion-viene" data-sesion="4" data-desde="2027-04-08" data-hasta="2027-04-14" hidden><p class="cuando">Próxima clase · miércoles 14 de abril, 5 p. m. · clase 4</p><h3>Del gasto al resultado</h3><p class="que">¿Por qué presupuestar por resultados? Modelos, mecanismos, programas presupuestales.</p><ul class="mats"><li class="principal"><a href="presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html"><span><b>Qué es y de dónde viene el PPR</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
+<article class="sesion-viene" data-sesion="5" data-desde="2027-04-15" data-hasta="2027-04-21" hidden><p class="cuando">Próxima clase · miércoles 21 de abril, 5 p. m. · clase 5</p><h3>La condición de interés</h3><p class="que">Condición de interés; magnitud frente a causa.</p><ul class="mats"><li class="principal"><a href="condicion-de-interes/condicion-de-interes.html"><span><b>Todo programa empieza por un problema bien medido</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul></article>
+<article class="sesion-viene" data-sesion="6" data-desde="2027-04-22" data-hasta="2027-04-28" hidden><p class="cuando">Próxima clase · miércoles 28 de abril, 5 p. m. · clase 6</p><h3>El modelo explicativo</h3><p class="que">Modelo explicativo; causas y evidencia.</p><ul class="mats"><li class="principal"><a href="modelo-explicativo/cadena-desde-la-solucion.html"><span><b>La cadena parte del problema, no de la solución</b><small>Guía</small></span><span class="ir">Abrir</span></a></li><li><a href="modelo-explicativo/revision-de-evidencia-con-ia.html"><span><b>La IA busca la evidencia; leerla y pesarla es tuyo</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul></article>
+<article class="sesion-viene" data-sesion="7" data-desde="2027-04-29" data-hasta="2027-05-05" hidden><p class="cuando">Próxima clase · miércoles 5 de mayo, 5 p. m. · clase 7</p><h3>Modelo prescriptivo y teoría de cambio</h3><p class="que">Modelo prescriptivo y teoría de cambio; producto frente a resultado.</p><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
+<article class="sesion-viene" data-sesion="8" data-desde="2027-05-06" data-hasta="2027-05-12" hidden><p class="cuando">Próxima clase · miércoles 12 de mayo, 5 p. m. · clase 8</p><h3>Indicadores y costo-efectividad</h3><p class="que">Indicadores (tipo, dimensión, línea de base, meta); costo-efectividad.</p><p class="sin-material">Esta clase aún no tiene material publicado.</p></article>
+<article class="sesion-viene" data-sesion="9" data-desde="2027-05-13" data-hasta="2027-05-26" hidden><p class="cuando">Próxima clase · miércoles 26 de mayo, 5 p. m. · clase 9</p><h3>El seguimiento</h3><p class="que">¿Cuándo un dato cambia conductas? Dato + poder + consecuencias (Punjab, Semáforo Escuela, Incentivos Municipales).</p><ul class="mats"><li class="principal"><a href="seguimiento/lectura-barber-punjab.html"><span><b>Barber con lupa</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
+<article class="sesion-viene" data-sesion="10" data-desde="2027-05-27" data-hasta="2027-06-02" hidden><p class="cuando">Próxima clase · miércoles 2 de junio, 5 p. m. · clase 10</p><h3>La evaluación</h3><p class="que">¿Qué pregunta responde cada evaluación? Uso en el Perú (conceptual; lo cuantitativo, en el recurso).</p><ul class="mats"><li class="principal"><a href="evaluacion/evaluacion-de-impacto.html"><span><b>Evaluación de impacto</b><small>Guía</small></span><span class="ir">Abrir</span></a></li></ul><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
+<article class="sesion-viene" data-sesion="11" data-desde="2027-06-03" data-hasta="2027-06-09" hidden><p class="cuando">Próxima clase · miércoles 9 de junio, 5 p. m. · clase 11</p><h3>Legitimidad y apoyo</h3><p class="que">La Ley 30288; actores, veto, comunicación con producto.</p><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
+<article class="sesion-viene" data-sesion="12" data-desde="2027-06-10" data-hasta="2027-06-16" hidden><p class="cuando">Próxima clase · miércoles 16 de junio, 5 p. m. · clase 12</p><h3>Capacidad operativa</h3><p class="que">Capacidad operativa; ¿quién lo opera y con qué? (Cuna Más)</p><p class="sin-material">Esta clase aún no tiene material publicado.</p></article>
+<article class="sesion-viene" data-sesion="13" data-desde="2027-06-17" data-hasta="2027-06-23" hidden><p class="cuando">Próxima clase · miércoles 23 de junio, 5 p. m. · clase 13</p><h3>Documental «La Señal»</h3><p class="que">El documental; lo real, después de las herramientas.</p><p class="sin-material">La presentación se publica al terminar la clase.</p></article>
+<article class="sesion-viene" data-sesion="14" data-desde="2027-06-24" data-hasta="2027-06-30" hidden><p class="cuando">Próxima clase · miércoles 30 de junio, 5 p. m. · clase 14</p><h3>Cierre y taller del trabajo final</h3><p class="que">Integración, taller del TF y cierre del curso; sesión amortiguable.</p><p class="sin-material">Esta clase aún no tiene material publicado.</p></article>
+<article class="sesion-viene" data-sesion="15" data-desde="2027-07-01" data-hasta="2027-07-07" hidden><p class="cuando">Próxima clase · miércoles 7 de julio, 5 p. m. · clase 15</p><h3>Sustentación del trabajo final</h3><p class="que">Sustentación del trabajo final (semana 16).</p><ul class="mats"><li class="principal"><a href="trabajo-final/trabajo-final-pautas-generales.pdf"><span><b>Pautas del trabajo final</b><small>Pautas · PDF</small></span><span class="ir">Abrir</span></a></li></ul></article>
     </div>
 <aside class="entregas" data-tope="1" aria-labelledby="t-entregas"><h3 id="t-entregas">Próxima entrega</h3><ol><li class="entrega" data-entrega="2027-05-05"><span class="dia">5<small>MAY</small></span><b>Reporte parcial 1</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-05-19" hidden><span class="dia">19<small>MAY</small></span><b>Reporte parcial 2</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-06-02" hidden><span class="dia">2<small>JUN</small></span><b>Reporte parcial 3</b><span class="det">Miércoles · en grupo</span></li><li class="entrega" data-entrega="2027-06-28" hidden><span class="dia">28<small>JUN</small></span><b>Informe de análisis de caso: «La Señal»</b><span class="det">Lunes · individual</span></li><li class="entrega" data-entrega="2027-07-07" hidden><span class="dia">7<small>JUL</small></span><b>Trabajo final</b><span class="det">Miércoles · en grupo</span></li></ol><p class="nota-paideia">Se entregan en PAIDEIA, donde también están las notas y los avisos.</p></aside>
     </div>
-    <p><a class="flecha" href="sesiones/index.html">Todas las sesiones y entregas</a></p>
+    <p><a class="flecha" href="clases/index.html">Todas las clases y entregas</a></p>
   </section>
 
   <section class="portada" aria-labelledby="tesis">
@@ -499,50 +517,50 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <h1 id="tesis">Cuentas sostenibles para llegar primero a quienes no están en la mesa.</h1>
       <p class="entrada">En GEP201 estudiamos cómo el Estado decide su presupuesto: cómo cuidar la sostenibilidad fiscal y, a la vez, asignar según las prioridades de las personas, sobre todo de quienes tienen menos oportunidades, y comprobar si el gasto les cambió la vida.</p>
     </div>
-    <aside class="columna" data-rota="conversar" data-reciente-primero aria-label="Para conversar">
+    <section class="columna" data-rota="conversar" data-reciente-primero aria-label="Para conversar">
       <div data-item="prioridades-nacionales" data-fecha="2026-12-02" data-retiro="2027-04-01" data-sesiones="3">
         <p class="mono suave">Para conversar · diciembre 2026</p>
         <h2 id="t-prioridades-nacionales">Las prioridades nacionales se aprobarán antes de repartir el presupuesto</h2>
         <p>La Ley de Presupuesto 2027 incorpora el enfoque de presupuesto top-down: el Consejo de Ministros aprueba, a propuesta del MEF, las prioridades de alcance nacional a más tardar el 31 de marzo de 2027, y con ellas se programa y formula el presupuesto de 2028. Por qué importa: es un momento formal para decidir qué va primero antes de asignar.</p>
-        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, arts. 46 y 47.2</a>. Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, arts. 46 y 47.2</a>. Se estudia en la clase 3.</p>
       </div>
       <div data-item="presupuesto-2028" data-fecha="2026-12-01" data-retiro="2027-12-01" data-sesiones="3" hidden>
         <p class="mono suave">Para conversar · diciembre 2026</p>
         <h2 id="t-presupuesto-2028">El presupuesto 2028 será el primero hecho de arriba hacia abajo</h2>
         <p>Primero se fijará el límite de gasto; luego se costeará lo que ya está en marcha (la línea de base), y lo que quede (el espacio fiscal) irá a las prioridades nacionales. Por qué importa: cambia el orden de las decisiones, y el debate pasa de cuánto pide cada entidad a qué va primero.</p>
-        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, láminas 4 y 18; Ley N.° 32750, arts. 46 a 50. Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, láminas 4 y 18; Ley N.° 32750, arts. 46 a 50. Se estudia en la clase 3.</p>
       </div>
       <div data-item="obras-el-nino" data-fecha="2026-11-11" data-retiro="2027-07-01" data-sesiones="12" hidden>
         <p class="mono suave">Para conversar · noviembre 2026</p>
         <h2 id="t-obras-el-nino">Dos de cada tres obras paralizadas están en zonas críticas ante El Niño</h2>
         <p>El contralor general informó al Congreso que, de 2 237 obras públicas paralizadas, 1 508 (67,4 %) están en puntos críticos ante El Niño, con S/ 14 475 millones pendientes de ejecutar. Por qué importa: en una zona de riesgo, una obra paralizada es protección que no llega a tiempo.</p>
-        <p class="fuente">Fuente: <a href="https://comunicaciones.congreso.gob.pe/noticias/diputados-solicitan-a-contralor-general-mayor-fiscalizacion-ante-obras-paralizadas-a-nivel-nacional/">Congreso de la República, Centro de Noticias</a>, 11 de noviembre de 2026. Se estudia en la sesión 12.</p>
+        <p class="fuente">Fuente: <a href="https://comunicaciones.congreso.gob.pe/noticias/diputados-solicitan-a-contralor-general-mayor-fiscalizacion-ante-obras-paralizadas-a-nivel-nacional/">Congreso de la República, Centro de Noticias</a>, 11 de noviembre de 2026. Se estudia en la clase 12.</p>
       </div>
       <div data-item="cuenta-general" data-fecha="2026-10-29" data-retiro="2027-11-01" data-sesiones="9" hidden>
         <p class="mono suave">Para conversar · octubre 2026</p>
         <h2 id="t-cuenta-general">El Congreso aprobó la Cuenta General de la República después de 12 años</h2>
         <p>Con la Ley 32746 se aprobó la Cuenta General 2025 y terminaron doce años seguidos sin aprobarla. En su auditoría, la Contraloría contó 2 416 obras paralizadas al cierre de 2025, con S/ 32 243 millones por ejecutar. Por qué importa: es el último paso del ciclo presupuestario, cuando se rinde cuentas de lo gastado.</p>
-        <p class="fuente">Fuente: <a href="https://www.gob.pe/institucion/contraloria/noticias/1465664-congreso-aprueba-cuenta-general-de-la-republica-luego-de-12-anos-y-acepta-recomendaciones-de-contraloria">Contraloría General de la República, nota de prensa N.° 1095-2026-CG/GCOM</a>, 29 de octubre de 2026. Se estudia en la sesión 9.</p>
+        <p class="fuente">Fuente: <a href="https://www.gob.pe/institucion/contraloria/noticias/1465664-congreso-aprueba-cuenta-general-de-la-republica-luego-de-12-anos-y-acepta-recomendaciones-de-contraloria">Contraloría General de la República, nota de prensa N.° 1095-2026-CG/GCOM</a>, 29 de octubre de 2026. Se estudia en la clase 9.</p>
       </div>
       <div data-item="reforma-reglas" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden>
         <p class="mono suave">Para conversar · agosto 2026</p>
         <h2 id="t-reforma-reglas">Se anuncia una reforma de las reglas fiscales</h2>
         <p>El Gobierno anunció en el Marco Macroeconómico Multianual 2027-2030 que cambiará las reglas fiscales. El Consejo Fiscal pide que la reforma no se limite a cambiar los números, sino que evite que los ingresos extraordinarios se conviertan en gasto permanente. Por qué importa: las reglas definen cuánto puede gastar el Estado.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, pp. 3-4. Se estudia en la sesión 2.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, pp. 3-4. Se estudia en la clase 2.</p>
       </div>
       <div data-item="revisar-leyes" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden>
         <p class="mono suave">Para conversar · agosto 2026</p>
         <h2 id="t-revisar-leyes">El Consejo Fiscal pide revisar 316 leyes con costo fiscal</h2>
         <p>Propone que el Ejecutivo presente demandas de inconstitucionalidad y que el Congreso modifique o derogue las normas que generan esos costos. Por qué importa: cada obligación permanente aprobada sin financiamiento reduce el espacio para nuevas prioridades.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, pp. 17-18. Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, pp. 17-18. Se estudia en la clase 3.</p>
       </div>
-      <p class="rota-mando" hidden><button class="boton-otra" type="button">Otro tema →</button><span class="mono suave rota-cuenta"></span></p>
-    </aside>
+      <p class="rota-mando" hidden><button class="boton-otra" type="button">Otro tema</button><span class="mono suave rota-cuenta"></span></p>
+    </section>
   </section>
 
   <nav class="entradas" aria-label="Por dónde entrar">
-    <a href="sesiones/index.html"><b>Llevo el curso</b><span data-solo="antes">La edición 2027-1 empieza el 24 de marzo: sesiones, materiales y entregas.</span><span data-solo="ciclo">Esta semana, todas las sesiones y las entregas de la edición 2027-1.</span><span data-solo="despues">La edición 2027-1 terminó; sus sesiones y materiales siguen aquí.</span></a>
-    <a href="curso/index.html"><b>Quiero saber de qué va</b><span>Qué se aprende, cómo se organiza y cómo se evalúa.</span></a>
+    <a href="clases/index.html"><b>Llevo el curso</b><span data-solo="antes">La edición 2027-1 empieza el 24 de marzo: clases, materiales y entregas.</span><span data-solo="ciclo">Esta semana, todas las clases y las entregas de la edición 2027-1.</span><span data-solo="despues">La edición 2027-1 terminó; sus clases y materiales siguen aquí.</span></a>
+    <a href="curso/index.html"><b>Quiero saber de qué va</b><span>Por qué este curso, qué se aprende y qué te llevas.</span></a>
   </nav>
 
   <div class="rota-cifras" data-rota="cifras">
@@ -551,7 +569,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-presupuesto-2027">El Perú decidió gastar S/ 266 506 millones en 2027</h2>
         <p>La pregunta del curso es a quién le cambia la vida cada sol.</p>
-        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, art. 1.1</a>, El Peruano, 2 de diciembre de 2026. Se estudia en la sesión 2.</p>
+        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, art. 1.1</a>, El Peruano, 2 de diciembre de 2026. Se estudia en la clase 2.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="servicio-deuda-2027" data-fecha="2026-12-02" data-retiro="2028-01-01" data-sesiones="1 2" hidden aria-labelledby="c-servicio-deuda-2027">
@@ -559,7 +577,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-servicio-deuda-2027">De cada 100 soles del presupuesto 2027, 11,7 se van en pagar deuda</h2>
         <p>Son S/ 31 221 millones, sumando el Gobierno nacional, los gobiernos regionales y los locales: más que todo el gasto de capital de las municipalidades del país (S/ 19 272 millones).</p>
-        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, art. 1.1</a>, cálculo propio con los montos de servicio de la deuda de cada nivel de gobierno. Se estudia en las sesiones 1 y 2.</p>
+        <p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.° 32750, art. 1.1</a>, cálculo propio con los montos de servicio de la deuda de cada nivel de gobierno. Se estudia en las clases 1 y 2.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="brecha-pia-pim" data-fecha="2026-12-01" data-retiro="2028-01-01" data-sesiones="3" data-transversal hidden aria-labelledby="c-brecha-pia-pim">
@@ -567,7 +585,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-brecha-pia-pim">Cada año, el presupuesto termina 21 % por encima del que se aprobó al inicio</h2>
         <p>Es el promedio de 2006 a 2025; en 13 de esos 20 años la diferencia pasó de 20 %. Cuando el presupuesto cambia tanto durante el año, deja de reflejar lo que se decidió primero.</p>
-        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 13, con datos de Consulta Amigable. Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 13, con datos de Consulta Amigable. Se estudia en la clase 3.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="brecha-inversion" data-fecha="2026-12-01" data-retiro="2028-01-01" data-sesiones="9" hidden aria-labelledby="c-brecha-inversion">
@@ -575,7 +593,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-brecha-inversion">En inversión pública, el presupuesto final supera al inicial en 167 % en promedio</h2>
         <p>Es el promedio de 2006 a 2025. Una obra que entra a mitad de año tiene pocos meses para ejecutarse.</p>
-        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 14, con datos de Consulta Amigable. Se estudia en la sesión 9.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 14, con datos de Consulta Amigable. Se estudia en la clase 9.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="obras-paralizadas" data-fecha="2026-12-01" data-retiro="2027-12-31" data-sesiones="12" hidden aria-labelledby="c-obras-paralizadas">
@@ -583,7 +601,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-obras-paralizadas">A setiembre de 2026 había 2 238 obras públicas paralizadas</h2>
         <p>Suman S/ 30 700 millones sin ejecutar. La primera causa es la falta de recursos (27,8 %), seguida del incumplimiento de contrato (24,6 %).</p>
-        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 12, con datos de la Contraloría. Se estudia en la sesión 12.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/live/w9wDe1QQy2k">MEF, presentación ante la Comisión Bicameral de Presupuesto</a>, 1 de diciembre de 2026, lámina 12, con datos de la Contraloría. Se estudia en la clase 12.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="reglas-incumplidas" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden aria-labelledby="c-reglas-incumplidas">
@@ -591,7 +609,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-reglas-incumplidas">Si se cumplen las proyecciones, 2026 será el cuarto año seguido en que se incumplen a la vez las reglas fiscales</h2>
         <p>Las reglas ponen un límite al déficit y al gasto. Para 2026, el gasto proyectado supera en unos S/ 10 mil millones lo que permite la regla.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 11. Se estudia en la sesión 2.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 11. Se estudia en la clase 2.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="reserva-liquidez" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden aria-labelledby="c-reserva-liquidez">
@@ -599,7 +617,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-reserva-liquidez">A junio de 2026, el colchón de liquidez del Tesoro no tenía recursos</h2>
         <p>La Reserva Secundaria de Liquidez llegó a S/ 13 mil millones en 2022. Desde entonces se usó para financiar el gasto en lugar de emitir más deuda.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, nota 46, p. 17. Se estudia en la sesión 2.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, nota 46, p. 17. Se estudia en la clase 2.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="beneficios-tributarios" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="2" hidden aria-labelledby="c-beneficios-tributarios">
@@ -607,7 +625,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-beneficios-tributarios">Entre 2021 y 2026 se aprobaron 46 leyes que crean, amplían o prorrogan beneficios tributarios</h2>
         <p>El Ejecutivo observó solo 14. Una de ellas, la tasa reducida del IGV para restaurantes y alojamientos turísticos, cuesta S/ 600 millones al año.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 10 y nota 28. Se estudia en la sesión 2.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 10 y nota 28. Se estudia en la clase 2.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="leyes-impacto-fiscal" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden aria-labelledby="c-leyes-impacto-fiscal">
@@ -615,7 +633,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-leyes-impacto-fiscal">El Congreso 2021-2026 aprobó 316 leyes que elevan el gasto o reducen los ingresos</h2>
         <p>70 de ellas cuestan cerca de S/ 40 mil millones al año; 241 se aprobaron sin una estimación de su costo fiscal.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 17, notas 47 y 48. Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, p. 17, notas 47 y 48. Se estudia en la clase 3.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="gasto-corriente" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden aria-labelledby="c-gasto-corriente">
@@ -623,7 +641,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-gasto-corriente">Tres de cada cuatro soles del presupuesto inicial 2026 son gasto corriente</h2>
         <p>En 2023 eran 68,7 %. En el mismo periodo, la inversión pública bajó de 28,5 % a 22,3 %: cada nueva obligación permanente achica lo que queda para obras.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, notas 30 y 31, p. 11 (dato del MMM 2027-2030). Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, notas 30 y 31, p. 11 (dato del MMM 2027-2030). Se estudia en la clase 3.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="normas-personal" data-fecha="2026-08-25" data-retiro="2027-10-01" data-sesiones="3" hidden aria-labelledby="c-normas-personal">
@@ -631,7 +649,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-normas-personal">Las normas sobre remuneraciones y personal aprobadas desde 2021 costarán cerca de S/ 50 mil millones en 2027</h2>
         <p>Es casi la quinta parte del presupuesto 2027, y el costo sigue creciendo en los años siguientes.</p>
-        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, nota 30, p. 11 (dato del MMM 2027-2030). Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://cf.gob.pe/documentos/informes/informe-n-04-2026-cf-opinion-del-consejo-fiscal-sobre-el-proyecto-de-marco-macroeconomico-multianual-2027-2030/">Consejo Fiscal, Informe N.° 04-2026-CF</a>, 25 de agosto de 2026, nota 30, p. 11 (dato del MMM 2027-2030). Se estudia en la clase 3.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="anemia-2025" data-fecha="2026-05-16" data-retiro="2027-07-01" data-sesiones="5" hidden aria-labelledby="c-anemia-2025">
@@ -639,7 +657,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-anemia-2025">Una de cada tres niñas y niños de 6 a 35 meses tenía anemia en 2025</h2>
         <p>En las zonas rurales, 43,2 %; en Puno, 56,1 %. El INEI la publica entre los indicadores de los programas presupuestales: es uno de los resultados que el presupuesto busca cambiar.</p>
-        <p class="fuente">Fuente: <a href="https://www.gob.pe/institucion/inei/noticias/1392685-el-34-9-de-la-poblacion-de-6-a-35-meses-de-edad-sufrio-de-anemia-en-el-2025">INEI, ENDES 2025</a>, nota de prensa, 16 de mayo de 2026. Se estudia en la sesión 5.</p>
+        <p class="fuente">Fuente: <a href="https://www.gob.pe/institucion/inei/noticias/1392685-el-34-9-de-la-poblacion-de-6-a-35-meses-de-edad-sufrio-de-anemia-en-el-2025">INEI, ENDES 2025</a>, nota de prensa, 16 de mayo de 2026. Se estudia en la clase 5.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="pobreza-2025" data-fecha="2026-05-05" data-retiro="2027-07-01" data-sesiones="1" hidden aria-labelledby="c-pobreza-2025">
@@ -647,7 +665,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-pobreza-2025">Uno de cada cuatro peruanos vivía en pobreza monetaria en 2025</h2>
         <p>Bajó desde 27,6 % en 2024, pero no por igual: Cajamarca (41,0 %) y Loreto (40,1 %) tienen las tasas más altas; Ica, 4,5 %.</p>
-        <p class="fuente">Fuente: <a href="https://www.gob.pe/institucion/inei/informes-publicaciones/8087825-cifras-de-pobreza-2025">INEI, Cifras de Pobreza 2025</a>, nota de prensa, 5 de mayo de 2026. Se estudia en la sesión 1.</p>
+        <p class="fuente">Fuente: <a href="https://www.gob.pe/institucion/inei/informes-publicaciones/8087825-cifras-de-pobreza-2025">INEI, Cifras de Pobreza 2025</a>, nota de prensa, 5 de mayo de 2026. Se estudia en la clase 1.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="recaudacion-ocde" data-fecha="2025-09-01" data-retiro="2027-12-31" data-sesiones="2" hidden aria-labelledby="c-recaudacion-ocde">
@@ -655,7 +673,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-recaudacion-ocde">El Perú recauda en impuestos el 17 % de su PBI, la mitad del promedio de la OCDE</h2>
         <p>El promedio de la OCDE es 34 % y el de seis grandes economías de América Latina, 24 %. La OCDE lo atribuye a la evasión, la informalidad y una administración tributaria poco eficiente.</p>
-        <p class="fuente">Fuente: <a href="https://www.oecd.org/es/publications/estudios-economicos-de-la-ocde-peru-2025_626594d0-es/full-report/achieving-strong-growth-and-safeguarding-fiscal-sustainability_000545c6.html">OCDE (2025), Estudios Económicos de la OCDE, Perú 2025</a>, cap. 1. Se estudia en la sesión 2.</p>
+        <p class="fuente">Fuente: <a href="https://www.oecd.org/es/publications/estudios-economicos-de-la-ocde-peru-2025_626594d0-es/full-report/achieving-strong-growth-and-safeguarding-fiscal-sustainability_000545c6.html">OCDE (2025), Estudios Económicos de la OCDE, Perú 2025</a>, cap. 1. Se estudia en la clase 2.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="techos-ocde" data-fecha="2025-06-19" data-retiro="2027-12-31" data-sesiones="3" hidden aria-labelledby="c-techos-ocde">
@@ -663,7 +681,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-techos-ocde">33 de 36 países de la OCDE fijan un techo de gasto antes de formular el presupuesto</h2>
         <p>26 lo fijan para varios años y 7, solo para el año siguiente. El Perú empieza a hacerlo con el presupuesto 2028.</p>
-        <p class="fuente">Fuente: <a href="https://www.oecd.org/en/publications/2025/06/government-at-a-glance-2025_70e14c6c/full-report/medium-term-and-top-down-budgeting_183afc67.html">OCDE (2025), Government at a Glance 2025</a>, cap. 9.1, con la encuesta de 2023 a los responsables de presupuesto. Se estudia en la sesión 3.</p>
+        <p class="fuente">Fuente: <a href="https://www.oecd.org/en/publications/2025/06/government-at-a-glance-2025_70e14c6c/full-report/medium-term-and-top-down-budgeting_183afc67.html">OCDE (2025), Government at a Glance 2025</a>, cap. 9.1, con la encuesta de 2023 a los responsables de presupuesto. Se estudia en la clase 3.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="evaluaciones-independientes" data-fecha="2024-12-01" data-retiro="2027-12-31" data-sesiones="10" hidden aria-labelledby="c-evaluaciones-independientes">
@@ -671,7 +689,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-evaluaciones-independientes">El MEF programó 12 evaluaciones independientes para 2024 y 2025</h2>
         <p>Ocho son de impacto, tres son revisiones de gasto y una es de diseño; entre ellas, el Fondo Agroperú y los compromisos de desempeño en educación.</p>
-        <p class="fuente">Fuente: <a href="https://www.mef.gob.pe/contenidos/presu_publ/ppr/calendario_evaluaciones_2024_2025_act.pdf">MEF-DGPP, Calendario multianual de evaluaciones independientes 2024-2025</a>, versión actualizada. Se estudia en la sesión 10.</p>
+        <p class="fuente">Fuente: <a href="https://www.mef.gob.pe/contenidos/presu_publ/ppr/calendario_evaluaciones_2024_2025_act.pdf">MEF-DGPP, Calendario multianual de evaluaciones independientes 2024-2025</a>, versión actualizada. Se estudia en la clase 10.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="inversion-ejecutada" data-fecha="2023-06-01" data-retiro="2028-01-01" data-sesiones="9" hidden aria-labelledby="c-inversion-ejecutada">
@@ -679,7 +697,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-inversion-ejecutada">De los proyectos de inversión del presupuesto inicial, solo se ejecuta en promedio el 58 %</h2>
         <p>Y del total que sí se ejecuta, solo el 55 % estaba en ese presupuesto: el resto entra durante el año (2017-2021).</p>
-        <p class="fuente">Fuente: <a href="https://doi.org/10.1787/8b6b289c-es">OCDE (2023), Gestión de las finanzas públicas en el Perú</a>, cap. 5, cuadro 5.1, p. 202. Se estudia en la sesión 9.</p>
+        <p class="fuente">Fuente: <a href="https://doi.org/10.1787/8b6b289c-es">OCDE (2023), Gestión de las finanzas públicas en el Perú</a>, cap. 5, cuadro 5.1, p. 202. Se estudia en la clase 9.</p>
       </div>
     </section>
     <section class="cifra-banda" data-item="ejecucion-municipal" data-fecha="2023-06-01" data-retiro="2028-01-01" data-sesiones="12" hidden aria-labelledby="c-ejecucion-municipal">
@@ -687,7 +705,7 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
       <div>
         <h2 id="c-ejecucion-municipal">Los gobiernos locales ejecutan en promedio el 63 % de su presupuesto de inversión</h2>
         <p>Es el promedio de los últimos diez años. En todo el sector público, la ejecución de la inversión está por debajo de 70 %.</p>
-        <p class="fuente">Fuente: <a href="https://doi.org/10.1787/8b6b289c-es">OCDE (2023), Gestión de las finanzas públicas en el Perú</a>, cap. 5, p. 172. Se estudia en la sesión 12.</p>
+        <p class="fuente">Fuente: <a href="https://doi.org/10.1787/8b6b289c-es">OCDE (2023), Gestión de las finanzas públicas en el Perú</a>, cap. 5, p. 172. Se estudia en la clase 12.</p>
       </div>
     </section>
   </div>
