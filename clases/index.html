@@ -574,24 +574,13 @@ html.js .mes.activo { animation: aparece .35s var(--ease-out); }
 .leyenda i { display: inline-block; min-width: 12px; height: 12px; vertical-align: -1px; margin-right: .3em; font-style: normal; }
 .leyenda .m-clase { background: var(--ink); } .leyenda .m-toca { background: var(--accent); } .leyenda .m-ent { border: 2px solid var(--ink); }
 .leyenda .m-hoy { background: var(--ink); color: var(--paper); height: auto; padding: 0 .3em; font-size: 12px; line-height: 1.2; }
-/* Clase por clase: la línea fija y la secuencia por partes */
-.linea-c { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); margin-bottom: var(--space-2); }
-.linea-txt { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-family: var(--font-mono); font-size: var(--size-meta); margin: 0 0 var(--space-2); max-width: none; }
-.toca-txt { color: var(--accent); font-weight: 600; }
-.viendo-txt { color: var(--ink-soft); }
-.cuadros-c { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; max-width: 40rem; }
-.cuadros-c li { position: relative; }
-.cuadros-c a { display: block; height: 24px; position: relative; }
-.cuadros-c a::before { content: ""; position: absolute; inset: 4px 0; border: 1px solid var(--ink); background: var(--paper); transition: transform .25s var(--ease-out); }
-.cuadros-c li[data-estado="dictada"] a::before { background: var(--ink); }
-.cuadros-c li[data-estado="toca"] a::before { background: var(--accent); border-color: var(--accent); }
-.cuadros-c li.viendo a::before { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+/* Clase por clase: la secuencia por partes */
 .parte-c { margin-top: var(--space-6); display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 60rem) { .parte-c { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-6); } .parte-cab { position: sticky; top: calc(var(--alto-linea, 5rem) + var(--space-4)); align-self: start; } }
+@media (min-width: 60rem) { .parte-c { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-6); } .parte-cab { position: sticky; top: var(--space-4); align-self: start; } }
 .parte-c h3 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); }
 .parte-c .resumen { color: var(--ink-soft); margin: 0; }
 .secuencia { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
-.secuencia > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) var(--space-3); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--alto-linea, 5rem) + var(--space-4)); }
+.secuencia > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) var(--space-3); border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-4); }
 .secuencia .f { margin: 0; text-align: center; }
 .secuencia .f b { display: block; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
 .secuencia .f small { font-family: var(--font-mono); font-size: var(--size-meta); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
@@ -620,7 +609,7 @@ html.js .mes.activo { animation: aparece .35s var(--ease-out); }
 .lista-reglas li { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
 .lista-reglas b { font-family: var(--font-display); font-size: var(--step-1); }
 .lista-reglas p { margin: var(--space-2) 0 0; }
-@media (prefers-reduced-motion: reduce) { html.js .mes.activo { animation: none; } .cuadros-c a::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html.js .mes.activo { animation: none; } }
 
 </style>
 </head>
@@ -670,10 +659,6 @@ html.js .mes.activo { animation: aparece .35s var(--ease-out); }
 
 <section class="las-clases" id="clase-por-clase" aria-labelledby="t-lc">
   <h2 id="t-lc" class="titular h2">Clase por clase</h2>
-  <div class="linea-c">
-    <p class="linea-txt"><span class="toca-txt">Empieza el miércoles 24 de marzo</span><span class="viendo-txt" aria-hidden="true"></span></p>
-    <ol class="cuadros-c" aria-label="Las 15 clases"><li data-n="1" data-dia="2027-03-24" data-estado="toca"><a href="#c1" aria-label="Ir a la clase 1"></a></li><li data-n="2" data-dia="2027-03-31" data-estado="viene"><a href="#c2" aria-label="Ir a la clase 2"></a></li><li data-n="3" data-dia="2027-04-07" data-estado="viene"><a href="#c3" aria-label="Ir a la clase 3"></a></li><li data-n="4" data-dia="2027-04-14" data-estado="viene"><a href="#c4" aria-label="Ir a la clase 4"></a></li><li data-n="5" data-dia="2027-04-21" data-estado="viene"><a href="#c5" aria-label="Ir a la clase 5"></a></li><li data-n="6" data-dia="2027-04-28" data-estado="viene"><a href="#c6" aria-label="Ir a la clase 6"></a></li><li data-n="7" data-dia="2027-05-05" data-estado="viene"><a href="#c7" aria-label="Ir a la clase 7"></a></li><li data-n="8" data-dia="2027-05-12" data-estado="viene"><a href="#c8" aria-label="Ir a la clase 8"></a></li><li data-n="9" data-dia="2027-05-26" data-estado="viene"><a href="#c9" aria-label="Ir a la clase 9"></a></li><li data-n="10" data-dia="2027-06-02" data-estado="viene"><a href="#c10" aria-label="Ir a la clase 10"></a></li><li data-n="11" data-dia="2027-06-09" data-estado="viene"><a href="#c11" aria-label="Ir a la clase 11"></a></li><li data-n="12" data-dia="2027-06-16" data-estado="viene"><a href="#c12" aria-label="Ir a la clase 12"></a></li><li data-n="13" data-dia="2027-06-23" data-estado="viene"><a href="#c13" aria-label="Ir a la clase 13"></a></li><li data-n="14" data-dia="2027-06-30" data-estado="viene"><a href="#c14" aria-label="Ir a la clase 14"></a></li><li data-n="15" data-dia="2027-07-07" data-estado="viene"><a href="#c15" aria-label="Ir a la sustentación"></a></li></ol>
-  </div>
   <section class="parte-c" aria-labelledby="pt-pregunta"><div class="parte-cab"><p class="cornisa">La pregunta</p><h3 id="pt-pregunta">Por qué importa el presupuesto</h3><p class="resumen">Quién llega a la fila del presupuesto, quién no, y qué necesita una política para funcionar.</p></div><ol class="secuencia"><li class="fila-c" id="c1" data-n="1" data-dia="2027-03-24" data-estado="toca"><p class="f"><b>24</b><small>mar</small></p><div class="cuerpo"><p class="meta"><span class="estado">Te toca · </span>Clase 1 · Por qué importa el presupuesto</p><h4>¿Qué tiene que ver el presupuesto con la vida de un hogar pobre?</h4><p class="haces">Analizas un caso con el triángulo estratégico y decides qué vértice falla.</p><p class="mats"><a class="chip" href="../triangulo-estrategico/triangulo-estrategico.html"><small>Guía</small> Una buena idea pública necesita apoyo y capacidad</a></p></div></li></ol></section><section class="parte-c" aria-labelledby="pt-decidir"><div class="parte-cab"><p class="cornisa">Parte 1</p><h3 id="pt-decidir">Decidir</h3><p class="resumen">Cuánto se puede gastar, cuánto cuesta lo que ya hacemos, qué queda para lo nuevo y cómo se asigna por resultados.</p></div><ol class="secuencia"><li class="fila-c" id="c2" data-n="2" data-dia="2027-03-31" data-estado="viene"><p class="f"><b>31</b><small>mar</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 2 · Cuánto puede gastar el Estado</p><h4>¿Cuánto puede gastar el Estado, y por qué no alcanza para todo?</h4><p class="haces">Haces de Consejo Fiscal y opinas si una propuesta de gasto cabe en las reglas.</p><p class="mats"><a class="chip" href="../reglas-fiscales/1990-y-las-reglas-fiscales.html"><small>Guía</small> 1990 y las reglas fiscales</a></p></div></li><li class="fila-c" id="c3" data-n="3" data-dia="2027-04-07" data-estado="viene"><p class="f"><b>7</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 3 · Cómo se reparte el presupuesto</p><h4>¿Cómo se reparte lo que hay, y qué queda para lo nuevo?</h4><p class="haces">Buscas en la Consulta Amigable cuánto cuesta continuar un servicio y cuánto queda para una prioridad.</p></div></li><li class="fila-c" id="c4" data-n="4" data-dia="2027-04-14" data-estado="viene"><p class="f"><b>14</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 4 · Del gasto al resultado</p><h4>¿Por qué presupuestar por resultados?</h4><p class="haces">Comparas modelos de presupuesto por resultados y reconoces un programa presupuestal por dentro.</p><p class="mats"><a class="chip" href="../presupuesto-por-resultados/que-es-y-de-donde-viene-el-ppr.html"><small>Guía</small> Qué es y de dónde viene el PPR</a></p></div></li></ol></section><section class="parte-c" aria-labelledby="pt-disenar"><div class="parte-cab"><p class="cornisa">Parte 2</p><h3 id="pt-disenar">Diseñar lo que funciona</h3><p class="resumen">El problema medido en personas, sus causas con evidencia, la intervención y cómo saber si avanza.</p></div><ol class="secuencia"><li class="fila-c" id="c5" data-n="5" data-dia="2027-04-21" data-estado="viene"><p class="f"><b>21</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 5 · La condición de interés</p><h4>¿Cuál es el problema, medido en personas?</h4><p class="haces">Defines la condición de interés del caso de la anemia y separas magnitud de causa.</p><p class="mats"><a class="chip" href="../condicion-de-interes/condicion-de-interes.html"><small>Guía</small> Todo programa empieza por un problema bien medido</a></p></div></li><li class="fila-c" id="c6" data-n="6" data-dia="2027-04-28" data-estado="viene"><p class="f"><b>28</b><small>abr</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 6 · El modelo explicativo</p><h4>¿Qué lo causa, y cómo lo sabemos?</h4><p class="haces">Valoras el respaldo de cada relación causal y usas la IA para buscar evidencia, sin delegarle la lectura.</p><p class="mats"><a class="chip" href="../modelo-explicativo/cadena-desde-la-solucion.html"><small>Guía</small> La cadena parte del problema, no de la solución</a><a class="chip" href="../modelo-explicativo/revision-de-evidencia-con-ia.html"><small>Guía</small> La IA busca la evidencia; leerla y pesarla es tuyo</a></p></div></li><li class="fila-c" id="c7" data-n="7" data-dia="2027-05-05" data-estado="viene"><p class="f"><b>5</b><small>may</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 7 · Modelo prescriptivo y teoría de cambio</p><h4>¿Qué intervención lo cambia, y por qué camino?</h4><p class="haces">En tríos, eliges la intervención y escribes su teoría de cambio, distinguiendo producto de resultado.</p></div></li><li class="fila-e" data-dia="2027-05-05"><p class="f"><b>5</b><small>may</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Reporte parcial 1</h4></div></li><li class="fila-c" id="c8" data-n="8" data-dia="2027-05-12" data-estado="viene"><p class="f"><b>12</b><small>may</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 8 · Indicadores y costo-efectividad</p><h4>¿Cómo sabremos si avanza, y cuánto cuesta cada logro?</h4><p class="haces">Construyes indicadores con línea de base y meta, y comparas costo-efectividad.</p></div></li><li class="fila-s" data-dia="2027-05-19"><p class="f"><b>19</b><small>may</small></p><div class="cuerpo"><p class="meta">Semana de exámenes parciales</p><h4>No hay clase</h4></div></li><li class="fila-e" data-dia="2027-05-19"><p class="f"><b>19</b><small>may</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Reporte parcial 2</h4></div></li></ol></section><section class="parte-c" aria-labelledby="pt-saber"><div class="parte-cab"><p class="cornisa">Parte 3</p><h3 id="pt-saber">Saber si funciona</h3><p class="resumen">Cuándo un dato cambia conductas y qué pregunta responde cada evaluación.</p></div><ol class="secuencia"><li class="fila-c" id="c9" data-n="9" data-dia="2027-05-26" data-estado="viene"><p class="f"><b>26</b><small>may</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 9 · El seguimiento</p><h4>¿Cuándo un dato cambia conductas?</h4><p class="haces">Con los casos de Punjab y Semáforo Escuela, decides qué dato, en manos de quién, cambiaría lo que pasa.</p><p class="mats"><a class="chip" href="../seguimiento/lectura-barber-punjab.html"><small>Guía</small> Barber con lupa</a></p></div></li><li class="fila-c" id="c10" data-n="10" data-dia="2027-06-02" data-estado="viene"><p class="f"><b>2</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 10 · La evaluación</p><h4>¿Funcionó? Qué pregunta responde cada evaluación.</h4><p class="haces">Eliges la evaluación que responde cada pregunta de política y lees cómo se usan en el Perú.</p><p class="mats"><a class="chip" href="../evaluacion/evaluacion-de-impacto.html"><small>Guía</small> Evaluación de impacto</a></p></div></li><li class="fila-e" data-dia="2027-06-02"><p class="f"><b>2</b><small>jun</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Reporte parcial 3</h4></div></li></ol></section><section class="parte-c" aria-labelledby="pt-posible"><div class="parte-cab"><p class="cornisa">Parte 4</p><h3 id="pt-posible">Hacerlo posible</h3><p class="resumen">Quién puede vetarlo, cómo se gana el respaldo y quién lo opera, con qué.</p></div><ol class="secuencia"><li class="fila-c" id="c11" data-n="11" data-dia="2027-06-09" data-estado="viene"><p class="f"><b>9</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 11 · Legitimidad y apoyo</p><h4>¿Quién puede vetarlo, y cómo se gana el respaldo?</h4><p class="haces">Mapeas actores y vetos con la Ley 30288 y preparas cómo comunicar tu propuesta.</p></div></li><li class="fila-c" id="c12" data-n="12" data-dia="2027-06-16" data-estado="viene"><p class="f"><b>16</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 12 · Capacidad operativa</p><h4>¿Quién lo opera, y con qué?</h4><p class="haces">Revisas la capacidad operativa de Cuna Más y la de tu propuesta.</p></div></li></ol></section><section class="parte-c" aria-labelledby="pt-cierre"><div class="parte-cab"><p class="cornisa">Cierre</p><h3 id="pt-cierre">Tu propuesta</h3><p class="resumen">Lo real después de las herramientas, tu programa integrado y su sustentación.</p></div><ol class="secuencia"><li class="fila-c" id="c13" data-n="13" data-dia="2027-06-23" data-estado="viene"><p class="f"><b>23</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 13 · Documental «La Señal»</p><h4>¿Cómo se ve todo esto en la realidad?</h4><p class="haces">Ves el documental «La Señal» y lo analizas con las herramientas del curso (informe individual).</p></div></li><li class="fila-e" data-dia="2027-06-28"><p class="f"><b>28</b><small>jun</small></p><div class="cuerpo"><p class="meta">Entrega · individual</p><h4>Informe de análisis de caso: «La Señal»</h4></div></li><li class="fila-c" id="c14" data-n="14" data-dia="2027-06-30" data-estado="viene"><p class="f"><b>30</b><small>jun</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Clase 14 · Cierre y taller del trabajo final</p><h4>¿Tu propuesta resiste las preguntas?</h4><p class="haces">Integras tu programa en taller y lo pruebas con preguntas de otros grupos.</p></div></li><li class="fila-c" id="c15" data-n="15" data-dia="2027-07-07" data-estado="viene"><p class="f"><b>7</b><small>jul</small></p><div class="cuerpo"><p class="meta"><span class="estado"></span>Sustentación · Sustentación del trabajo final</p><h4>Sustentación del trabajo final</h4><p class="haces">Presentas y defiendes la propuesta de tu grupo.</p><p class="mats"><a class="chip" href="../trabajo-final/trabajo-final-pautas-generales.pdf"><small>Pautas · PDF</small> Pautas del trabajo final</a></p></div></li><li class="fila-e" data-dia="2027-07-07"><p class="f"><b>7</b><small>jul</small></p><div class="cuerpo"><p class="meta">Entrega · en grupo</p><h4>Trabajo final</h4></div></li></ol></section>
 </section>
 
@@ -696,7 +681,7 @@ html.js .mes.activo { animation: aparece .35s var(--ease-out); }
   <p>Contacto: <a href="mailto:jpsilva@pucp.edu.pe">jpsilva@pucp.edu.pe</a></p>
   <p>Fuentes: organismos multilaterales, revistas indexadas y fuentes oficiales peruanas; lo que no tiene fuente verificada se marca «basado en razonamiento».</p>
   <div class="pie-fin">
-    <p>Actualizado: 8 de diciembre de 2026.</p>
+    <p>Actualizado: 9 de diciembre de 2026.</p>
     <button id="theme-btn" class="boton-tema" type="button">Tema</button>
   </div>
 </footer>
@@ -858,26 +843,14 @@ var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var p = new URLSearchParams(location.search).get('fecha');
   var hoy = p ? new Date(p + 'T12:00:00') : new Date();
   var iso = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
-  var TOTAL = 15;
-  var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
-  var DIA = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  function larga(s) { var d = new Date(s + 'T12:00:00'); return DIA[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()]; }
-  function quien(n) { return n === TOTAL ? 'la sustentación' : 'la clase ' + n; }
   function faltan(f) { var d = Math.round((new Date(f + 'T12:00:00') - hoy) / 864e5); return d > 1 ? 'faltan ' + d + ' días' : d === 1 ? 'mañana' : d === 0 ? 'hoy' : 'ya pasó'; }
   /* qué toca: la próxima clase y la próxima entrega */
   var filas = Array.prototype.slice.call(document.querySelectorAll('.fila-c'));
   var toca = filas.find(function (li) { return li.dataset.dia >= iso; });
-  var tocaN = toca ? +toca.dataset.n : 0;
   filas.forEach(function (li) {
     var e = li.dataset.dia < iso ? 'dictada' : (li === toca ? 'toca' : 'viene');
     li.dataset.estado = e; li.querySelector('.estado').textContent = e === 'dictada' ? 'Dictada · ' : e === 'toca' ? 'Te toca · ' : '';
   });
-  var cuadros = Array.prototype.slice.call(document.querySelectorAll('.cuadros-c li'));
-  cuadros.forEach(function (c) { c.dataset.estado = c.dataset.dia < iso ? 'dictada' : (+c.dataset.n === tocaN ? 'toca' : 'viene'); });
-  var primera = filas.length ? filas[0].dataset.dia : '';
-  var lunes = new Date(primera + 'T12:00:00'); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
-  var tt = document.querySelector('.toca-txt');
-  if (tt) tt.textContent = !toca ? 'Las ' + TOTAL + ' clases ya se dictaron' : (hoy >= lunes ? 'Te toca ' + quien(tocaN) + ', el ' + larga(toca.dataset.dia) : 'Empieza el ' + larga(primera));
   document.querySelectorAll('.viene-c').forEach(function (a) { a.hidden = !(a.dataset.desde <= iso && iso <= a.dataset.hasta); });
   var proxE = null;
   document.querySelectorAll('.prox-ent li[data-fecha]').forEach(function (li) {
@@ -901,28 +874,6 @@ var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ir(n) { k = Math.max(0, Math.min(meses.length - 1, n)); meses.forEach(function (m, j) { m.classList.toggle('activo', j === k); }); ant.disabled = k === 0; sig.disabled = k === meses.length - 1; }
   ant.addEventListener('click', function () { ir(k - 1); }); sig.addEventListener('click', function () { ir(k + 1); });
   ir(k);
-  /* la línea de 15: el marco sigue la clase que estás viendo */
-  var linea = document.querySelector('.linea-c'), vt = document.querySelector('.viendo-txt'), sec = document.querySelector('.las-clases');
-  function alto() { if (linea) document.documentElement.style.setProperty('--alto-linea', linea.offsetHeight + 'px'); }
-  alto(); window.addEventListener('resize', alto);
-  var actual = 0, pendiente = false;
-  function mira() {
-    pendiente = false;
-    var tope = (linea ? linea.getBoundingClientRect().bottom : 0) + window.innerHeight * 0.2, n = 0;
-    var r = sec.getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) filas.forEach(function (li) { if (li.getBoundingClientRect().top <= tope) n = +li.dataset.n; });
-    if (n === actual) return; actual = n;
-    cuadros.forEach(function (c) { c.classList.toggle('viendo', +c.dataset.n === n); });
-    vt.textContent = n ? 'Estás viendo ' + quien(n) : '';
-  }
-  window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(mira); } }, { passive: true });
-  mira();
-  cuadros.forEach(function (c) {
-    c.querySelector('a').addEventListener('click', function (e) {
-      var f = document.getElementById('c' + c.dataset.n); if (!f) return;
-      e.preventDefault(); f.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', '#c' + c.dataset.n);
-    });
-  });
   /* calculadora */
   var calc = document.getElementById('calc');
   if (calc) calc.addEventListener('input', function () {
