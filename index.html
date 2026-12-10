@@ -337,11 +337,11 @@ html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
 .entradas a:hover b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .entradas span { color: var(--ink-soft); }
 .cifra-banda { display: grid; gap: var(--space-3) var(--space-6); padding-block: var(--space-7); border-bottom: 1px solid var(--line); align-items: end; }
-.cifra-banda .numero { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.6rem, 15vw, 10rem); line-height: .85; letter-spacing: -.045em; margin: 0; font-variant-numeric: tabular-nums; }
-.cifra-banda .numero small { display: block; font-size: var(--step-1); letter-spacing: 0; font-weight: 700; margin-top: var(--space-2); }
+.cifra-banda .numero { font-family: var(--font-display); font-weight: 800; --tam: clamp(3.6rem, 15vw, 10rem); font-size: var(--tam); line-height: .85; letter-spacing: -.045em; margin: 0; font-variant-numeric: tabular-nums; }
+.cifra-banda .numero small { display: block; font-size: var(--step-1); letter-spacing: 0; font-weight: 700; margin-top: calc(var(--tam) * .2 + var(--space-2)); } /* la coma y las letras con descendente bajan de la línea de .85: el rótulo empieza debajo */
 .cifra-banda h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; margin: 0 0 var(--space-3); max-width: 24ch; }
 .cifra-banda p { margin: 0 0 var(--space-2); }
-.cifra-banda .numero.largo { font-size: clamp(3rem, 12vw, 7.5rem); }
+.cifra-banda .numero.largo { --tam: clamp(3rem, 12vw, 7.5rem); }
 .rota-mando { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; max-width: none; }
 .rota-mando[hidden] { display: none; }
 .boton-otra { min-height: var(--tap); padding: 0 var(--space-4); font: inherit; font-weight: 700; color: var(--ink); background: transparent; border: 2px solid var(--ink); cursor: pointer; }
