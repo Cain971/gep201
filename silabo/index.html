@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es" data-identidad="grilla-modular" data-theme="light" class="fase-antes" data-inicio="2027-03-18" data-fin="2027-07-07">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sílabo 2027-1 · GEP201</title>
+<meta name="description" content="GEP201 Gestión Financiera del Estado (PUCP): clases, materiales y evaluación del curso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style data-bv="nucleo/tokens.css" data-version="1.3.0">
+/* base-visual · núcleo · tokens — v1.3.0 (sin cambio de valores: el ritmo de la escala de sala, en un comentario)
+   El contrato: los componentes y el motor SOLO leen estas variables (PLAN §2.3).
+   Cada identidad (identidades/*.css) redefine los colores, las fuentes, el radio
+   y la sombra; la escala de texto, espacio y movimiento es común.
+   Los valores de color de aquí son un respaldo neutro por si falta la identidad.
+   Papeles del acento (revisión del 2026-09-30, C1):
+   - --accent: lo que no es texto (marcas, rellenos, filetes, foco); basta 3:1.
+   - --accent-ink: el acento como texto. En las identidades que se proyectan
+     llega a 7:1 sobre --surface.
+   Extensiones opcionales (una identidad las define solo si las necesita):
+   - --font-figure: letra de la cifra protagonista (si falta, --font-display).
+   - --action, --on-action, --action-hover: el botón principal (si faltan, tinta
+     sobre papel y el acento al pasar el mouse).
+   - --phase y --slide-edge: borde de color en las diapositivas con la clase .fase.
+   v0.2.0 (exploraciones/2026-10-01-tipografia-escala/): una sola escala de página
+   ×1,25, cuyos pasos son también los pisos del celular en la diapositiva, y
+   --measure de 52ch (65 caracteres medidos a 16 px; los 68ch de antes daban 85).
+   v0.3.0 (exploraciones/2026-10-05-color-contraste/): los estados de la casa son
+   «solo lo que falla lleva color». --good puede ser la tinta sobre un gris neutro
+   (Grilla y Cuentas Claras); --warn avisa y --critical falla, siempre fuera de la
+   familia del acento. --ink-faint puede valer lo mismo que --ink-soft (un solo
+   gris). Muévete conserva su semáforo hasta la Etapa 4. Los respaldos de abajo no
+   cambian: solo rigen si falta la identidad.
+   v0.4.0 (exploraciones/2026-10-09-semaforo-y-acento/): colores de señal, cada
+   color dice una sola cosa. El acento es «mira esto» y «lo que sigue»; el semáforo,
+   verde «cumple», amarillo «en riesgo» y rojo «no cumple». Cada estado tiene el
+   mismo vocabulario que el acento:
+   - --good: la señal plena, lo que no es texto (barras, marcas); basta 3:1;
+   - --good-ink: el estado como texto; en las identidades que se proyectan, 7:1
+     sobre --surface, --paper y su fondo;
+   - --good-soft: el fondo de la etiqueta.
+   Igual para --warn y --critical. Ningún texto va sobre la señal plena.
+   v0.5.0 (exploraciones/2026-10-09-espaciado-ritmo/): el marco de la diapositiva,
+   «un eje y dos ritmos». Los tokens --slide-* NO se definen aquí: los define y los
+   redefine deck.css en .slide .pad (en cqw, así escalan con la diapositiva) y
+   las composiciones los leen. Son parte del contrato:
+   - --slide-line: la unidad del ritmo, una línea del cuerpo (desde la v1.3.0, 20 px × 1,4 = 28 px;
+     en la escala grande, 25 × 1,4 = 35 px);
+   - --slide-gap: entre bloques de evidencia (una línea; media en la .densa);
+   - --slide-gap-head: kicker → título (el título va pegado a su kicker);
+   - --slide-gap-title: título → evidencia (una línea; dos tercios en la .densa);
+   - --slide-gutter: el canal entre columnas (una línea);
+   - --slide-source-gap: relleno sobre la fuente (0: la fuente es solo la fuente);
+     desde la v0.6.0 solo rige donde la fuente sigue en el flujo (el celular);
+   - --slide-pad-top, --slide-pad-x, --slide-pad-bottom: el margen al borde, que fija
+     el eje donde empieza el kicker (7, 8 y 8 cqw; abajo, 5,5 en la .densa).
+   v0.6.0 (exploraciones/2026-10-11-componentes/): sin tokens nuevos. La ficha usa los
+   que ya hay (--surface, --mark, --radius, --shadow y los -soft de los estados).
+   v0.7.0 (exploraciones/2026-10-11-extraccion/): --qr-ink y --qr-paper, el QR del cierre. Son fijos,
+   negro sobre blanco en todas las identidades y en los dos temas (varios lectores no leen un QR
+   invertido): ninguna identidad los redefine.
+   v1.0.0 (formalizar): el contrato queda congelado en nucleo/contrato.json, que lista cada token en su grupo
+   (identidad, común, opcionales, marco, parámetros del autor e internas). Desde aquí, en 1.x esas listas solo
+   crecen: quitar o renombrar un token es de la 2.0. Sus valores sí se pueden afinar. Este archivo no cambia
+   de valores respecto de la v0.7.0. `python herramientas/ensamblar.py contrato` lo comprueba. */
+:root {
+  /* color */
+  --paper: #FAFAF8;        /* fondo de la página */
+  --surface: #FFFFFF;      /* tarjetas, bloques elevados y la diapositiva */
+  --ink: #16181A;          /* texto principal */
+  --ink-soft: #4A4F54;     /* texto secundario */
+  --ink-faint: #5E636A;    /* metadatos, fuentes, pies */
+  --line: #D9DCDF;         /* filetes y bordes finos (decorativos) */
+  --mark: #878C94;         /* marcas secundarias de los gráficos: 3:1 sobre --surface */
+  --accent: #1F4E79;       /* acento racionado: una decisión por bloque */
+  --accent-soft: #E3ECF5;  /* fondo de resaltado */
+  --accent-ink: #163A5C;   /* el acento como texto */
+  --on-accent: #FFFFFF;    /* texto sobre --accent */
+  --good: #1D6B4F;  --good-ink: #1D6B4F;  --good-soft: #E1F0E9;              /* «cumple» */
+  --warn: #8A5A00;  --warn-ink: #8A5A00;  --warn-soft: #F7ECD6;              /* «en riesgo» */
+  --critical: #A8322A;  --critical-ink: #A8322A;  --critical-soft: #F6E1DE;  /* «no cumple» */
+  --backdrop: #000000;     /* alrededor de la diapositiva al proyectar */
+  --qr-ink: #000000;  --qr-paper: #FFFFFF;  /* el QR: fijos, no los redefine ninguna identidad (v0.7.0) */
+
+  /* tipografía */
+  --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-text);
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: .8125rem;     /* 13 px: etiquetas y pies; nada baja de 12 px. La escala no
+                              cambia en v0.2.0: sus pasos son los pisos del celular */
+  --step-0: 1rem;          /* cuerpo */
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: 3.052rem;      /* escala 1,25 */
+  --leading: 1.55;
+  --leading-tight: 1.15;
+  --measure: 52ch;         /* largo de línea: 65 caracteres medidos (45–75) */
+
+  /* tamaños por contexto: los componentes los leen y .slide los redefine en cqw
+     (así cada componente se define una sola vez; revisión, D1) */
+  --size-meta: var(--step--1);      /* kicker, fuente, etiquetas, botones, pie */
+  --size-body: var(--step-0);
+  --size-title: var(--step-3);
+  --size-title-xl: var(--step-4);
+  --size-figure: var(--step-5);
+  --measure-title: 30ch;
+
+  /* espacio y forma */
+  --space-1: .25rem;  --space-2: .5rem;  --space-3: .75rem;  --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2rem;   --space-7: 3rem;    --space-8: 4.5rem;
+  --radius: 4px;
+  --shadow: none;
+  --tap: 44px;             /* objetivo táctil (meta AAA de la casa) */
+
+  /* movimiento */
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; }
+}
+</style>
+<style data-bv="identidades/grilla-modular.css" data-version="1.0.0">
+/* base-visual · identidad · Grilla modular — v1.0.0 (la 1.0; sin cambios desde la v0.4.0)
+   Fuente: decks de la Unidad III de GEP201 (tokens de diapositiva --s*) y app de
+   evaluación (mismos valores). Exploración: exploraciones/2026-09-22-direcciones-suizas/.
+   Un solo rojo, racionado: significa "mira esto", no "malo" (ficha del 2026-09-22;
+   decisión de JP del 2026-09-30). Por eso --critical ya no repite el acento.
+   Modo oscuro [derivado]: los decks de GEP201 no tienen modo oscuro (sus colores
+   son fijos); se parte del marco oscuro de las páginas de exploración (#16140F…).
+   Los decks se ven claros por defecto (deck.js); el oscuro es para quien lo elige.
+   Ajustados al extraer (2026-09-30): --good #12805F → #027A59 y --warn #B45309 →
+   #AD4D00 (los de la app no llegaban a 4,5:1 sobre sus fondos suaves).
+   v0.1.1, valores provisionales hasta la exploración de color (revisión, C1–C4):
+   --ink-faint a 7:1 (#5A574E → #56534A); --accent-ink, el rojo del texto, ya da
+   7,2:1 (#A32218, el registro del #B01008 de Quarto); --critical, un vino
+   (#8B2241) distinto del bermellón; --mark para las barras secundarias (3:1).
+   --surface es la diapositiva (#FAFAF8) y --paper el marco (#F7F5F0), como en los
+   decks: la superficie es la más clara, igual que en Cuentas Claras.
+   v0.3.0 (exploraciones/2026-10-05-color-contraste/, decisión de JP del 2026-10-05):
+   - Los dos rojos se quedan: el vivo (--accent) para barras y foco, que solo pide
+     3:1, y el oscuro para el texto, afinado a #A12016 para llegar a 7:1 también
+     sobre el papel (antes #A32218, 6,89:1; ΔE 0,006, no se ve).
+   - Estados, «solo lo que falla lleva color»: «cumple» en tinta sobre un gris
+     neutro, «en riesgo» en ámbar y «no cumple» en morado, fuera de la familia del
+     rojo (el rojo significa "mira esto"). Los tres a 7:1 sobre su fondo.
+   - Un solo gris secundario: --ink-faint = --ink-soft. La letra (mono, mayúsculas)
+     ya separa el kicker de la fuente; el token se conserva por contrato.
+   v0.4.0 (exploraciones/2026-10-09-semaforo-y-acento/, decisión de JP del 2026-10-09):
+   colores de señal, cada color dice una sola cosa, como en la señalética de seguridad.
+   - Azul ultramar, «mira esto» y «lo que sigue»: la cifra, la barra destacada, los
+     enlaces y el foco. Reemplaza al rojo como acento.
+   - El semáforo: rojo, «no cumple» (el vivo de antes es su señal, y el de texto se
+     oscurece a #9C150C para llegar a 7:1 sobre su fondo); amarillo dorado, «en
+     riesgo»; verde azulado (h 164), «cumple» y «hecho», que con deuteranopía se
+     separa del rojo (ΔE 0,094; uno amarillento quedaba a 0,036).
+   - Cada estado en tres tokens: la señal plena (--good, para gráficos), su texto
+     (--good-ink, a 7:1 sobre la diapositiva, el papel y su fondo) y su fondo
+     (--good-soft). El amarillo pleno no llega a 3:1 sobre el papel: en un gráfico
+     va con borde o etiqueta.
+   - Papel, tinta, el gris único, filetes y marcas: sin cambios. */
+[data-identidad="grilla-modular"] {
+  --paper: #F7F5F0;  --surface: #FAFAF8;
+  --ink: #0A0A08;  --ink-soft: #3F3D37;  --ink-faint: #3F3D37;
+  --line: #D8D5C9;  --mark: #8C897F;
+  --accent: #2B4CAD;  --accent-soft: #E6EDFC;  --accent-ink: #2B4CAD;  --on-accent: #FFFFFF;
+  --good: #007754;  --good-ink: #005B3F;  --good-soft: #D9F5E7;
+  --warn: #FCC100;  --warn-ink: #654C00;  --warn-soft: #FFEDC5;
+  --critical: #C0281C;  --critical-ink: #9C150C;  --critical-soft: #FDE7E3;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius: 0px;
+  --shadow: none;
+}
+[data-identidad="grilla-modular"][data-theme="dark"] {
+  --paper: #16140F;  --surface: #1E1B15;
+  --ink: #EFEAE0;  --ink-soft: #CFC7B7;  --ink-faint: #CFC7B7;
+  --line: #332E24;  --mark: #726A59;
+  --accent: #5B85F2;  --accent-soft: #232D45;  --accent-ink: #80A4F8;  --on-accent: #16140F;
+  --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
+  --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
+  --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+}
+@media (prefers-color-scheme: dark) {
+  [data-identidad="grilla-modular"]:not([data-theme="light"]) {
+    --paper: #16140F;  --surface: #1E1B15;
+    --ink: #EFEAE0;  --ink-soft: #CFC7B7;  --ink-faint: #CFC7B7;
+    --line: #332E24;  --mark: #726A59;
+    --accent: #5B85F2;  --accent-soft: #232D45;  --accent-ink: #80A4F8;  --on-accent: #16140F;
+    --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
+    --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
+    --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+  }
+}
+</style>
+<style data-bv="nucleo/base.css" data-version="1.0.0">
+/* base-visual · núcleo · base — v1.0.0 (la 1.0; sin cambios desde la v0.2.0)
+   Lo mínimo común a todo producto: documento, texto, enlaces, foco y movimiento.
+   Solo lee tokens. Recoge lo aprendido al corregir docencia (2026-09-30): enlaces
+   subrayados, foco visible, movimiento reducido y contenido visible sin JS.
+   v0.1.1: los enlaces usan el acento de texto, y la numeración y las viñetas van
+   en mono y en tinta (el rojo racionado: la estructura la marca la mono).
+   v0.1.2: body declara su color, su letra y su interlineado, no solo el fondo.
+   Si los hereda de html, cualquier estilo previo sobre body los pisa: el
+   esqueleto de un Artifact pone un color casi negro y 14 px de sistema, y el
+   texto quedaba oscuro sobre fondo oscuro, en otra letra y apretado.
+   v0.2.0 (dimensión 1): la numeración de las listas va en mono, al tamaño de los
+   metadatos (--size-meta) y sin punto: marca la estructura sin competir con el
+   texto (F3; decisión de JP, 2026-10-01). Sin ceros a la izquierda: esos quedan
+   para secuencias reales, como la agenda y el pie («06 / 23»). */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  font-family: var(--font-text); color: var(--ink); background: var(--paper);
+  line-height: var(--leading);
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); font-size: 1rem; line-height: var(--leading); }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--leading-tight); text-wrap: balance; margin: 0 0 var(--space-3); }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+img, svg, video { max-width: 100%; height: auto; }
+code, kbd, samp { font-family: var(--font-mono); font-size: max(12px, .92em); }
+li::marker { font-family: var(--font-mono); color: var(--ink-soft); }
+@counter-style bv-numero { system: extends decimal; suffix: "\2002"; }  /* «1 », sin punto */
+ol { list-style-type: bv-numero; }
+ol > li::marker { font-size: var(--size-meta); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* enlaces: se distinguen por algo más que el color (WCAG 1.4.1) */
+a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* movimiento reducido: sin animaciones ni desplazamiento suave */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* para lectores de pantalla: presente en el documento, invisible en pantalla */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+<style>
+/* El marco común del sitio GEP201 (etapa C, paso 1; registro en sitio/revision-diseno.md): lo que comparten todas
+   las páginas — el ancho, la cabecera, el salto al contenido y el pie. Solo tokens de grilla-modular.
+   Viene de exploraciones/comun.css (las maquetas del 4-dic); construir.py lo pone en el <style> de cada página. */
+:root { --ancho: 80rem; --canal: clamp(1rem, 4vw, 2.5rem); }
+body { font-feature-settings: "tnum" 0; }
+.envoltura { max-width: var(--ancho); margin-inline: auto; padding-inline: var(--canal); }
+
+/* Saltar al contenido: invisible hasta que llega el foco del teclado */
+.saltar { display: inline-flex; align-items: center; min-height: var(--tap); position: absolute; left: var(--canal); top: -10rem; z-index: 5; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--size-meta); }
+.saltar:focus { top: var(--space-2); }
+
+/* La cabecera: una sola línea en cualquier ancho (marca a la izquierda, las tres secciones a la derecha). No es
+   fija: en el celular no le quita pantalla a la lectura. */
+.barra { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--line); }
+.marca { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); letter-spacing: -.02em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.barra nav { display: flex; gap: 0 clamp(var(--space-3), 3vw, var(--space-5)); font-family: var(--font-mono); font-size: var(--size-meta); }
+.barra nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.barra nav a:hover { border-bottom-color: var(--mark); }
+.barra nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 500; }
+/* En 320 px (iPhone SE) las tres secciones no caben con la marca grande: se achican la marca y los espacios */
+@media (max-width: 23rem) {
+  .barra { gap: var(--space-2); }
+  .marca { font-size: var(--step-0); }
+  .barra nav { gap: 0 var(--space-2); }
+}
+
+/* El pie: quién, contacto, la regla de fuentes, la fecha y el tema (se elige una vez; por eso vive aquí y no
+   en la cabecera) */
+.pie { margin-top: var(--space-8); padding-block: var(--space-6); border-top: 2px solid var(--ink); font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); display: grid; gap: var(--space-2); }
+.pie p { margin: 0; max-width: 80ch; }
+.pie .pie-fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
+.boton-tema { min-height: var(--tap); padding: 0 var(--space-4); font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--mark); cursor: pointer; }
+.boton-tema:hover { border-color: var(--ink); }
+
+/* Utilidades de texto */
+.mono.mono { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .02em; }
+.suave { color: var(--ink-soft); }
+/* Sin flecha: la navegación se dice con palabras (firma F3; puerta del 2026-12-08) */
+a.flecha { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+
+[hidden] { display: none !important; }
+[data-solo] { display: none !important; }
+html.fase-antes [data-solo~="antes"], html.fase-ciclo [data-solo~="ciclo"], html.fase-despues [data-solo~="despues"] { display: revert !important; }
+.cabecera { padding-block: var(--space-6) var(--space-4); border-bottom: 3px solid var(--ink); }
+.cabecera .nombre-pub { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 9vw, 6.5rem); line-height: .92; letter-spacing: -.035em; margin: 0; max-width: none; }
+html.fase-ciclo .cabecera { padding-block: var(--space-4) var(--space-3); }
+html.fase-ciclo .cabecera .nombre-pub { font-size: clamp(1.7rem, 5vw, 3.2rem); }
+.fechario { max-width: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--ink); }
+.franja { padding-block: var(--space-5) var(--space-6); border-bottom: 1px solid var(--line); }
+.franja-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.franja-cab h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0; }
+.franja-cab p { margin: 0; }
+.semana { display: grid; gap: var(--space-5); }
+.sesion-viene { background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); }
+.sesion-viene .cuando { font-family: var(--font-mono); font-size: var(--size-meta); margin: 0 0 var(--space-2); max-width: none; }
+.sesion-viene h3, .sesion-viene h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 4.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 var(--space-2); max-width: 22ch; }
+.sesion-viene .que { margin: 0 0 var(--space-4); color: var(--ink-soft); max-width: 48ch; }
+.mats { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: var(--space-2); }
+.mats li { margin: 0; }
+.mats a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-3); min-height: calc(var(--tap) + var(--space-3)); padding: var(--space-2) var(--space-4); background: var(--paper); border: 1px solid var(--mark); color: var(--ink); text-decoration: none; }
+.mats a:hover { border-color: var(--ink); }
+.mats b { display: block; font-weight: 700; }
+.mats small { display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.mats .ir { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent-ink); }
+.mats .principal a { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.mats .principal small, .mats .principal .ir { color: var(--paper); }
+.sin-material { color: var(--ink-soft); font-size: var(--size-meta); margin: 0; }
+.mats + .sin-material { margin-top: var(--space-2); }
+.entregas { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.entregas h3, .entregas h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.entregas ol { list-style: none; margin: 0; padding: 0; max-width: none; }
+.entrega { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--space-3); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.entrega .dia { grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; min-width: 3ch; }
+.entrega .dia small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: var(--size-meta); letter-spacing: .04em; }
+.entrega b { display: block; }
+.entrega .det { color: var(--ink-soft); font-size: var(--size-meta); }
+.entregas .nota-paideia { margin: var(--space-3) 0 0; font-size: var(--size-meta); color: var(--ink-soft); }
+.portada { display: grid; gap: var(--space-6); padding-block: var(--space-6); border-bottom: 1px solid var(--line); }
+.portada h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 var(--space-4); max-width: 22ch; }
+html.fase-ciclo .portada h1 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); }
+.portada .entrada { font-size: var(--step-1); line-height: 1.45; max-width: 46ch; margin: 0; }
+.columna { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.columna h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; margin: var(--space-2) 0; }
+.columna p { margin: 0 0 var(--space-3); max-width: none; }
+.fuente { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.entradas { display: grid; border-bottom: 1px solid var(--line); }
+.entradas a { display: block; padding: var(--space-4) 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.entradas a:first-child { border-top: 0; }
+.entradas b { display: block; font-size: var(--step-1); font-family: var(--font-display); }
+.entradas a:hover b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.entradas span { color: var(--ink-soft); }
+.cifra-banda { display: grid; gap: var(--space-3) var(--space-6); padding-block: var(--space-7); border-bottom: 1px solid var(--line); align-items: end; }
+.cifra-banda .numero { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.6rem, 15vw, 10rem); line-height: .85; letter-spacing: -.045em; margin: 0; font-variant-numeric: tabular-nums; }
+.cifra-banda .numero small { display: block; font-size: var(--step-1); letter-spacing: 0; font-weight: 700; margin-top: var(--space-2); }
+.cifra-banda h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; margin: 0 0 var(--space-3); max-width: 24ch; }
+.cifra-banda p { margin: 0 0 var(--space-2); }
+.cifra-banda .numero.largo { font-size: clamp(3rem, 12vw, 7.5rem); }
+.rota-mando { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; max-width: none; }
+.rota-mando[hidden] { display: none; }
+.boton-otra { min-height: var(--tap); padding: 0 var(--space-4); font: inherit; font-weight: 700; color: var(--ink); background: transparent; border: 2px solid var(--ink); cursor: pointer; }
+.boton-otra:hover { background: var(--ink); color: var(--paper); }
+.boton-otra:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.columna .rota-mando { margin-top: var(--space-2); }
+.bloque-titulo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-7); margin-bottom: var(--space-4); }
+.bloque-titulo h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); letter-spacing: -.02em; line-height: 1.05; margin: 0; max-width: 26ch; }
+.bloque-titulo p { margin: 0; }
+.hoy { padding-block: var(--space-5) var(--space-4); }
+.hoy p { margin: 0; max-width: none; }
+.todas { margin-top: var(--space-7); }
+.todas > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); margin: 0 0 var(--space-2); }
+.avance { margin: 0 0 var(--space-2); }
+.avance p { margin: 0 0 var(--space-2); font-weight: 700; max-width: none; }
+.tramos { list-style: none; display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; margin: 0; padding: 0; max-width: 46rem; }
+.tramos li { margin: 0; height: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.tramos li[data-estado="dictada"] { background: var(--ink); }
+.tramos li[data-estado="proxima"] { background: var(--accent); border-color: var(--accent); }
+.estado { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .04em; color: var(--ink-soft); }
+[data-estado="proxima"] .estado { color: var(--accent-ink); font-weight: 500; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; max-width: none; }
+.chips li { margin: 0; }
+.chips a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); text-decoration: none; font-size: var(--size-meta); }
+.chips a:hover { border-color: var(--ink); }
+.chips small { font-family: var(--font-mono); font-size: 1em; color: var(--ink-soft); }
+.chips .aviso { font-size: var(--size-meta); color: var(--ink-soft); align-self: center; }
+.sum-unidad { margin-top: var(--space-5); }
+.sum-unidad > h3 { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; margin: 0; padding-bottom: var(--space-1); border-bottom: 2px solid var(--ink); }
+.sum-lista { list-style: none; margin: 0; padding: 0; max-width: none; }
+.fila { display: grid; grid-template-columns: 3rem 1fr; grid-template-areas: "num fecha" "num cuerpo"; gap: var(--space-1) var(--space-3); margin: 0; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-5); }
+.fila .num { grid-area: num; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
+.fila .fecha { grid-area: fecha; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.fila .cuerpo { grid-area: cuerpo; }
+.fila .cuerpo b { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; }
+.fila .cuerpo p { margin: var(--space-1) 0 0; color: var(--ink-soft); max-width: 60ch; }
+.fila[data-estado="dictada"] .num, .fila[data-estado="dictada"] .cuerpo b { color: var(--ink-soft); }
+.fila[data-estado="proxima"] { background: var(--surface); outline: 2px solid var(--ink); outline-offset: -2px; padding-inline: var(--space-3); }
+.fila.otra .num { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--accent-ink); padding-top: .2em; }
+.fila.otra .cuerpo b { font-family: inherit; font-size: 1rem; }
+.fila.sin-clase .cuerpo b { font-weight: 400; color: var(--ink-soft); }
+.semana.pareja { align-items: stretch; }
+.semana + .leyenda { margin-top: var(--space-3); }
+.semana.pareja > div:first-child { display: grid; }
+.lateral { display: flex; flex-direction: column; gap: var(--space-5); border: 2px solid var(--ink); padding: var(--space-5); }
+.lateral .entregas { border-top: 0; padding-top: 0; }
+.lateral .entrega:last-child { border-bottom: 0; }
+.escribeme { margin-top: auto; border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.escribeme h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin: 0 0 var(--space-2); }
+.escribeme p { margin: 0 0 var(--space-3); max-width: 40ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 var(--space-5); font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: var(--paper); background: var(--ink); border: 1px solid var(--ink); text-decoration: none; }
+.boton:hover { background: var(--accent); border-color: var(--accent); }
+.boton.secundario { color: var(--ink); background: transparent; border-color: var(--mark); }
+.boton.secundario:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+.boton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.perfil { display: grid; gap: var(--space-5); align-items: end; }
+.perfil img { display: block; width: 100%; max-width: 20rem; height: auto; border: 2px solid var(--ink); }
+.perfil p { margin: 0 0 var(--space-3); max-width: 56ch; }
+.perfil .entrada { margin-bottom: var(--space-4); }
+.perfil img { max-width: 16rem; }
+.seccion > h3 { font-family: var(--font-display); font-size: var(--step-1); margin: var(--space-6) 0 var(--space-2); }
+.trayecto { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+.trayecto li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.trayecto .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .15em; }
+.trayecto b { display: block; }
+.trayecto span:last-child span { color: var(--ink-soft); }
+.fichas .fuente { margin-top: var(--space-2); }
+.proy-lista { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.proy-lista li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-3); margin: 0; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.proy-lista .cuando { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .3em; }
+.proy-lista h3 { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; margin: 0 0 var(--space-1); }
+.proy-lista p { margin: 0 0 var(--space-1); max-width: 60ch; }
+.proy-lista .rol { font-size: var(--size-meta); color: var(--ink-soft); }
+.proy-lista .dato { font-weight: 700; }
+.proy-lista .dato b { color: var(--accent-ink); }
+.trayecto { border-top: 3px solid var(--ink); }
+@media (max-width: 30rem) { .proy-lista li, .trayecto li { grid-template-columns: 1fr; gap: var(--space-1); } }
+.cab-pagina { padding-block: var(--space-6) var(--space-5); border-bottom: 3px solid var(--ink); }
+.cab-pagina h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; margin: var(--space-2) 0 var(--space-3); max-width: 24ch; }
+.cab-pagina .entrada { font-size: var(--step-1); max-width: 52ch; margin: 0; }
+.seccion { padding-top: var(--space-7); }
+.seccion > h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.1; margin: var(--space-1) 0 var(--space-4); max-width: 30ch; }
+.resultados { list-style: none; margin: 0; padding: 0; max-width: none; counter-reset: res; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.resultados li { margin: 0; counter-increment: res; border-top: 2px solid var(--ink); padding-top: var(--space-3); display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 var(--space-3); }
+.resultados li::before { content: counter(res); grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; }
+.resultados li p { margin: 0 0 var(--space-1); }
+.resultados details { font-size: var(--size-meta); color: var(--ink-soft); }
+.resultados summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
+.barras { list-style: none; margin: 0; padding: 0; max-width: 46rem; display: grid; gap: var(--space-3); }
+.barras li { margin: 0; display: grid; gap: var(--space-1); }
+.barras .barra-dato { height: var(--space-4); background: var(--ink); }
+.barras .barra-dato.acento { background: var(--accent); }
+.fichas { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; max-width: none; }
+.fichas li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-3); }
+.fichas b { display: block; font-family: var(--font-display); font-size: var(--step-1); margin-bottom: var(--space-2); }
+.fichas p { margin: 0; }
+.calc { display: grid; gap: var(--space-3); max-width: 40rem; background: var(--surface); border: 2px solid var(--ink); padding: var(--space-5); }
+.calc .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
+.calc label { display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--size-meta); }
+.calc input { width: 100%; min-width: 0; box-sizing: border-box; min-height: var(--tap); font: inherit; font-size: var(--step-1); padding: 0 var(--space-2); border: 1px solid var(--mark); background: var(--paper); color: var(--ink); }
+.calc output { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); }
+.calc p { margin: 0; }
+.refs { list-style: none; margin: 0; padding: 0; max-width: 66ch; }
+.refs li { margin: 0 0 var(--space-3); padding-left: 2em; text-indent: -2em; }
+.refs a, .fuente a { overflow-wrap: anywhere; }
+.lista { max-width: 66ch; }
+.unidades-curso { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 3px solid var(--ink); }
+.unidades-curso li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); margin: 0; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+.unidades-curso a { display: flex; gap: var(--space-3); align-items: baseline; font-weight: 700; min-height: var(--tap); align-items: center; }
+.unidades-curso .rom { font-family: var(--font-display); font-weight: 800; min-width: 2.6ch; color: var(--ink); }
+.cuadros { display: flex; gap: 3px; }
+.cuadros i { display: block; width: 2.2rem; height: 14px; background: var(--ink); }
+.pasos { list-style: none; margin: 0; padding: 0; max-width: 52rem; display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); counter-reset: paso; }
+.pasos li { margin: 0; border-top: 2px solid var(--ink); padding-top: var(--space-2); counter-increment: paso; }
+.pasos li::before { content: counter(paso, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--accent-ink); margin-bottom: var(--space-1); }
+@media (min-width: 48rem) {
+  .portada { grid-template-columns: 2fr 1fr; align-items: start; }
+  .entradas { grid-template-columns: repeat(2, 1fr); }
+  .entradas a { border-top: 0; border-left: 1px solid var(--line); padding-inline: var(--space-4); }
+  .entradas a:first-child { border-left: 0; padding-left: 0; }
+  .cifra-banda { grid-template-columns: 1.3fr 1fr; }
+  .fichas { grid-template-columns: repeat(2, 1fr); }
+  .unidades-curso li { grid-template-columns: minmax(0, 1fr) 13rem 9rem; align-items: center; gap: var(--space-4); }
+  .fila { grid-template-columns: 3.4rem 8.5rem 1fr; grid-template-areas: "num fecha cuerpo"; align-items: baseline; }
+  .fila .fecha { flex-direction: column; }
+  .perfil { grid-template-columns: minmax(14rem, 20rem) 1fr; }
+  .perfil img { max-width: 20rem; }
+}
+@media (min-width: 52rem) { .semana { grid-template-columns: 1.6fr 1fr; align-items: start; gap: var(--space-6); } }
+
+
+.cab-silabo { border-bottom: 3px solid var(--ink); }
+.aviso-s { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); margin: var(--space-4) 0 0; }
+.indice-s { padding-block: var(--space-5); border-bottom: 1px solid var(--line); }
+.indice-s h2 { font-size: var(--size-meta); margin: 0 0 var(--space-3); font-weight: 400; }
+.indice-s ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-5); }
+@media (min-width: 40rem) { .indice-s ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.indice-s a { display: flex; gap: var(--space-3); align-items: baseline; min-height: var(--tap); padding-block: var(--space-2); color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); }
+.indice-s a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.cap { padding-block: var(--space-6) var(--space-2); border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-4); }
+.cap h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.15; margin: 0 0 var(--space-4); display: flex; gap: var(--space-3); align-items: baseline; }
+.n { font-family: var(--font-mono); font-weight: 500; font-size: var(--size-meta); color: var(--ink-soft); min-width: 2ch; }
+.cap h2 .n { font-size: var(--step-0); color: var(--accent); }
+.cap details > summary { list-style: none; cursor: pointer; min-height: var(--tap); }
+.cap details > summary::-webkit-details-marker { display: none; }
+.cap details > summary h2 { margin: 0; }
+.cap details > summary h2::after { content: "Ver"; margin-left: auto; font-family: var(--font-mono); font-weight: 400; font-size: var(--size-meta); color: var(--ink-soft); border: 1px solid var(--mark); padding: .2em .6em; }
+.cap details[open] > summary h2::after { content: "Ocultar"; }
+.cap details[open] > summary { margin-bottom: var(--space-4); }
+.cuerpo-cap { max-width: 70ch; }
+.cuerpo-cap p { max-width: none; }
+.cuerpo-cap p, .cuerpo-cap li, .cuerpo-cap dd { line-height: 1.55; }
+.cuerpo-cap h3.sub { font-size: var(--step-0); margin: var(--space-5) 0 var(--space-2); }
+.fuente-s, .fuente-s + ul { font-size: var(--size-meta); color: var(--ink-soft); }
+.fuente-s { margin: var(--space-4) 0 0; }
+.ficha-s { margin: 0 0 var(--space-3); border-bottom: 1px solid var(--line); }
+.ficha-s > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-4); padding-block: var(--space-2); border-top: 1px solid var(--line); }
+@media (min-width: 40rem) { .ficha-s > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+.ficha-s dt { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); padding-top: .2em; }
+.ficha-s dd { margin: 0; }
+.ficha-s dd ul, .ficha-s dd ol { margin: var(--space-1) 0 0; }
+.cuerpo-cap ul, .cuerpo-cap ol { padding-left: 1.3em; }
+.cuerpo-cap li { margin-block: var(--space-1); }
+.cuerpo-cap h3 { font-family: var(--font-display); font-size: var(--step-1); margin: var(--space-5) 0 var(--space-2); }
+.cuerpo-cap a { overflow-wrap: anywhere; }
+.cuerpo-cap blockquote { margin: var(--space-3) 0; padding-left: var(--space-4); border-left: 3px solid var(--mark); color: var(--ink-soft); }
+.cuerpo-cap blockquote p { margin: 0; }
+.tabla-s { overflow-x: auto; margin-block: var(--space-4); max-width: 100%; }
+.tabla-s:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabla-s table { border-collapse: collapse; width: 100%; font-size: var(--size-meta); }
+.tabla-s.ancha table { min-width: 34rem; }
+.tabla-s td.corta { white-space: nowrap; }
+.tabla-s th, .tabla-s td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+.tabla-s thead th { border-bottom: 2px solid var(--ink); font-family: var(--font-mono); font-weight: 500; }
+.tabla-s tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="envoltura barra">
+  <a class="marca" href="../index.html">GEP201</a>
+  <nav aria-label="Secciones"><a href="../curso/index.html">El curso</a><a href="../clases/index.html" aria-current="page">Clases</a><a href="../profesor/index.html">El profesor</a></nav>
+</header>
+<main class="envoltura" id="contenido">
+
+<header class="cab-pagina cab-silabo">
+  <p class="mono suave">GEP201 · Gestión Financiera del Estado · 2027-1</p>
+  <h1>Sílabo</h1>
+  <p class="entrada">El documento oficial del curso. Para lo de cada semana (qué toca, qué entregar y cuándo), ve a
+    <a href="../clases/index.html">Clases</a>.</p>
+  <p class="aviso-s">Las fechas son tentativas hasta que la PUCP publique el calendario académico 2027-1.</p>
+</header>
+<nav class="indice-s" aria-labelledby="t-indice">
+  <h2 id="t-indice" class="mono suave">Contenido</h2>
+  <ol><li><a href="#cap-1"><span class="n">1</span>Información general</a></li><li><a href="#cap-2"><span class="n">2</span>Fundamentación</a></li><li><a href="#cap-3"><span class="n">3</span>Sumilla</a></li><li><a href="#cap-4"><span class="n">4</span>Resultados de aprendizaje</a></li><li><a href="#cap-5"><span class="n">5</span>Desarrollo del perfil de egreso</a></li><li><a href="#cap-6"><span class="n">6</span>Contenidos</a></li><li><a href="#cap-7"><span class="n">7</span>Metodología</a></li><li><a href="#cap-8"><span class="n">8</span>Recursos</a></li><li><a href="#cap-9"><span class="n">9</span>Sistema de evaluación</a></li><li><a href="#cap-10"><span class="n">10</span>Cronograma</a></li><li><a href="#cap-11"><span class="n">11</span>Bibliografía</a></li><li><a href="#cap-12"><span class="n">12</span>Políticas sobre el plagio</a></li><li><a href="#cap-13"><span class="n">13</span>Uso de inteligencia artificial y normas de trabajo en clase</a></li><li><a href="#cap-14"><span class="n">14</span>Actualización</a></li></ol>
+</nav>
+<section class="cap" id="cap-1" aria-labelledby="h-cap-1"><h2 id="h-cap-1"><span class="n">1</span>Información general</h2><div class="cuerpo-cap"><div class="tabla-s"><table><tbody><tr><td class="corta">Clave</td><td class="corta">GEP201</td></tr><tr><td class="corta">Ciclo</td><td class="corta">IX</td></tr><tr><td class="corta">Requisitos</td><td>Haber completado el Nivel 7; GEP203 Gestión de Organizaciones Públicas</td></tr><tr><td class="corta">Tipo</td><td class="corta">Obligatorio</td></tr><tr><td class="corta">Créditos</td><td class="corta">02</td></tr><tr><td class="corta">Naturaleza</td><td class="corta">Teórico</td></tr><tr><td>Horas lectivas</td><td>02 horas de teoría</td></tr><tr><td class="corta">Modalidad</td><td class="corta">Presencial</td></tr><tr><td>Profesor y horario</td><td>Juan Pablo Silva Macher (horario por confirmar con la PUCP; tentativo: miércoles de 5 a 7 p. m.)</td></tr><tr><td class="corta">Semestre</td><td class="corta">2027-1</td></tr></tbody></table></div></div></section><section class="cap" id="cap-2" aria-labelledby="h-cap-2"><h2 id="h-cap-2"><span class="n">2</span>Fundamentación</h2><div class="cuerpo-cap"><p>Entre 2007 y 2016, el Perú redujo la desnutrición crónica infantil a menos de la mitad: de 28,5 % a 13,1 %. La anemia, en cambio, no cede: en las zonas rurales alcanza a cuatro de cada diez niñas y niños de 6 a 35 meses. ¿Por qué un problema se resolvió y el otro no? Buena parte de la respuesta está en cómo el Estado decide sus prioridades, cómo las convierte en presupuesto y cómo ese presupuesto llega, o no llega, a las personas.</p>
+<p>Este curso forma el criterio técnico para participar en esas decisiones: saber cuánto se puede gastar, justificar cada pedido de gasto por el resultado que produce, y diseñar, medir y hacer viable una intervención pública, con las reglas y los datos oficiales vigentes en el Perú. Dialoga con los demás cursos de la mención pública, en especial Gestión Pública, Gestión Estratégica, Bases Legales para la Gestión, Contabilidad y Finanzas.</p>
+<p class="fuente-s"><i>Fuentes de las cifras:</i></p>
+<ul><li><i>Desnutrición crónica, menores de 5 años: Marini y Rokx (2017), gráfico 1, p. 17, con datos de la ENDES.</i></li><li><i>Anemia, 6 a 35 meses, zonas rurales, 2025: 43,2 %, con la directriz OMS 2024. Fuente: INEI (2026), p. 24.</i></li></ul></div></section><section class="cap" id="cap-3" aria-labelledby="h-cap-3"><h2 id="h-cap-3"><span class="n">3</span>Sumilla</h2><div class="cuerpo-cap"><p>Curso teórico de la mención en Gestión Pública. Parte de una pregunta: cómo lograr que el presupuesto público mejore la vida de las personas, en especial la de los hogares con menos oportunidades. La responde en cuatro pasos:</p>
+<ul><li><b>¿Cuánto puede gastar el Estado, y quién lo decide?</b> Las reglas fiscales y el Consejo Fiscal, la programación multianual, la asignación de arriba hacia abajo y los sistemas de soporte: endeudamiento, tesorería y contabilidad.</li><li><b>¿Cómo se justifica un sol más?</b> El presupuesto por resultados y el diseño de un programa presupuestal: diagnóstico, modelos explicativo y prescriptivo, teoría de cambio, costo incremental e indicadores.</li><li><b>¿Cómo sabemos si funcionó?</b> El seguimiento y la evaluación, para aprender y corregir.</li><li><b>¿Qué hace viable una reforma?</b> Un buen diseño, la capacidad para operarlo y el consenso que lo sostiene.</li></ul>
+<p>Con casos peruanos y datos oficiales, el curso entrena una distinción clave: que un problema sea grande no dice qué lo causa.</p></div></section><section class="cap" id="cap-4" aria-labelledby="h-cap-4"><h2 id="h-cap-4"><span class="n">4</span>Resultados de aprendizaje</h2><div class="cuerpo-cap"><ul><li><b>R1</b> Explica cómo decide el Estado cuánto gastar y en qué, y discute esas decisiones a la luz de los roles del Estado y del acceso de los ciudadanos a sus derechos para el logro del bien común. Cubre los principios del sistema de presupuesto público, las reglas fiscales, la programación multianual y la asignación de arriba hacia abajo.</li><li><b>R2</b> Sustenta decisiones sobre la eficiencia y la efectividad de los programas públicos con información presupuestal y de desempeño: asignación, ejecución, indicadores y evaluaciones.</li><li><b>R3</b> Formula un programa presupuestal según la Directiva N.º 0001-2026-EF/50.01. Para ello:<ul><li>diagnostica la condición de interés, distinguiendo la evidencia de su magnitud de la evidencia de sus causas;</li><li>construye los modelos explicativo y prescriptivo y la teoría de cambio;</li><li>identifica las instituciones y los actores de los que dependen su aprobación y su operación.</li></ul></li><li><b>R4</b> Determina el costo incremental de la línea de acción elegida sobre la línea de base y lo compara con otras alternativas por su costo-efectividad, para formular un requerimiento presupuestal defendible.</li><li><b>R5</b> Evalúa programas presupuestales:<ul><li>define sus indicadores;</li><li>explica cuándo el seguimiento cambia conductas y qué pregunta responde cada tipo de evaluación;</li><li>analiza la eficiencia, la efectividad y la atribución de sus resultados.</li></ul></li></ul></div></section><section class="cap" id="cap-5"><details><summary><h2><span class="n">5</span>Desarrollo del perfil de egreso</h2></summary><div class="cuerpo-cap"><div class="tabla-s"><table><thead><tr><th scope="col">Competencia</th><th scope="col"></th><th scope="col">Resultados de aprendizaje</th></tr></thead><tbody><tr><td class="corta">Específica</td><td>Gestión financiera</td><td>R2, R3, R4, R5</td></tr><tr><td class="corta">Genérica</td><td>Ética, ciudadanía y conciencia ambiental</td><td class="corta">R1</td></tr><tr><td class="corta">Genérica</td><td>Pensamiento crítico y creativo</td><td class="corta">R2, R3, R5</td></tr></tbody></table></div></div></details></section><section class="cap" id="cap-6" aria-labelledby="h-cap-6"><h2 id="h-cap-6"><span class="n">6</span>Contenidos</h2><div class="cuerpo-cap"><h3 class="sub">Unidad 1. Por qué importa el presupuesto (2 horas)</h3>
+<ul><li>El presupuesto y la vida de los hogares. El triángulo estratégico como marco del curso.</li></ul>
+<h3 class="sub">Unidad 2. El presupuesto de arriba hacia abajo (4 horas)</h3>
+<ul><li>Cuánto puede gastar el Estado: las reglas fiscales y por qué existen, el Consejo Fiscal, el Marco Macroeconómico Multianual y la programación multianual. Los sistemas de soporte: endeudamiento, tesorería y contabilidad.</li><li>Cómo se reparte: la línea de base, el espacio fiscal, el costo incremental y las prioridades. Las fases del proceso presupuestario y de la ejecución del gasto. Laboratorio de Consulta Amigable.</li></ul>
+<h3 class="sub">Unidad 3. Del gasto al resultado (2 horas)</h3>
+<ul><li>Por qué presupuestar por resultados: incentivos, modelos y mecanismos. Experiencias internacionales. Qué es un programa presupuestal.</li></ul>
+<h3 class="sub">Unidad 4. Diseño de programas presupuestales (8 horas)</h3>
+<ul><li>La condición de interés: la evidencia de su magnitud frente a la evidencia de sus causas.</li><li>El modelo explicativo: causas directas e indirectas y valoración de la evidencia.</li><li>El modelo prescriptivo y la teoría de cambio: alternativas, productos y resultados.</li><li>Los indicadores (tipo, dimensión, línea de base y meta) y el costo-efectividad de las alternativas.</li></ul>
+<h3 class="sub">Unidad 5. Seguimiento y evaluación (4 horas)</h3>
+<ul><li>El seguimiento: cuándo un dato cambia conductas (dato, poder y consecuencias). Casos: Punjab, Semáforo Escuela y el Programa de Incentivos.</li><li>La evaluación: qué pregunta responde cada tipo (diseño, procesos e impacto), las revisiones de gasto y su uso en el Perú.</li></ul>
+<h3 class="sub">Unidad 6. Consenso y capacidad (4 horas)</h3>
+<ul><li>Legitimidad y apoyo: actores, veto y comunicación de reformas. Caso: la Ley 30288.</li><li>Capacidad operativa: quién opera la intervención y con qué. Caso: Cuna Más.</li></ul>
+<h3 class="sub">Unidad 7. Integración (4 horas, más la sustentación)</h3>
+<ul><li>Análisis de caso: el documental <i>La Señal</i>, con las herramientas del curso.</li><li>Cierre del curso y taller del trabajo final.</li><li>Sustentación del trabajo final.</li></ul></div></section><section class="cap" id="cap-7" aria-labelledby="h-cap-7"><h2 id="h-cap-7"><span class="n">7</span>Metodología</h2><div class="cuerpo-cap"><ul><li><b>Cada sesión parte de una pregunta y trabaja al menos un caso real.</b> El contenido teórico se aborda con exposiciones del docente y ejercicios en clase.</li><li><b>La ronda de lectura.</b> Salvo la primera sesión y la del documental, cada sesión empieza con una ronda de hasta diez minutos sobre la lectura indicada en este sílabo.</li><li><b>El sitio del curso</b> (cain971.github.io/gep201) tiene:<ul><li>una guía interactiva por sesión, para practicar;</li><li>las presentaciones, publicadas después de cada clase;</li><li>el calendario.</li></ul></li><li><b>PAIDEIA.</b> Los materiales y las calificaciones están ahí.</li><li><b>La comunicación.</b> Los canales oficiales de comunicación son el correo electrónico y el delegado o la delegada de aula.</li></ul></div></section><section class="cap" id="cap-8" aria-labelledby="h-cap-8"><h2 id="h-cap-8"><span class="n">8</span>Recursos</h2><div class="cuerpo-cap"><p>Una PC o laptop con acceso a internet y una suite de productividad, para trabajar fuera de clase. El sitio del curso y PAIDEIA.</p></div></section><section class="cap" id="cap-9" aria-labelledby="h-cap-9"><h2 id="h-cap-9"><span class="n">9</span>Sistema de evaluación</h2><div class="cuerpo-cap"><p><b>Fórmula:</b> RP (30 %) + PL (10 %) + IC (10 %) + TF (50 %)</p>
+<h3 class="sub">Reportes parciales (RP1 a RP3)</h3>
+<dl class="ficha-s"><div><dt>Modalidad</dt><dd>en grupo.</dd></div><div><dt>Qué son</dt><dd>tres trabajos aplicados, uno por etapa del diseño:<ul><li><b>RP1, el diagnóstico:</b> la condición de interés y su magnitud, con fuente oficial;</li><li><b>RP2, el diseño causal:</b> los modelos explicativo y prescriptivo y la teoría de cambio, con la evidencia valorada;</li><li><b>RP3, el costo y la medición:</b> el costo incremental, el costo-efectividad y los indicadores con línea de base y meta.</li></ul></dd></div><div><dt>Peso</dt><dd>30 (10 cada uno).</dd></div><div><dt>Unidades</dt><dd>4 y 5.</dd></div><div><dt>Resultados de aprendizaje</dt><dd>R2, R3, R4 y R5.</dd></div><div><dt>Criterios</dt><dd><ul><li>el trabajo del grupo;</li><li>la coevaluación (el aporte individual, según el propio equipo);</li><li>la participación (las respuestas en la sustentación).</li></ul></dd></div></dl>
+<h3 class="sub">Participación con lecturas (PL)</h3>
+<dl class="ficha-s"><div><dt>Modalidad</dt><dd>individual.</dd></div><div><dt>Qué es</dt><dd>la ronda de lectura al inicio de cada sesión.</dd></div><div><dt>Peso</dt><dd>10.</dd></div><div><dt>Unidades</dt><dd>2 a 7.</dd></div><div><dt>Resultados de aprendizaje</dt><dd>R1 y R2.</dd></div><div><dt>Criterios</dt><dd>cuatro niveles (Domina, Leyó, En camino, Sin lectura), con las reglas de abajo.</dd></div></dl>
+<h3 class="sub">Informe de análisis de caso (IC)</h3>
+<dl class="ficha-s"><div><dt>Modalidad</dt><dd>individual.</dd></div><div><dt>Qué es</dt><dd>el análisis del documental <i>La Señal</i> con las herramientas del curso.</dd></div><div><dt>Peso</dt><dd>10.</dd></div><div><dt>Unidad</dt><dd>7.</dd></div><div><dt>Resultados de aprendizaje</dt><dd>R1 y R5.</dd></div><div><dt>Criterios</dt><dd>según las pautas publicadas en el sitio. Se entrega el lunes siguiente a la sesión 13.</dd></div></dl>
+<h3 class="sub">Trabajo final (TF)</h3>
+<dl class="ficha-s"><div><dt>Modalidad</dt><dd>en grupo.</dd></div><div><dt>Qué es</dt><dd>una propuesta de mejora de un programa presupuestal, con su requerimiento presupuestal y su justificación basada en evidencia. Tiene cuatro partes del mismo peso:<ul><li>el diagnóstico;</li><li>el diseño causal;</li><li>el costo y la medición;</li><li>la viabilidad.</li></ul></dd></div><div><dt>Peso</dt><dd>50.</dd></div><div><dt>Unidades</dt><dd>1 a 7.</dd></div><div><dt>Resultados de aprendizaje</dt><dd>R1 a R5.</dd></div><div><dt>Criterios</dt><dd><ul><li>el documento grupal;</li><li>el trabajo individual;</li><li>la sustentación individual;</li><li>la coevaluación, que es el único ajuste individual.</li></ul></dd></div></dl>
+<h3 class="sub">Reglas de la ronda de lectura</h3>
+<ol><li><b>Las lecturas</b> están en este sílabo, con sus páginas. Se puede cambiar una con una semana de aviso.</li><li><b>La ronda</b> dura hasta diez minutos. Se pueden consultar los apuntes a mano, pero no el texto ni dispositivos.</li><li><b>Quién responde:</b> el sorteo prioriza a quien tiene menos intervenciones. También se puede pedir la palabra, y esas intervenciones también se califican.</li><li><b>Cómo se califica:</b> cada alumno tendrá al menos tres intervenciones; si tiene más, cuentan las tres mejores. Equivalencias: Domina = 20, Leyó = 16, En camino = 12, Sin lectura = 6.</li><li><b>Ausencias:</b> si alguien sale sorteado y está ausente sin justificación, se registra «Sin lectura». Con justificación, se le pregunta en otra sesión.</li><li><b>La nota</b> se ve en PAIDEIA dentro de las 48 horas siguientes a la clase.</li></ol>
+<h3 class="sub">Normas de la Facultad</h3>
+<p><b>Respecto de la calificación,</b> de acuerdo con el Artículo 45° del Reglamento de la Facultad de Gestión y Alta Dirección:</p>
+<blockquote><p>Las calificaciones se expresan en escala de cero a veinte e incluyen los dos primeros decimales truncados. En el caso del promedio final del curso la fracción del medio punto o más será elevada al entero superior. La nota mínima es 11.</p></blockquote>
+<p><b>Respecto de la asistencia,</b> de acuerdo al Artículo 33° del Reglamento de la Facultad de Gestión y Alta Dirección:</p>
+<blockquote><p>La asistencia puntual a clases es obligatoria. La inasistencia al treinta por ciento o más de las clases programadas en el horario regular del curso durante el semestre inhabilita al alumno para rendir la evaluación que el profesor indique en el sílabo o en su defecto, la evaluación final del curso.</p></blockquote>
+<p>Para este curso, el uso de toda forma de Inteligencia Artificial Generativa será limitado, complementario o no permitido, según lo establecido por el o la docente de acuerdo con la naturaleza de los trabajos y evaluaciones solicitadas en el curso.</p>
+<p>a) <b>Uso limitado</b> (para la elaboración de trabajos) <b>y complementario</b> (para la revisión de trabajos ya elaborados):</p>
+<blockquote><p>El uso de herramientas de Inteligencia Artificial Generativa deberá ser declarado y citado en las actividades o trabajos que el o la docente indique, conforme a las normas correspondientes, y debidamente justificado. De ser necesario, el o la docente podrá solicitar el reporte de los prompts utilizados, los cuales deberán adjuntarse como anexo al trabajo. En caso contrario, se considerará como una falta a la ética académica y el docente procederá de acuerdo con los lineamientos institucionales existentes para estos casos. De ser necesario cada docente indicará si el estudiante deberá reportar los prompts utilizados, de acuerdo con el objetivo de la actividad y presentarlo como anexo en el documento del trabajo fundamentando las razones de su empleo.</p></blockquote>
+<p>b) <b>Uso no permitido</b>:</p>
+<blockquote><p>Se prohíbe el uso de toda forma de Inteligencia Artificial Generativa en las actividades o trabajos que el o la docente determine, debido a la naturaleza de las competencias que se busca desarrollar. Su uso será considerado una falta a la ética académica y se procederá conforme a los lineamientos institucionales existentes para estos casos.</p></blockquote>
+<p><b>Atención a la diversidad</b>. Nuestra universidad y sus aulas de clase son espacios seguros para cualquier estudiante. En ese sentido, si tiene alguna necesidad o inquietud, por favor comuníquese lo antes posible al/la docente. Si usted es una persona con discapacidad, sea visible, no visible o neuro diversa, y por ello requiera algún ajuste o adaptación en la forma en que se imparten las clases o en la evaluación, puede comunicarse con el Programa de Inclusión (PAIE) de la universidad al siguiente correo: <a href="mailto:paie@pucp.edu.pe">paie@pucp.edu.pe</a> para ejercer su <a href="https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1099592">derecho</a> en el marco del numeral 35.4 del artículo 35 de la Ley N° 29973, Ley General de la Persona con Discapacidad. La información que brinde será confidencial y con ella se atenderá su solicitud.</p></div></section><section class="cap" id="cap-10" aria-labelledby="h-cap-10"><h2 id="h-cap-10"><span class="n">10</span>Cronograma</h2><div class="cuerpo-cap"><p>Fechas tentativas, hasta que FGAD publique el calendario 2027-1.</p>
+<div class="tabla-s ancha" role="region" tabindex="0" aria-label="Tabla (se desplaza a los lados)"><table><thead><tr><th scope="col">Semana</th><th scope="col">Fecha</th><th scope="col">Unidad</th><th scope="col">Sesión</th><th scope="col">Evaluación</th></tr></thead><tbody><tr><td class="corta">1</td><td class="corta">mié 24-mar</td><td class="corta">1</td><td>Por qué importa el presupuesto</td><td class="corta">—</td></tr><tr><td class="corta">2</td><td class="corta">mié 31-mar</td><td class="corta">2</td><td>Cuánto puede gastar el Estado</td><td>Ronda de lectura</td></tr><tr><td class="corta">3</td><td class="corta">mié 7-abr</td><td class="corta">2</td><td>Cómo se reparte el presupuesto; laboratorio de Consulta Amigable</td><td>Ronda de lectura</td></tr><tr><td class="corta">4</td><td class="corta">mié 14-abr</td><td class="corta">3</td><td>Del gasto al resultado</td><td>Ronda de lectura</td></tr><tr><td class="corta">5</td><td class="corta">mié 21-abr</td><td class="corta">4</td><td>La condición de interés</td><td>Ronda de lectura · se encarga el RP1</td></tr><tr><td class="corta">6</td><td class="corta">mié 28-abr</td><td class="corta">4</td><td>El modelo explicativo</td><td>Ronda de lectura</td></tr><tr><td class="corta">7</td><td class="corta">mié 5-may</td><td class="corta">4</td><td>Modelo prescriptivo y teoría de cambio</td><td>Ronda de lectura · <b>RP1 (10 %)</b></td></tr><tr><td class="corta">8</td><td class="corta">mié 12-may</td><td class="corta">4</td><td>Indicadores y costo-efectividad</td><td>Ronda de lectura</td></tr><tr><td class="corta">9</td><td class="corta">—</td><td class="corta">—</td><td>Semana de exámenes parciales: no hay clase</td><td><b>RP2 (10 %)</b>, mié 19-may</td></tr><tr><td class="corta">10</td><td class="corta">mié 26-may</td><td class="corta">5</td><td>El seguimiento</td><td>Ronda de lectura</td></tr><tr><td class="corta">11</td><td class="corta">mié 2-jun</td><td class="corta">5</td><td>La evaluación</td><td>Ronda de lectura · <b>RP3 (10 %)</b></td></tr><tr><td class="corta">12</td><td class="corta">mié 9-jun</td><td class="corta">6</td><td>Legitimidad y apoyo</td><td>Ronda de lectura</td></tr><tr><td class="corta">13</td><td class="corta">mié 16-jun</td><td class="corta">6</td><td>Capacidad operativa</td><td>Ronda de lectura</td></tr><tr><td class="corta">14</td><td class="corta">mié 23-jun</td><td class="corta">7</td><td>Documental <i>La Señal</i></td><td><b>Informe de análisis de caso (10 %)</b>, lun 28-jun</td></tr><tr><td class="corta">15</td><td class="corta">mié 30-jun</td><td class="corta">7</td><td>Cierre y taller del trabajo final</td><td>Ronda de lectura</td></tr><tr><td class="corta">16</td><td class="corta">mié 7-jul</td><td class="corta">7</td><td>Sustentación de los trabajos finales</td><td><b>Trabajo final (50 %)</b></td></tr></tbody></table></div></div></section><section class="cap" id="cap-11" aria-labelledby="h-cap-11"><h2 id="h-cap-11"><span class="n">11</span>Bibliografía</h2><div class="cuerpo-cap"><h3>Bibliografía básica</h3>
+<ul><li>Robinson, M. y Last, D. (2009). <i>Un modelo básico de presupuestación por resultados</i>. Fondo Monetario Internacional, Departamento de Finanzas Públicas. <a href="https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf">https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf</a></li><li>Robinson, M. (2011). <i>Performance-based budgeting</i> [Manual de capacitación]. CLEAR; Banco Mundial. <a href="http://pfmresults.com/files/CLEAR_PB_Manual.pdf">http://pfmresults.com/files/CLEAR_PB_Manual.pdf</a></li><li>Hatry, H. P. (2006). <i>Performance measurement: Getting results</i> (2.ª ed.). Urban Institute Press.</li><li>Mackay, K. (2007). <i>Cómo crear sistemas de SyE que contribuyan a un buen gobierno</i>. Banco Mundial, Grupo de Evaluación Independiente. <a href="https://documents1.worldbank.org/curated/en/644861468140940983/pdf/Como-crear-sistemas-de-SyE-que-contribuyan-a-un-buen-gobierno.pdf">https://documents1.worldbank.org/curated/en/644861468140940983/pdf/Como-crear-sistemas-de-SyE-que-contribuyan-a-un-buen-gobierno.pdf</a></li><li>Marcel, M., Guzmán S., M. y Sanginés, M. (2014). <i>Presupuestos para el desarrollo en América Latina</i>. Banco Interamericano de Desarrollo. <a href="https://doi.org/10.18235/0012501">https://doi.org/10.18235/0012501</a></li><li>Gertler, P. J., Martínez, S., Premand, P., Rawlings, L. B. y Vermeersch, C. M. J. (2017). <i>La evaluación de impacto en la práctica</i> (2.ª ed.). Banco Interamericano de Desarrollo y Banco Mundial. <a href="https://doi.org/10.1596/978-1-4648-0888-3">https://doi.org/10.1596/978-1-4648-0888-3</a></li><li>OCDE (2023). <i>Gestión de las finanzas públicas en el Perú: una revisión de pares de la OCDE</i>. OECD Publishing. <a href="https://doi.org/10.1787/8b6b289c-es">https://doi.org/10.1787/8b6b289c-es</a></li><li><b>Normas:</b><ul><li>D.L. 1436, Marco de la Administración Financiera del Sector Público (2018). <a href="https://www.gob.pe/institucion/presidencia/normas-legales/201356-1436">https://www.gob.pe/institucion/presidencia/normas-legales/201356-1436</a></li><li>D.L. 1440, del Sistema Nacional de Presupuesto Público (2018). <a href="https://www.gob.pe/institucion/mef/normas-legales/201360-1440">https://www.gob.pe/institucion/mef/normas-legales/201360-1440</a></li><li>D.L. 1441, del Sistema Nacional de Tesorería (2018). <a href="https://www.gob.pe/institucion/mef/normas-legales/201361-1441">https://www.gob.pe/institucion/mef/normas-legales/201361-1441</a></li><li>D.L. 1437, del Sistema Nacional de Endeudamiento Público (2018). <a href="https://www.gob.pe/institucion/mef/normas-legales/201357">https://www.gob.pe/institucion/mef/normas-legales/201357</a></li><li>D.L. 1438, del Sistema Nacional de Contabilidad (2018). <a href="https://www.gob.pe/institucion/mef/normas-legales/201358">https://www.gob.pe/institucion/mef/normas-legales/201358</a></li><li>D.L. 1276, Marco de la Responsabilidad y Transparencia Fiscal del Sector Público No Financiero (2016), y sus modificatorias. <a href="https://www.leyes.congreso.gob.pe/Documentos/DecretosLegislativos/01276.pdf">https://www.leyes.congreso.gob.pe/Documentos/DecretosLegislativos/01276.pdf</a></li><li>Directiva N.º 0001-2026-EF/50.01, Directiva para el diseño e implementación de los Programas Presupuestales en el marco del Presupuesto por Resultados (R.D. N.º 0018-2026-EF/50.01, 2026). <a href="https://www.gob.pe/institucion/mef/normas-legales/8237957-0018-2026-ef-50-01">https://www.gob.pe/institucion/mef/normas-legales/8237957-0018-2026-ef-50-01</a></li><li>Ley N.º 32750, Ley de Presupuesto del Sector Público para el Año Fiscal 2027 (2026). <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf</a></li></ul></li></ul>
+<h3>Bibliografía complementaria</h3>
+<ul><li>Marcel, M. (2009). Presupuesto por resultados: ¿moda burocrática o nuevo paradigma en gestión pública? En <i>Efectividad en el desarrollo y gestión presupuestaria por resultados</i>. Banco Interamericano de Desarrollo. <a href="https://doi.org/10.18235/0012556">https://doi.org/10.18235/0012556</a></li><li>Schick, A. (2002). <i>¿La presupuestación tiene algún futuro?</i> (Serie Gestión Pública 21). CEPAL, ILPES. <a href="https://hdl.handle.net/11362/7272">https://hdl.handle.net/11362/7272</a></li><li>Fridman, M. J. (2012). <i>El uso del Sistema Integrado de Administración Financiera como instrumento de transparencia y control por la sociedad</i>. BID. <a href="https://doi.org/10.18235/0007627">https://doi.org/10.18235/0007627</a></li><li>Marini, A. y Rokx, C., con Gallagher, P. (2017). <i>Standing Tall: Peru's Success in Overcoming its Stunting Crisis</i>. Banco Mundial. <a href="https://doi.org/10.1596/28321">https://doi.org/10.1596/28321</a></li><li>INEI (2026). <i>Perú: Indicadores de Resultados de los Programas Presupuestales, 2025</i> [Informe preliminar]. <a href="https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf">https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf</a></li><li>Barber, M. (2013). <i>The good news from Pakistan: How a revolutionary new approach to education reform in Punjab shows the way forward for Pakistan and development aid everywhere</i>. Reform. <a href="https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf">https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf</a></li></ul>
+<h3>Lecturas por sesión</h3>
+<p>Cada clase, salvo la primera y la del documental, empieza con una ronda sobre su lectura. Las lecturas de cada clase, con sus páginas, se publican aquí antes del inicio del ciclo.</p></div></section><section class="cap" id="cap-12"><details><summary><h2><span class="n">12</span>Políticas sobre el plagio</h2></summary><div class="cuerpo-cap"><p>Para la corrección y evaluación de todos los trabajos del curso se tomará en cuenta el debido respeto a los derechos de autor, castigando cualquier indicio de plagio con nota CERO (00) a Anulado (N). Lo mismo puede ocurrir con cualquier otra falta de probidad o práctica deshonesta, como la contratación de terceras personas o la utilización de inteligencia artificial, predictores de texto o algún otro sistema (como ChatGPT, Gemini u otros) para que elaboren una parte o la totalidad de alguna tarea sin haber sido autorizado por los docentes del curso. Estas medidas serán independientes al proceso disciplinario que estará a cargo de la Secretaría Técnica conforme al Reglamento Unificado de Procedimientos Disciplinarios de la Pontificia Universidad Católica del Perú.</p></div></details></section><section class="cap" id="cap-13"><details><summary><h2><span class="n">13</span>Uso de inteligencia artificial y normas de trabajo en clase</h2></summary><div class="cuerpo-cap"><h3>Uso de Inteligencia Artificial</h3>
+<p>El uso de inteligencia artificial en el curso se rige por los lineamientos institucionales vigentes de la PUCP sobre integridad académica y uso responsable de tecnologías.</p>
+<p>La IA puede emplearse como herramienta de apoyo, pero no puede sustituir el análisis ni la producción intelectual que será evaluada. Su uso deberá declararse explícitamente indicando la herramienta y el tipo de apoyo recibido. El estudiante es responsable del contenido presentado. La omisión de esta declaración constituye una falta a la integridad académica.</p>
+<h3>Normas de trabajo en clase</h3>
+<p>Con el fin de asegurar concentración y aprendizaje profundo:</p>
+<ul><li><b>Celulares</b>. Al inicio de cada sesión se dejarán en una canasta dispuesta por el docente. Si se requiere atender una llamada, se hará fuera del aula. En caso de comunicación urgente, deberá informarse al inicio y mantenerse el equipo en modo silencioso.</li><li><b>Apuntes</b>. Los apuntes se tomarán a mano. No se utilizarán laptops o tablets para tomar notas de la clase, salvo autorización expresa o ajustes razonables justificados.</li></ul>
+<p>La evidencia experimental en educación superior muestra que la toma de apuntes manuscrita favorece un procesamiento cognitivo más profundo y mejor desempeño en evaluaciones conceptuales en comparación con la transcripción digital (Mueller &amp; Oppenheimer, 2014, Psychological Science). Asimismo, el uso multitarea de laptops en clase reduce el rendimiento académico del propio usuario y afecta negativamente el aprendizaje de estudiantes cercanos debido a la fragmentación atencional que generan las distracciones digitales (Sana, Weston &amp; Cepeda, 2013, Computers &amp; Education). En coherencia con esta evidencia, el curso adopta prácticas orientadas a maximizar la concentración y la calidad del aprendizaje.</p></div></details></section><section class="cap" id="cap-14" aria-labelledby="h-cap-14"><h2 id="h-cap-14"><span class="n">14</span>Actualización</h2><div class="cuerpo-cap"><p>Diciembre de 2026.</p></div></section>
+
+</main>
+<footer class="envoltura pie">
+  <p>Gestión Financiera del Estado · Facultad de Gestión y Alta Dirección · PUCP</p>
+  <p>Contacto: <a href="mailto:jpsilva@pucp.edu.pe">jpsilva@pucp.edu.pe</a></p>
+  <p>Fuentes: organismos multilaterales, revistas indexadas y fuentes oficiales peruanas; lo que no tiene fuente verificada se marca «basado en razonamiento».</p>
+  <div class="pie-fin">
+    <p>Actualizado: 10 de diciembre de 2026.</p>
+    <button id="theme-btn" class="boton-tema" type="button">Tema</button>
+  </div>
+</footer>
+<script data-bv="nucleo/pagina.js" data-version="1.6.0">
+/* base-visual · núcleo · página (JS) — v1.6.0 (Etapa 4: suma Copiar; v1.4.0, el marco de un recurso y de una app)
+   Lo que hace una página del núcleo (un recurso o una app; skill recurso-interactivo). Cada parte no hace
+   nada si su pieza no está, y sin JS todo se ve y se usa igual (solo no se guarda nada):
+   - el botón «Tema» (#theme-btn): claro por defecto y el oscuro si la persona lo elige, recordado con la
+     misma clave que el deck (bv-tema), así que vale para todo lo publicado en el mismo sitio;
+   - la lista de control (.lista-control[data-lista]): guarda en el navegador lo marcado, con el nombre de
+     data-lista (único en la página), cuenta el avance en [data-avance] y --hecho, y lo desmarca todo con
+     un botón [data-desmarcar] (no data-reiniciar: ese es el de la pregunta);
+   - las pestañas de una app ([role="tablist"] con [role="tab"][aria-controls]): muestran el panel de la
+     elegida y ocultan los demás (sin JS se ven todos);
+   - (v1.6.0) copiar (.copiar con un botón [data-copiar], el id de su <pre>): copia el texto al portapapeles y lo
+     dice en .hecho («Copiado»); si el navegador no deja, lo selecciona y lo dice. Antes, cada recurso traía este
+     script en su plantilla. */
+(function () {
+  'use strict';
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+  function leer(clave) { try { return localStorage.getItem(clave); } catch (e) { return null; } }
+  function guardar(clave, valor) {
+    try { if (valor === null) localStorage.removeItem(clave); else localStorage.setItem(clave, valor); } catch (e) {}
+  }
+  function todos(sel, dentro) { return Array.prototype.slice.call((dentro || document).querySelectorAll(sel)); }
+
+  // el tema
+  raiz.setAttribute('data-theme', leer('bv-tema') === 'dark' ? 'dark' : 'light');
+  var botonTema = document.getElementById('theme-btn');
+  function rotularTema() {
+    botonTema.textContent = raiz.getAttribute('data-theme') === 'dark' ? 'Tema claro' : 'Tema oscuro';
+  }
+  if (botonTema) {
+    botonTema.addEventListener('click', function () {
+      var t = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      raiz.setAttribute('data-theme', t);
+      guardar('bv-tema', t);
+      rotularTema();
+    });
+    rotularTema();
+  }
+
+  // la lista de control
+  todos('.lista-control[data-lista]').forEach(function (lista) {
+    var clave = 'bv-lista:' + location.pathname + ':' + lista.getAttribute('data-lista');
+    var casillas = todos('input[type="checkbox"]', lista);
+    var avance = lista.querySelector('[data-avance]');
+    var marcadas = [];
+    try { marcadas = JSON.parse(leer(clave) || '[]'); } catch (e) {}
+    casillas.forEach(function (c, i) { if (marcadas.indexOf(i) !== -1) c.checked = true; });
+    function contar(guardando) {
+      var hechas = casillas.filter(function (c) { return c.checked; }).length;
+      if (avance) avance.textContent = hechas + ' de ' + casillas.length;
+      lista.style.setProperty('--hecho', casillas.length ? hechas / casillas.length : 0);
+      if (guardando) {
+        var lo = [];
+        casillas.forEach(function (c, i) { if (c.checked) lo.push(i); });
+        guardar(clave, lo.length ? JSON.stringify(lo) : null);
+      }
+    }
+    casillas.forEach(function (c) { c.addEventListener('change', function () { contar(true); }); });
+    todos('[data-desmarcar]', lista).forEach(function (b) {
+      b.addEventListener('click', function () {
+        casillas.forEach(function (c) { c.checked = false; });
+        contar(true);
+      });
+    });
+    contar(false);
+  });
+
+  // las pestañas
+  todos('[role="tablist"]').forEach(function (grupo) {
+    var pestanas = todos('[role="tab"][aria-controls]', grupo);
+    function elegir(p) {
+      pestanas.forEach(function (o) {
+        var si = o === p;
+        o.setAttribute('aria-selected', si ? 'true' : 'false');
+        o.tabIndex = si ? 0 : -1;
+        var panel = document.getElementById(o.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !si;
+      });
+    }
+    pestanas.forEach(function (p, i) {
+      p.addEventListener('click', function () { elegir(p); });
+      p.addEventListener('keydown', function (ev) {
+        var paso = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (!paso) return;
+        var otra = pestanas[(i + paso + pestanas.length) % pestanas.length];
+        elegir(otra);
+        otra.focus();
+      });
+    });
+    var elegida = pestanas.filter(function (p) { return p.getAttribute('aria-selected') === 'true'; })[0] || pestanas[0];
+    if (elegida) elegir(elegida);
+  });
+
+  // copiar
+  todos('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = document.getElementById(b.getAttribute('data-copiar'));
+      if (!pre) return;
+      var hecho = b.parentNode.querySelector('.hecho');
+      function dijo(t) { if (hecho) hecho.textContent = t; }
+      function seleccionar() {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        dijo('Seleccionado: cópialo con Ctrl+C');
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { dijo('Copiado'); }, seleccionar);
+      } else { seleccionar(); }
+    });
+  });
+})();
+</script>
+<script>
+/* El estado según la fecha: antes del ciclo, en ciclo o después; la sesión que viene, las próximas entregas y
+   la unidad abierta. Sin JS queda el estado de la fecha de construcción. ?fecha=AAAA-MM-DD para revisar. */
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search).get('fecha');
+  var d = new Date();
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  var hoy = q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+  var raiz = document.documentElement;
+  var inicio = raiz.getAttribute('data-inicio'), fin = raiz.getAttribute('data-fin');
+  var fase = hoy < inicio ? 'antes' : (hoy > fin ? 'despues' : 'ciclo');
+  raiz.classList.remove('fase-antes', 'fase-ciclo', 'fase-despues');
+  raiz.classList.add('fase-' + fase);
+  var vigente = null;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-desde]'), function (s) {
+    var es = s.getAttribute('data-desde') <= hoy && hoy <= s.getAttribute('data-hasta');
+    s.hidden = !es;
+    if (es) vigente = s;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tope]'), function (bloque) {
+    var n = 0, tope = +bloque.getAttribute('data-tope');
+    Array.prototype.forEach.call(bloque.querySelectorAll('[data-entrega]'), function (e) {
+      var mostrar = e.getAttribute('data-entrega') >= hoy && n < tope;
+      if (mostrar) n++;
+      e.hidden = !mostrar;
+    });
+  });
+})();
+</script>
+</body>
+</html>

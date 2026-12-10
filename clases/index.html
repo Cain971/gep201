@@ -491,6 +491,7 @@ html.js .revela:not(.visto) { opacity: 0; transform: translateY(18px); }
 @media (prefers-reduced-motion: reduce) { .revela { transition: none; } html.js .revela:not(.visto) { opacity: 1; transform: none; } }
 
 .cab-clases { padding-block: var(--space-6) var(--space-5); }
+.al-silabo { margin: var(--space-5) 0 0; max-width: 60ch; }
 .semana-c, .hitos, .calendario, .las-clases, .evaluacion, .reglas-c { padding-block: var(--space-6); border-top: 2px solid var(--ink); }
 .hitos { border-top: 0; padding-top: 0; }
 /* Esta semana: dos cajas equivalentes */
@@ -625,7 +626,7 @@ html.js .mes.activo { animation: aparece .35s var(--ease-out); }
   <p class="cornisa">GEP201 · Edición 2027-1 · Miércoles, 5 a 7 p. m.</p>
   <h1 class="titular">Clases</h1>
   <p class="lead">Qué pasa cada semana, qué tienes que tener listo y cómo se evalúa. Si buscas por qué llevar el curso, está en <a href="../curso/index.html">El curso</a>.</p>
-  <p class="acciones"><a class="boton secundario" href="#calendario">Calendario</a> <a class="boton secundario" href="#clase-por-clase">Clase por clase</a> <a class="boton secundario" href="#evaluacion">Evaluación</a></p>
+  <p class="acciones"><a class="boton secundario" href="#calendario">Calendario</a> <a class="boton secundario" href="#clase-por-clase">Clase por clase</a> <a class="boton secundario" href="#evaluacion">Evaluación</a> <a class="boton secundario" href="../silabo/index.html">Sílabo</a></p>
 </header>
 
 <section class="semana-c" aria-labelledby="t-semana">
@@ -669,6 +670,7 @@ html.js .mes.activo { animation: aparece .35s var(--ease-out); }
   <h3 class="sub-ev">La ronda de lectura</h3><ul class="ronda"><li>Hasta 10 minutos al inicio de cada clase.</li><li>Cuatro niveles: Domina, Leyó, En camino, Sin lectura.</li><li>Al menos tres intervenciones por alumno; cuentan las tres mejores.</li><li>Se pueden usar los apuntes a mano.</li><li>La nota se ve en PAIDEIA.</li></ul>
   <form class="calc-c" id="calc" onsubmit="return false"><h3 class="sub-ev">Calcula tu nota</h3><div class="campos"><label>Reportes parciales <small>30 %</small><input type="text" inputmode="decimal" name="RP" autocomplete="off"></label><label>Participación con lecturas <small>10 %</small><input type="text" inputmode="decimal" name="PL" autocomplete="off"></label><label>Informe de análisis de caso <small>10 %</small><input type="text" inputmode="decimal" name="IC" autocomplete="off"></label><label>Trabajo final <small>50 %</small><input type="text" inputmode="decimal" name="TF" autocomplete="off"></label></div>
   <p class="resultado" aria-live="polite">Promedio: <b id="prom">—</b></p><p class="fuente">La nota oficial es la del registro del curso, en PAIDEIA. De 0 a 20; se aprueba con 11.</p></form>
+  <p class="al-silabo">El detalle de cada evaluación (qué es, cómo se califica y qué resultados mide) está en el <a href="../silabo/index.html#cap-9">sílabo</a>.</p>
 </section>
 <section class="reglas-c" aria-labelledby="t-reglas">
   <h2 id="t-reglas" class="titular h2">Reglas de clase</h2>
@@ -681,7 +683,7 @@ html.js .mes.activo { animation: aparece .35s var(--ease-out); }
   <p>Contacto: <a href="mailto:jpsilva@pucp.edu.pe">jpsilva@pucp.edu.pe</a></p>
   <p>Fuentes: organismos multilaterales, revistas indexadas y fuentes oficiales peruanas; lo que no tiene fuente verificada se marca «basado en razonamiento».</p>
   <div class="pie-fin">
-    <p>Actualizado: 9 de diciembre de 2026.</p>
+    <p>Actualizado: 10 de diciembre de 2026.</p>
     <button id="theme-btn" class="boton-tema" type="button">Tema</button>
   </div>
 </footer>

@@ -457,6 +457,25 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .tarjetas.alternativas .valor { font-size: var(--size-title-xl); font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .tarjetas.alternativas .etiqueta { justify-self: start; }
 
+/* las cifras en fila (v1.6.0; C de la exploración del 2026-12-06, elegida por JP el 2026-12-10:
+   exploraciones/2026-12-06-cifras-cuadrante-tabla/): varias cifras que se leen juntas, una ficha por
+   cifra, con su rótulo, el número y una nota. Al proyectar, el número va al tamaño del valor de una
+   predicción (.alternativas .valor, --size-title-xl), así una predicción de cifras («?» en cada ficha,
+   con esta misma pieza) y su respuesta son la misma figura en el mismo lugar; con cinco o más en fila,
+   baja solo hasta que «35,5 %» quepa en su ficha (la cuenta usa el ancho de la diapositiva, 100cqw, sus
+   márgenes, el canal y el relleno). En una página, a 1,6 del cuerpo. En el celular, de dos en dos.
+   Una cifra más larga que «35,5 %» («+5 270 %») pide menos fichas por fila: lo dice la skill.
+   Antes, regla local en cuatro productos (mef-top-down y GEP201): al actualizarse, la borran.
+   <div class="tarjetas cifras-fila" style="--n: 4; --filas: 3">
+     <div class="tarjeta"><p class="kicker">Gasolina</p><p class="valor">+3&nbsp;040&nbsp;%</p><p>Se multiplicó por 31</p></div>…
+   </div> */
+.tarjetas.cifras-fila .valor { font-size: calc(var(--size-body) * 1.6); font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tarjetas.cifras-fila > .tarjeta > p:not(.kicker, .valor) { color: var(--ink-soft); }
+.slide .tarjetas.cifras-fila .valor {
+  font-size: min(var(--size-title-xl),
+    ((100cqw - 2 * var(--slide-pad-x) - (var(--n, 2) - 1) * var(--slide-gutter)) / var(--n, 2) - 2 * max(var(--space-4), var(--size-body) * .9)) / 3.4);
+}
+
 /* variante .fondo (la alternativa viva de JP, 2026-10-11): el estado como fondo en lugar
    de solo la etiqueta. La ficha toma el -soft de su estado (.buena, .alerta, .critica en
    la ficha), pierde el borde (sin borde, el panel es la caja) y la etiqueta queda como
@@ -895,6 +914,27 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .red > .relaciones { grid-column: 1 / -1; margin: .5em 0 0; padding-left: 1.2em; font-size: var(--size-meta); line-height: 1.3; }
 .red.con-flechas > .relaciones { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; }
 
+/* el cuadrante (v1.6.0; A de la exploración del 2026-12-06, elegida por JP el 2026-12-10, con el borde
+   en --mark: exploraciones/2026-12-06-cifras-cuadrante-tabla/): dónde está cada actor en dos ejes
+   (poder e interés, por ejemplo) y, si se mueve uno, de dónde a dónde. Antes, local en la sesión 13 de
+   GEP201 (.cuadrante) y en el Taller PpR (.quad). Una retícula de cuatro celdas: el rótulo de cada fila
+   a la izquierda y el de cada columna abajo, en mono; cada actor, una pastilla. El que cambia (.cambia),
+   en el azul de fondo (el «mira esto», una vez); su lugar de antes (.antes), punteado y atenuado. El
+   borde de celdas y pastillas, en --mark (3:1; con --line daba 1,41:1). En el celular, dos columnas y el
+   rótulo de cada fila a lo ancho, encima.
+   <div class="cuadrante">
+     <p class="eje fila">Poder alto</p><div class="celda"></div><div class="celda"><p class="actor">Congreso</p>…</div>
+     <p class="eje fila">Poder bajo</p><div class="celda"></div><div class="celda"><p class="actor antes">Jóvenes · diciembre</p>…</div>
+     <p class="eje"></p><p class="eje col">Interés bajo</p><p class="eje col">Interés alto</p>
+   </div> */
+.cuadrante { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+.cuadrante .eje { display: flex; align-items: center; margin: 0; font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-faint); }
+.cuadrante .eje.col { justify-content: center; }
+.cuadrante .celda { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--space-2); min-height: 6.5rem; padding: var(--space-3); border: 1px solid var(--mark); }
+.cuadrante .actor { margin: 0; padding: var(--space-1) var(--space-3); border: 1px solid var(--mark); border-radius: var(--radius); font-size: var(--size-body); }
+.cuadrante .actor.antes { color: var(--ink-faint); border-style: dashed; }
+.cuadrante .actor.cambia { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); font-weight: 700; }
+
 /* cierre con el QR (v0.7.0; la última diapositiva de la sesión 7): el texto y el enlace en las
    columnas 1 a 8, el código en las 9 a 12. El código va siempre negro sobre blanco, también en
    el tema oscuro (varios lectores no leen un QR invertido), con su margen de silencio de 4
@@ -944,6 +984,16 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   .red > .nodo { padding: .3em .4em .35em; }
   .red .nodo :is(.nombre, .detalle) { font-size: var(--size-meta); }
   .red > .leyenda { grid-column: 1 / -1; grid-row: auto; margin-top: .4em; }
+  /* las cifras en fila: de dos en dos (el canal y el relleno, más angostos; el número, a 1,6 del cuerpo) */
+  .tarjetas.cifras-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); row-gap: var(--space-3); }
+  .tarjetas.cifras-fila > .tarjeta { grid-row: span var(--filas, 1); grid-template-rows: subgrid; padding: var(--space-3); }
+  .slide .tarjetas.cifras-fila .valor { font-size: calc(var(--size-body) * 1.6); }
+  /* el cuadrante: dos columnas y el rótulo de cada fila a lo ancho, encima */
+  .cuadrante { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cuadrante .eje.fila { grid-column: 1 / -1; }
+  /* la esquina vacía sale: con ella, «Interés bajo» caía bajo la columna de la derecha y «Interés alto»,
+     en otra fila (lo traía la regla local de la sesión 13) */
+  .cuadrante .eje:empty { display: none; }
 }
 </style>
 <style data-bv="nucleo/pagina.css" data-version="1.6.0">
